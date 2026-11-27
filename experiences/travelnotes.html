@@ -28,7 +28,7 @@
 
 <p class="postmeta">
   <span class="pub">Published <time datetime="2025-06-19">2025-06-19</time></span>
-  <span class="mod">Modified <time datetime="2026-11-05">2026-11-05</time></span>
+  <span class="mod">Modified <time datetime="2026-11-26">2026-11-26</time></span>
 </p>
 
 <p>
@@ -47,6 +47,65 @@
   Boxes can be clicked once to mark it complete or clicked twice to mark it not applicable.
 </p>
 
+<p>
+  Fill in the trip and the checklists show only what it needs, with counts for clothes and kit. Checkmarks stay in this browser, and the trip stays in the link, so it can be set up on one device and packed from another.
+</p>
+
+<div id="packing-panel" hidden>
+  <div class="calculator">
+    <label>Nights <input type="number" id="pk-nights" min="0" max="90" value="3"></label>
+    <label>Strength sessions <input type="number" id="pk-strength" min="0" max="60" value="0"></label>
+    <label>Rides <input type="number" id="pk-rides" min="0" max="60" value="0"></label>
+  </div>
+  <div class="calculator">
+    <label>Where
+      <select id="pk-where">
+        <option value="local">Local</option>
+        <option value="domestic">Domestic</option>
+        <option value="intl">International</option>
+      </select>
+    </label>
+    <label>Getting there
+      <select id="pk-go">
+        <option value="drive">Drive</option>
+        <option value="fly">Fly</option>
+        <option value="longhaul">Long-haul flight</option>
+      </select>
+    </label>
+    <label>Laundry
+      <select id="pk-laundry">
+        <option value="none">None</option>
+        <option value="once">Once partway</option>
+        <option value="anytime">Whenever</option>
+      </select>
+    </label>
+  </div>
+  <p class="climate-choice">
+    <label><input type="checkbox" data-flag="cold">Cold</label>
+    <label><input type="checkbox" data-flag="mild">Mild</label>
+    <label><input type="checkbox" data-flag="hot">Hot</label>
+    <label><input type="checkbox" data-flag="rain">Rain</label>
+  </p>
+  <p class="climate-choice">
+    <label><input type="checkbox" data-flag="swim">Swimming</label>
+    <label><input type="checkbox" data-flag="nice">Nice dinner</label>
+    <label><input type="checkbox" data-flag="formal">Formal event</label>
+    <label><input type="checkbox" data-flag="ownbike">My own bike</label>
+    <label><input type="checkbox" data-flag="friends">Staying with family or friends</label>
+  </p>
+  <p class="household-summary" id="pk-summary"></p>
+  <p data-when="longhaul">
+    Long-haul: run the <a href="#flightplan">Long-Haul Flight Checklist</a> too.
+  </p>
+  <p class="presets">
+    <button type="button" id="pk-all" aria-pressed="false">Show Everything</button>
+    <button type="button" id="pk-clear">Clear Checkmarks</button>
+  </p>
+  <p>
+    <small>Cold is below about 50°F and hot above about 80°F; check more than one when the trip spans them. Long-haul is an overnight flight or 5+ time zones. Laundry "whenever" packs at most 4 days of clothes and kit, and "once partway" packs half the trip.</small>
+  </p>
+</div>
+
 <button type="button" class="collapsible">Pre-Trip Checklist</button>
 
 <div class="content">
@@ -55,10 +114,14 @@
 
 <p>
   <label><input type="checkbox" name="checkbox" value="value">Laundry</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Check in to flight</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Download boarding passes</label><br>
+  <label><input type="checkbox" name="checkbox" value="value">Charge everything</label><br>
+  <label data-when="fly"><input type="checkbox" name="checkbox" value="value">Check in to flight</label><br>
+  <label data-when="fly"><input type="checkbox" name="checkbox" value="value">Download boarding passes</label><br>
   <label><input type="checkbox" name="checkbox" value="value">Download books</label><br>
   <label><input type="checkbox" name="checkbox" value="value">Download movies</label><br>
+  <label data-when="intl"><input type="checkbox" name="checkbox" value="value">Target language downloaded on Google Translate</label><br>
+  <label data-when="intl"><input type="checkbox" name="checkbox" value="value">Cities downloaded locally on Google Maps</label><br>
+  <label data-when="ride"><input type="checkbox" name="checkbox" value="value">GPX files downloaded</label><br>
   <label><input type="checkbox" name="checkbox" value="value"></label><br>
 </p>
 
@@ -155,7 +218,22 @@
 
 <button type="button" class="collapsible gap">Inventory Checklist</button>
 
-<div class="content">
+<div class="content" data-pack-total>
+
+<h3>Documents &amp; Money</h3>
+
+<p>
+  <label><input type="checkbox" name="checkbox" value="value">Driver's license</label><br>
+  <label data-when="intl"><input type="checkbox" name="checkbox" value="value">Passport</label><br>
+  <label data-when="intl"><input type="checkbox" name="checkbox" value="value">Photo copies of passport</label><br>
+  <label data-when="intl"><input type="checkbox" name="checkbox" value="value">Vaccination cards (COVID, yellow fever, etc)</label><br>
+  <label data-when="fly"><input type="checkbox" name="checkbox" value="value">Boarding passes</label><br>
+  <label><input type="checkbox" name="checkbox" value="value">Credit card</label><br>
+  <label><input type="checkbox" name="checkbox" value="value">Debit card</label><br>
+  <label><input type="checkbox" name="checkbox" value="value">Cash</label><br>
+  <label data-when="intl"><input type="checkbox" name="checkbox" value="value">Foreign currency (do not rely on a debit card while there!)</label><br>
+  <label><input type="checkbox" name="checkbox" value="value"></label><br>
+</p>
 
 <h3>Electronics</h3>
 
@@ -163,13 +241,14 @@
   <label><input type="checkbox" name="checkbox" value="value">Phone</label><br>
   <label><input type="checkbox" name="checkbox" value="value">Long charging cord</label><br>
   <label><input type="checkbox" name="checkbox" value="value">Short charging cord</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">MicroUSB cord</label><br>
   <label><input type="checkbox" name="checkbox" value="value">USB-C cord</label><br>
+  <label><input type="checkbox" name="checkbox" value="value">MicroUSB cord</label><br>
   <label><input type="checkbox" name="checkbox" value="value">Portable charger</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Bose headphones</label><br>
+  <label data-when="intl"><input type="checkbox" name="checkbox" value="value">Wall outlet electricity adapter</label><br>
+  <label data-when="fly"><input type="checkbox" name="checkbox" value="value">Bose headphones</label><br>
   <label><input type="checkbox" name="checkbox" value="value">E-reader</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Laptop (optional)</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Laptop charger (optional)</label><br>
+  <label><input type="checkbox" name="checkbox" value="value">Laptop</label><br>
+  <label><input type="checkbox" name="checkbox" value="value">Laptop charger</label><br>
   <label><input type="checkbox" name="checkbox" value="value"></label><br>
 </p>
 
@@ -180,120 +259,120 @@
   <label><input type="checkbox" name="checkbox" value="value">Toothpaste</label><br>
   <label><input type="checkbox" name="checkbox" value="value">Floss</label><br>
   <label><input type="checkbox" name="checkbox" value="value">Deodorant</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Ear plugs</label><br>
   <label><input type="checkbox" name="checkbox" value="value">Shaving razor</label><br>
   <label><input type="checkbox" name="checkbox" value="value">Aftershave gel</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Mouth tape</label><br>
+  <label data-nights="7"><input type="checkbox" name="checkbox" value="value">Nail clippers</label><br>
+  <label data-when="hot|swim|ride"><input type="checkbox" name="checkbox" value="value">Sunscreen</label><br>
+  <label><input type="checkbox" name="checkbox" value="value">Hand sanitizer</label><br>
+  <label><input type="checkbox" name="checkbox" value="value">Tissues</label><br>
+  <label data-when="fly"><input type="checkbox" name="checkbox" value="value">Surgical mask</label><br>
+  <label><input type="checkbox" name="checkbox" value="value"></label><br>
+</p>
+
+<h3>Meds &amp; Supplements</h3>
+
+<p>
+  <label><input type="checkbox" name="checkbox" value="value">Weekly pill container</label><br>
+  <label><input type="checkbox" name="checkbox" value="value">Statin <span class="qty" data-count="statin">nights + 2</span></label><br>
   <label><input type="checkbox" name="checkbox" value="value">Magnesium</label><br>
   <label><input type="checkbox" name="checkbox" value="value">Melatonin</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Statin</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Sleep mask</label><br>
   <label><input type="checkbox" name="checkbox" value="value">Lactase pills</label><br>
   <label><input type="checkbox" name="checkbox" value="value">Ibuprofen</label><br>
   <label><input type="checkbox" name="checkbox" value="value">Acetaminophen</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Hand sanitizer</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Tissues</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Surgical mask</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Bed pillow</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Sunscreen</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Nail clippers</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Weekly pill container</label><br>
+  <label><input type="checkbox" name="checkbox" value="value"></label><br>
+</p>
+
+<h3>Sleep</h3>
+
+<p>
+  <label><input type="checkbox" name="checkbox" value="value">Sleep mask</label><br>
+  <label><input type="checkbox" name="checkbox" value="value">Ear plugs</label><br>
+  <label><input type="checkbox" name="checkbox" value="value">Mouth tape</label><br>
+  <label data-when="longhaul"><input type="checkbox" name="checkbox" value="value">Neck pillow</label><br>
+  <label data-when="drive friends"><input type="checkbox" name="checkbox" value="value">Bed pillow</label><br>
+  <label><input type="checkbox" name="checkbox" value="value"></label><br>
+</p>
+
+<h3>Bags</h3>
+
+<p>
+  <label><input type="checkbox" name="checkbox" value="value">Packing cubes</label><br>
+  <label><input type="checkbox" name="checkbox" value="value">Fanny pack</label><br>
+  <label><input type="checkbox" name="checkbox" value="value">Trash bag (for dirty clothes)</label><br>
+  <label data-when="fly"><input type="checkbox" name="checkbox" value="value">Luggage locks</label><br>
+  <label><input type="checkbox" name="checkbox" value="value">Water bottle</label><br>
   <label><input type="checkbox" name="checkbox" value="value"></label><br>
 </p>
 
 <h3>Clothing</h3>
 
 <p>
-  <label><input type="checkbox" name="checkbox" value="value">Packing cubes</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Fanny pack</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">T-shirts</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Long sleeve t-shirts</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Dress shirts</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Rain jacket</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Down jacket</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Hoodie/regular jacket</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Shorts</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Swim trunks</label><br>
+  <label><input type="checkbox" name="checkbox" value="value">T-shirts <span class="qty" data-count="tops">3/4 of days</span></label><br>
+  <label data-when="cold|mild"><input type="checkbox" name="checkbox" value="value">Long sleeve t-shirts</label><br>
+  <label data-when="nice|formal"><input type="checkbox" name="checkbox" value="value">Dress shirts</label><br>
+  <label data-when="cold|mild|fly"><input type="checkbox" name="checkbox" value="value">Hoodie/regular jacket</label><br>
+  <label data-when="hot|mild"><input type="checkbox" name="checkbox" value="value">Shorts</label><br>
+  <label><input type="checkbox" name="checkbox" value="value">Pants</label><br>
   <label><input type="checkbox" name="checkbox" value="value">Joggers</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Jeans</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Nice pants (chinos, etc)</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Suit (pants, jacket)</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Underwear (1.2x number of mornings)</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Thermal underwear</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Socks</label><br>
+  <label data-when="cold|mild"><input type="checkbox" name="checkbox" value="value">Jeans</label><br>
+  <label data-when="nice"><input type="checkbox" name="checkbox" value="value">Nice pants (chinos, etc)</label><br>
+  <label data-when="formal"><input type="checkbox" name="checkbox" value="value">Suit (pants, jacket)</label><br>
+  <label><input type="checkbox" name="checkbox" value="value">Underwear <span class="qty" data-count="underwear">1.2x mornings, at least 1 extra</span></label><br>
+  <label><input type="checkbox" name="checkbox" value="value">Socks <span class="qty" data-count="socks">1.2x mornings, at least 1 extra</span></label><br>
+  <label data-when="cold"><input type="checkbox" name="checkbox" value="value">Thermal underwear</label><br>
+  <label data-when="swim"><input type="checkbox" name="checkbox" value="value">Swim trunks</label><br>
+  <label data-when="rain"><input type="checkbox" name="checkbox" value="value">Rain jacket</label><br>
+  <label data-when="rain"><input type="checkbox" name="checkbox" value="value">Umbrella</label><br>
+  <label data-when="cold"><input type="checkbox" name="checkbox" value="value">Down jacket</label><br>
+  <label data-when="cold"><input type="checkbox" name="checkbox" value="value">Beanie</label><br>
+  <label data-when="cold"><input type="checkbox" name="checkbox" value="value">Gloves</label><br>
+  <label data-when="hot|swim"><input type="checkbox" name="checkbox" value="value">Hat</label><br>
   <label><input type="checkbox" name="checkbox" value="value">Walking shoes</label><br>
   <label><input type="checkbox" name="checkbox" value="value">Casual shoes</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Dress shoes</label><br>
+  <label data-when="formal"><input type="checkbox" name="checkbox" value="value">Dress shoes</label><br>
+  <label data-when="hot"><input type="checkbox" name="checkbox" value="value">Teva sandals</label><br>
+  <label data-when="swim|hot"><input type="checkbox" name="checkbox" value="value">Flip-flops</label><br>
   <label><input type="checkbox" name="checkbox" value="value">Belt</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Flip-flops</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Teva sandals</label><br>
   <label><input type="checkbox" name="checkbox" value="value">Sunglasses (casual)</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Hat</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Beanie</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Gloves</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Trash bag (for dirty clothes)</label><br>
-  <label><input type="checkbox" name="checkbox" value="value"></label><br>
-</p>
-
-<h3>Miscellaneous</h3>
-
-<p>
-  <label><input type="checkbox" name="checkbox" value="value">Boarding passes</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Driver's license</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Credit card</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Debit card</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Cash</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Umbrella</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Chewing gum</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Foreign currency (do not rely on a debit card while there!)</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Luggage locks</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Neck pillow</label><br>
   <label><input type="checkbox" name="checkbox" value="value"></label><br>
 </p>
 
 <h3>Exercise</h3>
 
 <p>
-  <label><input type="checkbox" name="checkbox" value="value">Exercise shirts</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Exercise shorts</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Exercise shoes</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Bike shoes</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Bike shorts/bibs</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Chamois cream</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Bike jerseys</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Bike socks</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Bike gloves</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Sunglasses (exercise)</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Garmin computer</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Garmin mount</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">GPX files downloaded</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Front bike light</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Rear bike light</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Trail tool</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Water bottle(s)</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Camelbak</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Camelbak bladder</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Camelbak bladder hose</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Derailleur charger</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Derailleur batteries</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Nutrition (gels, powder)</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Shokz headphones</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Shokz charger</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Heart rate monitor</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Spare CR2032 batteries</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Helmet</label><br>
+  <label data-when="exercise"><input type="checkbox" name="checkbox" value="value">Shokz headphones</label><br>
+  <label data-when="exercise"><input type="checkbox" name="checkbox" value="value">Shokz charger</label><br>
+  <label data-when="exercise"><input type="checkbox" name="checkbox" value="value">Heart rate monitor</label><br>
+  <label data-when="exercise"><input type="checkbox" name="checkbox" value="value">Spare CR2032 batteries</label><br>
+  <label><input type="checkbox" name="checkbox" value="value">Exercise shirts <span class="qty" data-count="session">1 per session</span></label><br>
+  <label><input type="checkbox" name="checkbox" value="value">Exercise shorts <span class="qty" data-count="session">1 per session</span></label><br>
+  <label data-when="strength"><input type="checkbox" name="checkbox" value="value">Exercise shoes</label><br>
   <label><input type="checkbox" name="checkbox" value="value"></label><br>
 </p>
 
-<h3>International Items</h3>
+<h3>Cycling</h3>
 
 <p>
-  <label><input type="checkbox" name="checkbox" value="value">Passport</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Photo copies of passport</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Wall outlet electricity adapter</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Vaccination cards (COVID, yellow fever, etc)</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Target language downloaded on Google Translate</label><br>
-  <label><input type="checkbox" name="checkbox" value="value">Cities downloaded locally on Google Maps</label><br>
+  <label><input type="checkbox" name="checkbox" value="value">Bike shorts/bibs <span class="qty" data-count="ride">1 per ride</span></label><br>
+  <label><input type="checkbox" name="checkbox" value="value">Bike jerseys <span class="qty" data-count="ride">1 per ride</span></label><br>
+  <label><input type="checkbox" name="checkbox" value="value">Bike socks <span class="qty" data-count="ride">1 per ride</span></label><br>
+  <label data-when="ride"><input type="checkbox" name="checkbox" value="value">Bike gloves</label><br>
+  <label data-when="ride"><input type="checkbox" name="checkbox" value="value">Bike shoes</label><br>
+  <label data-when="ride"><input type="checkbox" name="checkbox" value="value">Helmet</label><br>
+  <label data-when="ride"><input type="checkbox" name="checkbox" value="value">Sunglasses (exercise)</label><br>
+  <label data-when="ride"><input type="checkbox" name="checkbox" value="value">Chamois cream</label><br>
+  <label data-when="ride"><input type="checkbox" name="checkbox" value="value">Garmin computer</label><br>
+  <label data-when="ride"><input type="checkbox" name="checkbox" value="value">Garmin mount</label><br>
+  <label data-when="ride"><input type="checkbox" name="checkbox" value="value">Front bike light</label><br>
+  <label data-when="ride"><input type="checkbox" name="checkbox" value="value">Rear bike light</label><br>
+  <label data-when="ride ownbike"><input type="checkbox" name="checkbox" value="value">Derailleur charger</label><br>
+  <label data-when="ride ownbike"><input type="checkbox" name="checkbox" value="value">Derailleur batteries</label><br>
+  <label data-when="ride"><input type="checkbox" name="checkbox" value="value">Water bottle(s)</label><br>
+  <label data-when="ride"><input type="checkbox" name="checkbox" value="value">Camelbak</label><br>
+  <label data-when="ride"><input type="checkbox" name="checkbox" value="value">Camelbak bladder</label><br>
+  <label data-when="ride"><input type="checkbox" name="checkbox" value="value">Camelbak bladder hose</label><br>
+  <label data-when="ride"><input type="checkbox" name="checkbox" value="value">Nutrition (gels, powder)</label><br>
+  <label data-when="ride ownbike"><input type="checkbox" name="checkbox" value="value">Trail tool</label><br>
   <label><input type="checkbox" name="checkbox" value="value"></label><br>
 </p>
 
@@ -308,6 +387,7 @@
   <label><input type="checkbox" name="checkbox" value="value">Ibuprofen</label><br>
   <label><input type="checkbox" name="checkbox" value="value">Hand sanitizer</label><br>
   <label><input type="checkbox" name="checkbox" value="value">Cash</label><br>
+  <label data-when="fly"><input type="checkbox" name="checkbox" value="value">Chewing gum</label><br>
   <label><input type="checkbox" name="checkbox" value="value"></label><br>
 </p>
 
@@ -424,6 +504,12 @@
     cursor: pointer;
     user-select: none;
   }
+  #packing-panel > p {
+    text-align: center;
+  }
+  .qty {
+    margin-left: 6px;
+  }
 </style>
  
 <script>
@@ -441,8 +527,8 @@ for (var i = 0; i < coll.length; i++) {
   });
 }
  
-// Replace all checkboxes with triple-state custom checkboxes
-document.querySelectorAll('input[type="checkbox"]').forEach(function(cb) {
+// Replace the checklists' checkboxes (not the trip panel's) with triple-state custom checkboxes
+document.querySelectorAll('.content input[type="checkbox"]').forEach(function(cb) {
   var box = document.createElement('span');
   box.className = 'tri-check';
   box.dataset.state = 'unchecked';
@@ -459,5 +545,6 @@ document.querySelectorAll('input[type="checkbox"]').forEach(function(cb) {
 
 <script src="../js/theme.js"></script>
 <script src="../js/toc.js"></script>
+<script src="../js/packing.js"></script>
 </body>
 </html>

@@ -110,6 +110,11 @@ blockquote {
 	padding: 0.25em 10px;
 }
 
+/* Details js/household.js fills into a message, like a long link. */
+blockquote [data-fill] {
+  overflow-wrap: anywhere;
+}
+
 /* Better list styling */
 ul, ol {
   margin-bottom: 1.2em;
@@ -270,6 +275,16 @@ a:hover {
   border-radius: 4px;
 }
 
+.calculator select {
+  margin-left: 6px;
+  padding: 4px 6px;
+  font: inherit;
+  color: var(--text);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
 /* Quick-pick buttons under a calculator; the chosen one is aria-pressed. */
 .presets {
   text-align: center;
@@ -304,6 +319,31 @@ a:hover {
   background-color: var(--code-bg);
   font-weight: bold;
   white-space: nowrap;
+}
+
+/* A climate tag beside an item ("Key in cold winters"); js/household.js shows
+   it only to readers who checked that climate. */
+.climate {
+  margin-left: 4px;
+  padding: 0 6px;
+  border: 1px dashed var(--border);
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+/* Checkboxes under a calculator, e.g. which climates apply. */
+.climate-choice {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+}
+
+.climate-choice input {
+  margin-right: 6px;
+  vertical-align: middle;
 }
 
 /* Check-off boxes added by js/household.js take the bullet's place. */

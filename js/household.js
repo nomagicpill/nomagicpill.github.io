@@ -17,6 +17,16 @@
  *   data-min     smallest amount once there's any need at all
  *   data-unit    "gal", or "jar|jars"; none shows a count like "x3"
  *   data-price   rough US dollars per unit, for cost totals
+ *   data-cold    multiplies the amount when the reader has cold winters
+ *   data-hot     the same, for hot summers (data-hot="2" doubles it)
+ *
+ * Climate: any element with data-climate="cold", "hot", or "cold hot"
+ * shows only when the reader checks one of those climates. On an <li> it
+ * adds an item (and its cost); on a <span> it adds a sentence, or a tag like
+ *
+ *   <span class="climate" data-climate="cold">Key in cold winters</span>
+ *
+ * Without JavaScript and in the shared PDF, all of them show.
  *
  * The tag's own text is the static amount (one person, a 30-day plan) that
  * shows without JavaScript and in the shared PDF. This script replaces it
@@ -32,14 +42,17 @@
  *     this browser, and counts progress;
  *   - copies a shopping list of unchecked items under <h3 data-shop>;
  *   - shares a link with the household filled in;
+ *   - copies messages (see "Messages to copy" below), filled in with the
+ *     reader's household, link, and shopping list;
  *   - points "Print my list" at the checklist page with the same numbers.
  *
  * On the generated checklist page (when #hh-toolbar exists) it shows who
  * the list is for and a print button.
  */
 (function () {
-  var DEFAULTS = { adults: 1, kids: 0, babies: 0, dogs: 0, cats: 0, days: 30 };
-  var FIELDS = ['adults', 'kids', 'babies', 'dogs', 'cats', 'days'];
+  var DEFAULTS = { adults: 1, kids: 0, babies: 0, dogs: 0, cats: 0, days: 30, cold: 0, hot: 0 };
+  var FIELDS = ['adults', 'kids', 'babies', 'dogs', 'cats', 'days', 'cold', 'hot'];
+  var CLIMATES = ['cold', 'hot'];  // checkboxes, stored as 0 or 1
   var NAMES = {
     adults: ['adult', 'adults'], kids: ['kid', 'kids'], babies: ['baby', 'babies'],
     dogs: ['dog', 'dogs'], cats: ['cat', 'cats']
@@ -64,6 +77,7 @@
   // ----- Household state -----
   function clean(field, value) {
     if (value === null || value === undefined || value === '') return DEFAULTS[field];
+    if (CLIMATES.indexOf(field) !== -1) return value === true || value === 1 || value === '1' ? 1 : 0;
     var n = Math.floor(Number(value));
     if (isNaN(n)) return DEFAULTS[field];
     return field === 'days' ? Math.min(365, Math.max(1, n)) : Math.min(99, Math.max(0, n));
@@ -99,14 +113,35 @@
       if (s[f]) parts.push(s[f] + ' ' + NAMES[f][s[f] === 1 ? 0 : 1]);
     });
     if (!parts.length) parts.push('1 adult');
-    return parts.join(', ') + ', ' + s.days + (s.days === 1 ? ' day' : ' days');
+    parts.push(s.days + (s.days === 1 ? ' day' : ' days'));
+    var climate = [];
+    if (s.cold) climate.push('cold winters');
+    if (s.hot) climate.push('hot summers');
+    if (climate.length) parts.push(climate.join(' and '));
+    return parts.join(', ');
+  }
+
+  // ----- Climate -----
+  function climateMatches(el, s) {
+    return el.getAttribute('data-climate').split(/\s+/).some(function (c) { return s[c]; });
+  }
+
+  // False when the element, or anything around it, is for a climate the
+  // reader didn't check.
+  function climateOk(el, s) {
+    for (; el && el.getAttribute; el = el.parentElement) {
+      if (el.hasAttribute('data-climate') && !climateMatches(el, s)) return false;
+    }
+    return true;
   }
 
   // ----- Amounts -----
   function amount(el, s, c) {
     var d = el.dataset;
     var per = c[d.per || 'household'] || 0;
-    if (!per) return 0;
+    if (!per || !climateOk(el, s)) return 0;
+    if (s.cold && d.cold) per *= Number(d.cold);
+    if (s.hot && d.hot) per *= Number(d.hot);
     var days = s.days;
     if (d.window === 'first') days = Math.min(days, 14);
     if (d.window === 'rest') days = Math.max(days - 14, 0);
@@ -135,14 +170,19 @@
     }
   }
 
-  // A list hides when all its items are hidden, or when every item with an
-  // amount is (taking the advice beside them along). So does the group item
-  // that holds it or, on the checklist page, the group heading above it.
-  function hideEmptyLists() {
+  // Undoes hideEmptyLists() at the start of each update, before amounts and
+  // climates decide what shows, so its leftovers can't override them.
+  function unhide() {
     Array.prototype.forEach.call(document.querySelectorAll('.hh-empty'), function (el) {
       el.hidden = false;
       el.classList.remove('hh-empty');
     });
+  }
+
+  // A list hides when all its items are hidden, or when every item with an
+  // amount is (taking the advice beside them along). So does the group item
+  // that holds it or, on the checklist page, the group heading above it.
+  function hideEmptyLists() {
     var lists = document.querySelectorAll('ul, ol');
     for (var i = lists.length - 1; i >= 0; i--) {  // deepest first
       var list = lists[i];
@@ -233,6 +273,7 @@
           save(HAVE_KEY, have);
           li.classList.toggle('done', box.checked);
           summarize();
+          fillMessages();
         });
         items.push({
           li: li, box: box, name: name, group: group,
@@ -242,18 +283,23 @@
     });
   }
 
-  // An item without an amount: the first sentence after its name.
+  // An item without an amount: the first sentence after its name, leaving
+  // out climate tags and sentences for climates the reader didn't check.
   function gist(li) {
     var b = firstBold(li);
     var text = '';
-    for (var node = b.nextSibling; node; node = node.nextSibling) text += node.textContent;
+    for (var node = b.nextSibling; node; node = node.nextSibling) {
+      if (node.nodeType === 1 && (node.hidden || node.classList.contains('climate'))) continue;
+      text += node.textContent;
+    }
     text = text.replace(/\s+/g, ' ').replace(/^[\s,:]+/, '').trim();
     var end = text.search(/\.(?=\s+["“]?[A-Z0-9])/);
     return end === -1 ? text : text.slice(0, end + 1);
   }
 
-  function shoppingList() {
-    var lines = ['Shopping list for ' + describe(state), location.origin + location.pathname, ''];
+  // The unchecked items under <h3 data-shop>, by section and group.
+  function shoppingItems() {
+    var lines = [];
     var section = null, group = null;
     items.forEach(function (item) {
       if (!item.shop || item.box.checked || !isVisible(item.li)) return;
@@ -269,7 +315,59 @@
       var qty = item.li.querySelector('.qty');
       lines.push('- ' + item.name + ': ' + (qty ? qty.textContent : gist(item.li)));
     });
-    return lines.join('\n').replace(/\n{3,}/g, '\n\n') + '\n';
+    return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function shoppingList() {
+    return 'Shopping list for ' + describe(state) + '\n' + location.origin + location.pathname +
+      '\n\n' + shoppingItems() + '\n';
+  }
+
+  // ----- Messages to copy -----
+  // A <blockquote id="..."> copies as plain text from any
+  // <button data-copy="that id">: paragraphs split by blank lines, list items
+  // as "- " lines. Spans in it with data-fill show the reader's details; their
+  // own text is what shows without JavaScript:
+  //   data-fill="household"  who, how long, and the climate
+  //   data-fill="link"       this page, with the household in the URL
+  //   data-fill="page"       this page, without it
+  //   data-fill="list"       the shopping list; on the page, just a note,
+  //                          and its paragraph should hold nothing else
+  function pageUrl() {
+    return location.origin + location.pathname;
+  }
+
+  function fillMessages() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fill]'), function (el) {
+      var kind = el.getAttribute('data-fill');
+      if (kind === 'household') el.textContent = describe(state);
+      if (kind === 'link') el.textContent = pageUrl() + '?' + query(state);
+      if (kind === 'page') el.textContent = pageUrl();
+      if (kind === 'list') {
+        var n = shoppingItems().split('\n').filter(function (l) { return l.indexOf('- ') === 0; }).length;
+        el.textContent = '[Your shopping list, ' + n + (n === 1 ? ' item' : ' items') + ', goes here when you copy.]';
+      }
+    });
+  }
+
+  function flatText(el) {
+    return el.textContent.replace(/\s+/g, ' ').trim();
+  }
+
+  function messageText(quote) {
+    var parts = [];
+    Array.prototype.forEach.call(quote.children, function (el) {
+      if (el.querySelector('[data-fill="list"]')) {
+        parts.push(shoppingItems());
+      } else if (el.tagName === 'UL' || el.tagName === 'OL') {
+        parts.push(Array.prototype.map.call(el.children, function (li) {
+          return '- ' + flatText(li);
+        }).join('\n'));
+      } else {
+        parts.push(flatText(el));
+      }
+    });
+    return parts.join('\n\n') + '\n';
   }
 
   // ----- Copying and sharing -----
@@ -325,12 +423,16 @@
   function update() {
     var c = counts(state);
     var costs = {};
+    unhide();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-climate]'), function (el) {
+      el.hidden = !climateMatches(el, state);
+    });
     qtys.forEach(function (el, i) {
       var n = amount(el, state, c);
       el.textContent = label(n, el.dataset.unit);
       el.dataset.total = n;
       var li = el.closest('li');
-      if (li) li.hidden = n === 0;
+      if (li) li.hidden = n === 0 || !climateOk(li, state);
       costs[sectionIds[i]] = (costs[sectionIds[i]] || 0) + Number(el.dataset.price || 0) * n;
     });
     hideEmptyLists();
@@ -343,6 +445,7 @@
       b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-days-preset')) === state.days));
     });
     summarize();
+    fillMessages();
   }
 
   // ----- The post: inputs, presets and buttons -----
@@ -360,6 +463,15 @@
     FIELDS.forEach(function (f) {
       var input = document.getElementById('hh-' + f);
       if (!input) return;
+      if (input.type === 'checkbox') {
+        input.checked = !!state[f];
+        input.addEventListener('change', function () {
+          state[f] = input.checked ? 1 : 0;
+          update();
+          remember();
+        });
+        return;
+      }
       input.value = state[f];
       input.addEventListener('input', function () {
         state[f] = clean(f, input.value);
@@ -380,6 +492,15 @@
     var shop = document.getElementById('hh-shop');
     if (shop) shop.addEventListener('click', function () {
       copy(shoppingList(), shop, 'Copied!');
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (button) {
+      var quote = document.getElementById(button.getAttribute('data-copy'));
+      if (!quote) return;
+      if (button.parentElement.hidden) button.parentElement.hidden = false;
+      button.addEventListener('click', function () {
+        copy(messageText(quote), button, 'Copied!');
+      });
     });
 
     var share = document.getElementById('hh-share');

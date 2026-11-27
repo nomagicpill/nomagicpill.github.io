@@ -24,6 +24,9 @@ Everything from that <h2> to the next one is read:
                    an item's amount tag (see js/household.js) is kept with
                    its data-* attributes, so the PDF shows the static amount
                    (per person or per household, 30-day plan).
+  data-climate     kept on items and spans (see js/household.js), so the PDF
+                   shows every climate's items and tags, and the HTML page
+                   shows only the reader's.
 
 Beside the PDF it writes the same checklist as an HTML page (name.html),
 which loads js/household.js: opened from the post's "Print my list" link,
@@ -67,8 +70,10 @@ H2_RE = re.compile(r'<h2\b[^>]*\bdata-checklist="([^"]+)"[^>]*>', re.S)
 COMMENT_RE = re.compile(r'<!--.*?-->', re.S)
 TAG_RE = re.compile(r'<[^>]+>')
 # A sentence ends at a period followed by a space and a capital or digit
-# (maybe after an opening quote), except the period that ends "e.g." or "i.e.".
-SENTENCE_END_RE = re.compile(r'(?<!e\.g)(?<!i\.e)\.(?=\s+["“]?[A-Z0-9])')
+# (maybe after an opening quote, or inside a tag that opens right after the
+# period, like a climate's extra sentence), except the period that ends
+# "e.g." or "i.e.".
+SENTENCE_END_RE = re.compile(r'(?<!e\.g)(?<!i\.e)\.(?=(?:<[a-z][^>]*>)?\s+["“]?[A-Z0-9])')
 VOID = {'br', 'hr', 'img', 'input', 'link', 'meta', 'wbr'}
 WRITE_IN = '<span class="write-in"></span><span class="write-in"></span>'
 
@@ -97,6 +102,7 @@ PAGE = string.Template("""<!DOCTYPE html>
   li::before { content: ""; position: absolute; left: 0; top: 1pt; width: 8.5pt; height: 8.5pt; border: 0.9pt solid #000; border-radius: 1.5pt; }
   .write-in { display: block; height: 15pt; border-bottom: 0.6pt solid #888; }
   .qty { font-weight: bold; white-space: nowrap; border: 0.6pt solid #000; border-radius: 2.5pt; padding: 0 2.5pt; font-size: 8pt; }
+  .climate { margin-left: 2.5pt; font-style: italic; white-space: nowrap; border: 0.6pt dashed #000; border-radius: 2.5pt; padding: 0 2.5pt; font-size: 7.5pt; }
   a { color: inherit; }
   [hidden] { display: none !important; }
   .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12pt; margin-bottom: 10pt; padding: 8pt; border: 1pt solid #000; font-size: 11pt; }
@@ -112,7 +118,7 @@ PAGE = string.Template("""<!DOCTYPE html>
 <header>
   <h1>$title: Checklist</h1>
   <p>Why each item matters, and the rest of the post: <a href="$url">$url_short</a>. Updated $updated.</p>
-  <p id="hh-note">Amounts are per person or per household, for a 30-day plan. For your household's totals, <a href="$url#household">enter it on the page</a> and print your own list.</p>
+  <p id="hh-note">Amounts are per person or per household, for a 30-day plan, and items tagged with a climate are for, or matter most in, that climate. For your household's totals, <a href="$url#household">enter it on the page</a> and print your own list.</p>
 </header>
 <main>
 $body
@@ -180,7 +186,8 @@ def inline(nodes):
         elif n.tag == 'a' and n.attrs.get('href', '').startswith('http'):
             out.append('<a href="%s">%s</a>' % (html.escape(n.attrs['href']),
                                                 inline(n.children)))
-        elif n.tag == 'span' and 'qty' in (n.attrs.get('class') or '').split():
+        elif n.tag == 'span' and ({'qty', 'climate'} & set((n.attrs.get('class') or '').split())
+                                  or 'data-climate' in n.attrs):
             attrs = ''.join(' %s="%s"' % (k, html.escape(v or ''))
                             for k, v in n.attrs.items()
                             if k == 'class' or k.startswith('data-'))
@@ -196,7 +203,7 @@ def first_sentence(s):
 
 
 def entries(lst):
-    """A list's checklist entries: ('item', html) or ('group', heading, entries)."""
+    """A list's checklist entries: ('item', html, climate) or ('group', heading, entries)."""
     out = []
     number = int(lst.attrs.get('start') or 1) - 1
     for li in lst.children:
@@ -205,6 +212,7 @@ def entries(lst):
         number += 1
         if 'data-no-checklist' in li.attrs:
             continue
+        climate = li.attrs.get('data-climate') or ''
         kids = [k for k in li.children if not (isinstance(k, str) and not k.strip())]
         if not kids or (not isinstance(kids[0], str) and kids[0].tag == 'i'):
             continue
@@ -220,9 +228,10 @@ def entries(lst):
         elif not isinstance(kids[0], str) and kids[0].tag == 'b':
             after = li.children[li.children.index(kids[0]) + 1:]  # keeps the space before a tag
             rest = first_sentence(squash(inline(after)).rstrip())
-            out.append(('item', '<b>%s</b>%s' % (squash(inline(kids[0].children)).strip(), rest)))
+            out.append(('item', '<b>%s</b>%s' % (squash(inline(kids[0].children)).strip(), rest),
+                        climate))
         else:
-            out.append(('item', first_sentence(squash(inline(kids)).strip())))
+            out.append(('item', first_sentence(squash(inline(kids)).strip()), climate))
     return tuple(out)
 
 
@@ -255,7 +264,8 @@ def render(items, write_in=False):
     out, run = [], []
     for entry in items + (None,):
         if entry and entry[0] == 'item':
-            run.append('<li>%s%s</li>' % (entry[1], WRITE_IN if write_in else ''))
+            climate = ' data-climate="%s"' % html.escape(entry[2]) if entry[2] else ''
+            run.append('<li%s>%s%s</li>' % (climate, entry[1], WRITE_IN if write_in else ''))
             continue
         if run:
             out.append('<ul>\n%s\n</ul>' % '\n'.join(run))
