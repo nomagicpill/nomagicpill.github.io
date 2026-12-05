@@ -70,11 +70,11 @@ Notes for maintaining this page:
 <h1 id="shulman">Carl Shulman Archive</h1>
 
 <p class="postmeta">
-  <span class="pub">Published <time datetime=""></time></span>
+  <span class="pub">Published <time datetime="2026-12-05">2026-12-05</time></span>
   <!-- <span class="mod">Modified <time datetime=""></time></span> -->
 </p>
 <p>
-  Everything Carl Shulman has written or said in public that I could find, in one place: interviews, papers, blog posts, forum posts, and every forum comment.
+  Everything Carl Shulman has written or said in public (up to 29 November 2026) that Claude could find, in one place: interviews, papers, blog posts, forum posts, and every forum comment. Claude researched, collected, summarized and built this page. <a href="#method">How This Page Was Made</a> has the details.
 </p>
 
 <p>
@@ -82,8 +82,17 @@ Notes for maintaining this page:
 </p>
 
 <p>
-  Each entry links straight to the original. The summaries under each one were written for this page (with Claude's help) to say what the piece argues. They are paraphrases, not the authors' abstracts; follow the link for those.
+  Each entry links straight to the original. The summaries (again, made by Claude) say what each piece argues. They are paraphrases, not the authors' abstracts; follow the link for those.
 </p>
+
+<p>
+  I had Claude do this because Carl is one of the most prescient thinkers I know of and I wanted to read through all of his works. LLMs excel at collecting and sorting through vast amounts of information spread across the internet and it shows from the repository below.  
+</p>
+
+<p>
+  This is not meant to put a spotlight on Carl, so if he somehow stumbles across this, please <a href="../about/about.html#contact">contact me</a> and I will immediately take it down.
+</p>
+
 <hr>
 
 <h2 id="contents">Contents</h2>
@@ -3068,6 +3077,34 @@ Notes for maintaining this page:
   <li data-site="lw" data-karma="4" data-words="43"><a href="https://www.lesswrong.com/posts/CJfSYYdsn9LQdaoPP/useless-medical-disclaimers?commentId=hNuuNr9cnhYguCpET">Useless Medical Disclaimers</a> <span class="meta">(19 March 2007 · LessWrong · 4 karma · 43 words)</span></li>
   <li data-site="lw" data-karma="3" data-words="127"><a href="https://www.lesswrong.com/posts/CJfSYYdsn9LQdaoPP/useless-medical-disclaimers?commentId=WgFnEz7DE3fLkQTpF">Useless Medical Disclaimers</a> <span class="meta">(19 March 2007 · LessWrong · 3 karma · 127 words)</span></li>
 </ul>
+<hr>
+<h2 id="method">How This Page Was Made</h2>
+<p>
+  On 29 November 2026 nomagicpill asked Claude Opus 5.5, working in <a href="https://claude.com/claude-code">Claude Code</a>, for an archive of everything Shulman has made public: each entry linked to the original, with an abstract, and with videos embedded. Claude asked one question back: with about 2,000 comments, summarizing every one wasn't realistic, so should the page list them all or only the best? The answer was both, a full index plus a summarized set of notable ones. Everything else, from the searching to the last check in the browser, Claude did in one session of about 25 minutes. Here is how.
+</p>
+<ul>
+  <li>
+    <b>Forum posts and comments.</b> Claude pulled every LessWrong post and comment from LessWrong's public API. That includes his 2007–2009 Overcoming Bias comments, which moved to LessWrong when it began. It read his EA Forum comments page by page from GreaterWrong's mirror of the forum and checked them against the forum's own count: the mirror had 386 of its 387. Each comment keeps its thread, date, karma and length, which is what the filter in <a href="#all_comments">All Comments</a> works from.
+  </li>
+  <li>
+    <b>His blog.</b> Claude took the full text of all 52 Reflective Disequilibrium posts from the blog's own feed.
+  </li>
+  <li>
+    <b>Papers and interviews.</b> Claude sent two research agents, other copies of itself, to search the web at the same time: one for papers, chapters and reports, the other for interviews, podcasts, talks and video. The papers search found that his title at Situational Awareness LP, which nomagicpill had as chief research officer, is Director of Research in the firm's SEC filing, so the intro uses that and links the filing. Claude checked every embedded video against YouTube's own record of it first.
+  </li>
+  <li>
+    <b>Summaries.</b> Three more agents, again working side by side, read the full text of the 52 blog posts, his 34 forum posts and his 100 highest-voted comments, and wrote a sentence or two on each saying what it argues: the claim, not just the topic. Claude gave them each blog post's first 3,500 words, so the six longest were summarized from part of their text. A script then compared every summary with its source and found no run of seven or more words copied from it, so these are paraphrases, not quotes.
+  </li>
+  <li>
+    <b>Curation.</b> Notable Comments started as the top 70 on LessWrong and the top 30 on the EA Forum. Claude dropped seven one-liners too thin to stand alone, leaving 93; those seven are still in the full index. The Yudkowsky dialogue, posted on both forums, is listed once, and Claude left out 30-minute highlight re-cuts of the 80,000 Hours episodes and Overcoming Bias copies of his own blog posts as repeats.
+  </li>
+  <li>
+    <b>The page.</b> Claude wrote a Python script that built the page from the collected data, newest first in every section, following this site's template. The comment filter is a few dozen lines of plain JavaScript, and without it the full list still shows. Then Claude opened the page in a browser and checked that the videos play, the filter works, nothing scrolls sideways at phone width, and there are no errors.
+  </li>
+</ul>
+<p>
+  Apart from the titles and some introduction paragraphs, every word on this page is Claude's, and so are any mistakes; the original is always one click away. The comment index is a snapshot from 29 November 2026, so anything newer is on his profiles below.
+</p>
 <hr>
 <h2 id="see_also">See Also</h2>
 <ul>
