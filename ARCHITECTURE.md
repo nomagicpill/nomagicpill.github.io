@@ -335,7 +335,7 @@ world; edits there don't generalize.
   by a generated `image_widths_heights.json`.
 - `experiences/map.html` — interactive SVG travel map over `media/worldmap.svg`,
   with place data in a delimited template literal.
-- `knowledge/draftfactorytours.html` — a full-window map and database of
+- `knowledge/factorytours.html` — a full-window map and database of
   factory tours, drawn on a canvas from a basemap stored in the repo. It has its
   own section below: "Factory tours map".
 - `research/media/fabs*/` — small standalone games and simulations (LOTO,
@@ -694,8 +694,7 @@ cited in the page's About topic.
 
 ## Factory tours map
 
-`knowledge/draftfactorytours.html` (to be published as
-`knowledge/factorytours.html`) is a map of factory tours around the world with a
+`knowledge/factorytours.html` is a map of factory tours around the world with a
 searchable, filterable list beside it. It uses `css/main.css` for the base
 tokens, adds its own `--ft-*` tokens and layout inline (declared three times,
 like every token on the site), and keeps its scripts in
@@ -741,10 +740,10 @@ click: a video's player is created (from `youtube-nocookie.com` or
 Google Maps in a new tab, and "Suggest a tour" / "Report a problem" open a
 prefilled GitHub issue on this repo.
 
-**When publishing**, besides the usual four-file change: the "Report a problem"
-link in `app.js` is built from `https://nomagicpill.site/knowledge/factorytours.html`,
-so change it there if the page is published under another name.
-`add_tour.py` finds the page under either its draft or its published name.
+**If the page is ever renamed**, change the "Report a problem" link in `app.js`
+too: it is built from `https://nomagicpill.site/knowledge/factorytours.html`.
+`add_tour.py` finds the page under either `factorytours.html` or its old draft
+name.
 
 ## Third-party services
 
