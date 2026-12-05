@@ -51,7 +51,7 @@ research/           Deep-dive research writeups.    (~23 posts, 24 drafts)
 knowledge/          Reference pages, archives, explainers. (~40 posts, 16 drafts)
 training/           Endurance training / fitness.   (~32 posts, 6 drafts)
 experiences/        Travel and event writeups.      (~39 posts, 9 drafts)
-about/              About, Now, Praise, Changelog, and the page template.
+about/              About, Now, Praise, People, Changelog, and the page template.
 fiction/            One draft.
 docs/               Standalone PDFs linked from posts.
 ```
@@ -271,6 +271,8 @@ on every commit.
 | [knowledge/to_kobo.py](knowledge/to_kobo.py) | Bundles article URLs into one EPUB via `percollate` (external tool). Reads `knowledge/to_read.txt`, which is gitignored. |
 | [knowledge/from_kobo.py](knowledge/from_kobo.py) | The return trip: turns a Kobo `.annot` highlight file into `<blockquote>` blocks to paste into a book's notes on `knowledge/books.html`. Keeps every `<text>` element and discards the rest. |
 | [experiences/add_place.py](experiences/add_place.py) | Geocodes a place via OpenStreetMap Nominatim and writes an entry into the `PLACES` block of `experiences/map.html` (delimited by `PLACES:START` / `PLACES:END` comments). |
+| [knowledge/add_tour.py](knowledge/add_tour.py) | Adds an `<article class="ft">` to the factory tours page (between its `TOURS:START` / `TOURS:END` comments), geocoding the address via OpenStreetMap Nominatim. `--check` validates every tour already on the page: ids, coordinates, required parts, allowed values. See "Factory tours map". |
+| [about/add_person.py](about/add_person.py) | Appends a row (name linked to their site, `@handle` linked to x.com, what to talk about) to the table on `about/people.html`, between its `PEOPLE:START` / `PEOPLE:END` comments. Run with no arguments it asks for each field; `--name`, `--url`, `--twitter`, `--about` skip the questions. Refuses a name already listed unless `--force`. |
 | [charset_first.py](charset_first.py) | Moves `<meta charset>` to be the first thing in `<head>` on every page (or inserts one), leaving the rest of the file byte-for-byte alone. Dry run by default; `--apply` writes. Re-run it after starting pages from an old copy; it lists pages it can't fix (no `<head>`, two `<head>`s). |
 | [lang_and_feed.py](lang_and_feed.py) | Adds `lang="en"` to every `<html>` that declares no language, and removes the `application/atom+xml` feed link (`feed.xml` is RSS 2.0; the `rss+xml` link beside it stays). Dry run by default; `--apply` writes. |
 | [check_links.py](check_links.py) | Checks the links on every published page (`--drafts` adds drafts; or name pages) and prints three lists: dead external links (404/410, host gone), each with the newest Wayback Machine copy to swap in; links it couldn't judge (403s, timeouts, redirects to a front page; mostly sites that block scripts); and links inside the site to files that don't exist, matched case-sensitively as the servers do. `--save` also has the Wayback Machine capture live links it has no copy of. That is paced to stay under the Archive's rate limit, so run it on one post at publish time rather than the whole site. Changes no files. |
@@ -333,6 +335,9 @@ world; edits there don't generalize.
   by a generated `image_widths_heights.json`.
 - `experiences/map.html` — interactive SVG travel map over `media/worldmap.svg`,
   with place data in a delimited template literal.
+- `knowledge/draftfactorytours.html` — a full-window map and database of
+  factory tours, drawn on a canvas from a basemap stored in the repo. It has its
+  own section below: "Factory tours map".
 - `research/media/fabs*/` — small standalone games and simulations (LOTO,
   interlocks, valve, lot prioritization, robot) that posts link out to rather
   than embed.
@@ -687,6 +692,60 @@ The camera's controls, menu names and specifications follow Fujifilm's owner's
 manual and specification sheet for the X-T30 III, checked November 2026 and
 cited in the page's About topic.
 
+## Factory tours map
+
+`knowledge/draftfactorytours.html` (to be published as
+`knowledge/factorytours.html`) is a map of factory tours around the world with a
+searchable, filterable list beside it. It uses `css/main.css` for the base
+tokens, adds its own `--ft-*` tokens and layout inline (declared three times,
+like every token on the site), and keeps its scripts in
+`knowledge/media/factorytours/`:
+
+| File | Role |
+| --- | --- |
+| `basemap.js` | Country outlines, state lines, lakes and city labels as one generated data file (~870 KB, ~540 KB gzipped). Never edited by hand. |
+| `build_basemap.py` | Regenerates `basemap.js` from Natural Earth GeoJSON. Stdlib Python, run by hand, and only when the basemap itself should change; its docstring lists the four layers to download. |
+| `map.js` | The map: a `<canvas>` in Web Mercator with pan, zoom, clustering, labels and hit-testing. No tiles and no library. Global `FactoryTours.createMap`. |
+| `app.js` | Everything else: reads the tours out of the page, builds search, filters, list, detail pane, and keeps the address bar in step. |
+
+**The page is the database.** Each tour is an `<article class="ft">` between the
+`TOURS:START` / `TOURS:END` comments, with its facts in `data-*` attributes and
+ordinary markup. The "HOW TO ADD A TOUR" comment above them documents the
+format; follow it, or let `knowledge/add_tour.py` write the block. Run
+`python3 knowledge/add_tour.py --check` after editing by hand. Order in the
+file does not matter.
+
+**Without scripts it is an ordinary article**: heading, the About section, then
+every tour in full. A small inline script in `<head>` adds `ft-on` to `<html>`
+before first paint to switch to the app layout, and removes it again if
+`app.js` has not set `ft-ready` within six seconds, so a failed script load
+falls back to the article instead of a blank window.
+
+**Markers.** Colour and pictogram say what a place makes (`--ft-c-<industry>`
+tokens in the page, `GROUPS` in `app.js`), shape says the kind of visit (circle
+factory, square museum, diamond former plant), and a hollow dashed marker is a
+tour that is paused or closed. Colour never carries the meaning alone, because
+any two markers can end up side by side. Adding an industry touches four
+places: the token (three theme blocks), `GROUPS` in `app.js`, `INDUSTRIES` in
+`add_tour.py`, and the "HOW TO ADD A TOUR" comment.
+
+**State.** Filters live in the query string (`q`, `i`, `k`, `open`, `free`,
+`walkin`, `ages`, `c`, `my`, `sort`, `near`) so a view can be shared; the open
+tour is the `#id`, and `#about` opens the About pane. "Want to go" and "Been"
+marks are in `localStorage` under `factorytours.marks`. A position from "use my
+location" is held in memory only and never written to the address bar.
+
+**Nothing is fetched from another site on load.** The exceptions all wait for a
+click: a video's player is created (from `youtube-nocookie.com` or
+`player.vimeo.com`) only when the visitor presses Play, "Directions" opens
+Google Maps in a new tab, and "Suggest a tour" / "Report a problem" open a
+prefilled GitHub issue on this repo.
+
+**When publishing**, besides the usual four-file change: the "Report a problem"
+link in `app.js` is built from `https://nomagicpill.site/knowledge/factorytours.html`,
+so change it there if the page is published under another name.
+`add_tour.py` finds the page under either its draft or its published name.
+
 ## Third-party services
 
 Kept to a minimum, and deliberately so:
@@ -699,3 +758,6 @@ Kept to a minimum, and deliberately so:
   `add_book.py`'s comment about having no runtime dependency on Open Library).
   The one exception is explainers, which load three.js, and only from the copy
   committed in `js/vendor/three/`, never from a CDN.
+- **Click-to-load embeds** — the factory tours map creates a YouTube or Vimeo
+  player only when a visitor presses Play on a video; nothing is requested from
+  either before that. See "Factory tours map".

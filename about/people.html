@@ -13,7 +13,7 @@
       } catch (e) {}
     })();
   </script>
-  <title> - No Magic Pill</title>
+  <title>People I Want to Talk To - No Magic Pill</title>
   <link rel="alternate" type="application/rss+xml" title="No Magic Pill RSS Feed" href="/feed.xml">
   <link rel="stylesheet" type="text/css" href="../css/main.css">
   <link rel="icon" href="../media/favicon.png">
@@ -26,34 +26,27 @@
 
 <!--
 
-<img class="img-medium" src="media//.">
-<figcaption>
+HOW TO ADD
 
-</figcaption>
+  python3 about/add_person.py
 
-<table>
+asks for the four fields and appends a row to the table. Flags skip the
+questions: --name, --url, --twitter, --about. Run it with --help for more.
+
+By hand, a row goes between the PEOPLE markers and looks like this:
+
   <tr>
-    <th>Header</th>
+    <td><a href="https://example.com">Jane Doe</a></td>
+    <td><a href="https://x.com/janedoe">@janedoe</a></td>
+    <td>What I want to ask them about.</td>
   </tr>
-  <tr>
-    <td>Row1</td>
-  </tr>
-  <tr>
-    <td>Row2</td>
-  </tr>
-</table>
 
-________________________________________
-
-Notes/to-dos:
-- 
-- 
-- 
-
+No website: put the bare name in the first cell. No Twitter: leave the
+second cell empty.
 
 -->
 
-<h1 id=""></h1>
+<h1 id="people">People I Want to Talk To</h1>
 
 <p class="postmeta">
   <span class="pub">Published <time datetime=""></time></span>
@@ -61,23 +54,35 @@ Notes/to-dos:
 </p>
 
 <p>
-
+  People I'd like to have a conversation with, and what I'd want to talk to them about.
 </p>
 
 <hr>
 
-<h2 id="contents">Contents</h2>
-
-<hr>
-
-<h2 id=""></h2>
-
-
-<hr>
-
-<h2 id="see_also">See Also</h2>
-
-
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Twitter</th>
+    <th>What I Want to Talk About</th>
+  </tr>
+  <!-- PEOPLE:START -->
+  <tr>
+    <td><a href="https://jarredkotzin.com">Jarred Kotzin</a></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><a href="https://jordangonen.com">Jordan Gonen</a></td>
+    <td><a href="https://x.com/jrdngonen">@jrdngonen</a></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><a href="https://stephenfay.xyz">Stephen Fay</a></td>
+    <td><a href="https://x.com/dcxStep">@dcxStep</a></td>
+    <td></td>
+  </tr>
+  <!-- PEOPLE:END -->
+</table>
 
 <script src="../js/theme.js"></script>
 <script src="../js/toc.js"></script>
