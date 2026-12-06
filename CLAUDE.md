@@ -41,3 +41,8 @@ unrecoverable.)
 No build step, no framework, no npm, no CI — see [ARCHITECTURE.md](ARCHITECTURE.md)
 and follow it. Helper scripts (`knowledge/add_book.py`, `knowledge/add_film.py`)
 are stdlib-only Python, run by hand, and live beside the page they edit.
+
+**An empty See Also section is intentional.** Every page keeps its
+`<h2 id="see_also">See Also</h2>` even with nothing under it: it leaves room to
+add links later and shows there are none yet. Don't flag it, suggest filling
+it, or remove it in reviews, feedback or publishing prep.

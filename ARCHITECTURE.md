@@ -108,6 +108,9 @@ Sections are separated by `<hr>`. Headings carry `id` attributes for anchoring.
 `draft`: `thoughts/draftambition.html`. Drafts are not linked from `index.html`
 and not in the feed, but they are committed and publicly reachable by URL.
 
+**See Also** ends every page, even when it's empty: an empty one is deliberate.
+It leaves room to add links later and shows there are none yet.
+
 **Publishing a post** is a four-file change (see any recent commit, e.g.
 `git show 9863815`):
 
