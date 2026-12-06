@@ -36,6 +36,19 @@ test there.
 to revert a test destroyed five uncommitted entries, and one review was
 unrecoverable.)
 
+## Fixing typos in the user's writing
+
+You may fix basic typos and grammatical errors in the user's prose without
+asking: a missing or doubled word, a misspelling, a wrong verb form.
+
+Err on the side of caution. If there's any doubt whether something is a mistake
+or a choice, leave it as written and suggest the change instead. Doubt includes
+deliberate style (a cut-off word, slang, a fragment), awkward phrasing that
+still parses, word choice, and anything that changes meaning or tone.
+
+Whenever you make these fixes, list every one in your reply, quoting the text
+before and after. Never fold one into a summary like "fixed a few typos".
+
 ## Site conventions
 
 No build step, no framework, no npm, no CI — see [ARCHITECTURE.md](ARCHITECTURE.md)
