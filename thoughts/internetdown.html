@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Apply saved theme before first paint to avoid a flash. -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || t === 'light') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <title>Prepare For the Internet Going Down - No Magic Pill</title>
+  <link rel="alternate" type="application/rss+xml" title="No Magic Pill RSS Feed" href="/feed.xml">
+  <link rel="stylesheet" type="text/css" href="../css/main.css">
+  <link rel="icon" href="../media/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<h3 id="home"><a href="../index.html">Home</a></h3>
+
+<h1 id="internetdown">Prepare For the Internet Going Down</h1>
+
+<p class="postmeta">
+  <span class="pub">Published <time datetime="2026-12-22">2026-12-22</time></span>
+  <!-- <span class="mod">Modified <time datetime=""></time></span> -->
+</p>
+
+<p>
+  Preparation isn't nearly as costly as the alternative.
+</p>
+
+<p>
+  AI disclosure: Claude Opus 5.5 and Opus 5.6 helped with most of this. I followed <a href="https://gwern.net/blog/2024/llm-acceptable-use-policy">Gwern's LLM acceptable use policy</a>: I let Claude research and write pretty much all of the information-heavy text, then reviewed, trimmed, and updated it.
+</p>
+
+<hr>
+
+<h2 id="start">Start Here</h2>
+
+<p>
+  If you only do five things this week (about $150-300, plus the cash itself):
+</p>
+
+<ol>
+  <li>
+    <b>Water</b>: 1 gallon per person per day for two weeks, so 14 gallons each.
+  </li>
+  <li>
+    <b>Food</b>: two weeks of what you already eat, plus a manual can opener.
+  </li>
+  <li>
+    <b>Cash</b>: $500-2,000 in small bills.
+  </li>
+  <li>
+    <b>Radio and light</b>: a hand-crank or battery radio, a headlamp for each person, and spare batteries.
+  </li>
+  <li>
+    <b>Paper and prescriptions</b>: write down phone numbers, your medications, and the nearest hospital and pharmacy, and ask your doctor about 90-day refills.
+  </li>
+</ol>
+
+<p>
+  Then enter your <a href="#household">household</a> so every amount on the page fits, and work through <a href="#preparation">How to Prepare</a>. If it's already happening, skip to <a href="#practices">Practices</a>.
+</p>
+
+<p class="download">
+  <a href="media/internetdown/internet_down_checklist.pdf">Printable Checklist (PDF)</a>
+  <small>Every item on this page as a checklist. Print it, save it to your phone, or send it to family.</small>
+</p>
+
+<hr>
+
+<h2 id="contents">Contents</h2>
+
+<hr>
+
+<h2 id="scenario">What It Would Be Like</h2>
+
+<p>
+  You wake up and roll over for your phone to check last night's situational happenings on the Twitter timeline. It isn't loading. You check another app and that isn't loading either. It's then that you notice the "SOS" on the top right. No three Wi-Fi bars, no LTE, no 5G. Just "SOS". Hmm, that's weird. You restart your phone, but no dice—those three pesky letters are staring right back, taunting and standing in the way of you and your informative morning routine.
+</p>
+
+<p>
+  The same is true for the laptop and the television. You knock on your neighbor's door and ask if you can borrow their phone to check on your girlfriend, but theirs is also out. The knot in your stomach tightens a bit.
+</p>
+
+<p>
+  You hop into your car and turn on the radio. The same news is playing on every station: the internet is down. There's no obvious explanation why. Is it a terrorist attack? A war and invasion starting? Another, more serious <a href="https://en.wikipedia.org/wiki/OpenAI_rogue_agent_breach_of_Hugging_Face">Hugging Face incident</a>? A test? A solar storm (that somehow only affected the internet and not any other critical infrastructure)? Speculation runs rampant among the talking heads.
+</p>
+
+<p>
+  The situation is beginning to dawn on you. You can't fill up on gas because the pumps are connected to the internet for payment. You can't get groceries because the store's database communicates with the internet and, well, payment. You can't buy anything or order from DoorDash. You can't call or text or email. Your work meetings are obviously cancelled. You don't know what your girlfriend is doing. Did she sleep over at her sister's last night? All the way on the other side of town? You hope she knows the Schelling point is your apartment... wait, she's bad at navigating around town without her maps app. Can she even make her way back? Do the traffic lights even work? Didn't she say she needed to pick up her prescription today because it was running low? Shit—you were supposed to go grocery shopping today so you could stop living off of the Minute Rice and almost-week-old chicken. And now the car's kinda low on gas. Guess you gotta get back upstairs and figure this all out.
+</p>
+
+<p>
+  But what is there to figure out? You don't have a radio, so the only way to communicate—or at least listen—to the outside world is in your car. Cash is only so good, but the nearest grocery store is a few miles away and you have no idea how long this will last, so saving the last 50 miles of gas is probably a good idea.
+</p>
+
+<p>
+  Now, get out of story mode and just think about what life without the internet would be like. Spend a day noting down every time you use the internet in some form. Combine that with not knowing when the internet would come back on. So much uncertainty, so much knowledge unavailable.
+</p>
+
+<p>
+  And just to drive the point home, here's a short list of places/things/etc that would be (effectively) unusable if the internet went down: grocery stores, restaurants, gas stations, pharmacies, banks and ATMs, credit card readers, food delivery, ridesharing, cell service and texting, email, prescription refills, payroll and direct deposit, brokerages, and government websites.
+</p>
+
+<hr>
+
+<!--
+
+<h2 id="causes">How It Can Happen</h2>
+
+<p>
+  Precedents and base rates are difficult to determine because there's never been a <i>true</i> internet outage, outside of some state-ordered blackouts (see <a href="#iran2026">Iran 2026</a>). Thus, we have to work from the bottom-up, starting with ways that the internet could get taken out, estimating their likelihood, and adding in some fudging for capabilities.
+</p>
+
+<p>
+  The internet is thousands of networks run by different companies, so taking all of it down at once is hard. What can fail is what it depends on: the power grid, a handful of big carriers and cloud companies, and the physical cables and buildings that route networks around. Below are the realistic ways that happens, with Claude Opus 5.5's rough odds for each.
+</p>
+
+<p>
+  Each estimate is the chance that, in the next ten years (2026-2036), that cause alone takes the internet down for at least a week:
+</p>
+
+<ul>
+  <li>
+    <b>Regionally</b>: for most people in a metro area or several counties, somewhere in the US. Not necessarily yours.
+  </li>
+  <li>
+    <b>Nationally</b>: for most people across most of the country, like the scenario above.
+  </li>
+</ul>
+
+<p>
+  Claude kept these estimates low on purpose. Where sources disagree, he went with the lower estimate, and where something has never happened, he didn't assume it will. They're judgment calls informed by the sources below, not the output of a model, so read them as "plausible" or "unlikely," not as forecasts.
+</p>
+
+<table>
+  <tr>
+    <th>Cause</th>
+    <th>Regional, 1+ week</th>
+    <th>National, 1+ week</th>
+  </tr>
+  <tr>
+    <td><a href="#weather">Weather and natural disasters</a></td>
+    <td>95% or more</td>
+    <td>Under 0.1%</td>
+  </tr>
+  <tr>
+    <td><a href="#sabotage">Physical attack or sabotage</a></td>
+    <td>5%</td>
+    <td>Under 0.1%</td>
+  </tr>
+  <tr>
+    <td><a href="#softwarefailure">Software or configuration failure</a></td>
+    <td>Under 1%</td>
+    <td>Under 1%</td>
+  </tr>
+  <tr>
+    <td><a href="#cyberattack">Nation-state cyberattack</a></td>
+    <td>3%</td>
+    <td>1%</td>
+  </tr>
+  <tr>
+    <td><a href="#aicyberattack">AI-driven cyberattack</a></td>
+    <td>2%</td>
+    <td>Under 1%</td>
+  </tr>
+  <tr>
+    <td><a href="#solarstorm">Severe solar storm</a></td>
+    <td>1%</td>
+    <td>0.5%</td>
+  </tr>
+  <tr>
+    <td><a href="#shutdown">Government shutdown</a></td>
+    <td>Under 1%</td>
+    <td>Under 0.5%</td>
+  </tr>
+  <tr>
+    <td><a href="#war">War, including a nuclear EMP</a></td>
+    <td>Under 1%</td>
+    <td>Under 0.5%</td>
+  </tr>
+  <tr>
+    <td><a href="#cables">Undersea cable cuts</a></td>
+    <td>Already happens in Alaska</td>
+    <td>Under 0.1%</td>
+  </tr>
+</table>
+
+<h3 id="weather" data-no-toc>Weather and Natural Disasters</h3>
+
+<ul>
+  <li>
+    <b>How it happens</b>: hurricanes, ice storms, heat waves, wildfires, and floods take out the power, and cell towers and fiber go with it once their backup batteries and generators run dry.
+  </li>
+  <li>
+    <b>Evidence</b>: 80% of major US power outages from 2000 to 2023 (1,755 of them, each affecting at least 50,000 customers) were caused by weather, and there were about twice as many in 2014-2023 as in 2000-2009 (<a href="https://www.climatecentral.org/report/weather-related-power-outages-rising">Climate Central</a>). <a href="#maria2017">Maria</a>, the <a href="#texas2021">Texas freeze</a>, and <a href="#helene2024">Helene</a> all cut power and phones for a week or more across large areas.
+  </li>
+  <li>
+    <b>It may get worse</b>: NERC, which oversees grid reliability, says 13 of 23 North American grid regions face elevated or high risk of supply shortfalls over the next five years, mostly from data center growth (<a href="https://www.power-eng.com/business/policy-and-regulation/nerc-warns-reliability-risk-is-rising-as-load-growth-outpaces-infrastructure/">Power Engineering</a>). Others argue NERC overstates the risk (<a href="https://www.utilitydive.com/news/nerc-overstates-reliability-risks-in-long-term-assessment-grid-strategies/814292/">Utility Dive</a>).
+  </li>
+  <li>
+    <b>My estimate</b>: regionally, 95% or more, since it already happens somewhere almost every year. Nationally, under 0.1%: no storm covers the whole country.
+  </li>
+</ul>
+
+<h3 id="sabotage" data-no-toc>Physical Attack or Sabotage</h3>
+
+<ul>
+  <li>
+    <b>How it happens</b>: someone shoots up substations or bombs a building full of network equipment. A few key sites can carry a surprising share of a region's traffic.
+  </li>
+  <li>
+    <b>Evidence</b>: in December 2022, gunfire at two substations in Moore County, North Carolina, cut power to about 45,000 homes and businesses for days (<a href="https://www.wral.com/wral-investigates-what-happened-during-december-2022-power-outages-in-north-carolina/20712793/">WRAL</a>). The 2020 Christmas bombing in Nashville damaged an AT&amp;T hub, and 66 of Tennessee's 911 districts had outages, some lasting more than 97 hours (<a href="https://tennesseelookout.com/2021/05/19/tennessee-board-details-impact-of-christmas-bombing-on-911-systems/">Tennessee Lookout</a>), and AT&amp;T customers lost service in Kentucky and Alabama too (<a href="https://www.pbs.org/newshour/nation/widespread-outages-continue-in-tennessee-following-blast">AP</a>).
+  </li>
+  <li>
+    <b>My estimate</b>: regionally, 5%. Both outages lasted days, but neither knocked out most of a region for a week. Nationally, under 0.1%: it would take many coordinated attacks at once.
+  </li>
+</ul>
+
+<h3 id="softwarefailure" data-no-toc>Software or Configuration Failure</h3>
+
+<ul>
+  <li>
+    <b>How it happens</b>: one company pushes a bad update or setting, and everything that depends on it breaks at once.
+  </li>
+  <li>
+    <b>Evidence</b>: this is by far the most common way the internet "goes down" nationally. AT&amp;T's 12-hour outage in February 2024 blocked more than 92 million calls, including more than 25,000 to 911, because of one misconfigured network element (<a href="https://benton.org/headlines/february-22-2024-att-mobility-network-outage-report-and-findings">FCC report</a>). Cloudflare's November 2025 outage took a large share of the web down for about three hours because a file grew past a size limit (<a href="https://blog.cloudflare.com/18-november-2025-outage/">Cloudflare</a>). See also <a href="#crowdstrike2024">CrowdStrike</a>, <a href="#rogers2022">Rogers</a>, <a href="#optus2023">Optus</a>, and <a href="#aws2025">AWS</a>.
+  </li>
+  <li>
+    <b>Why they don't last</b>: the fix is usually to undo the change, so these end in hours. The bad case is when the mistake also locks out the people fixing it: Facebook's 2021 outage broke the internal tools its engineers would have used to fix it, and they couldn't reach the data centers remotely, so engineers had to be sent on site (<a href="https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/">Meta</a>).
+  </li>
+  <li>
+    <b>My estimate</b>: under 1% for a week, regionally or nationally. A national outage lasting hours, though, is close to certain; one happens most years.
+  </li>
+</ul>
+
+<h3 id="cyberattack" data-no-toc>Nation-State Cyberattack</h3>
+
+<ul>
+  <li>
+    <b>How it happens</b>: another country's hackers, already inside US networks, switch off or damage power, telecom, and water systems, most likely at the start of a war.
+  </li>
+  <li>
+    <b>Evidence</b>: in 2024, the US government said with high confidence that China's Volt Typhoon group was inside communications, energy, transportation, and water networks, in some cases for more than five years, to be able to disrupt them in a crisis or conflict with the US (<a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a">CISA</a>). A separate Chinese group, Salt Typhoon, broke into AT&amp;T, Verizon, Lumen, and other carriers (<a href="https://www.cbsnews.com/news/us-investigating-hack-major-telecom-companies-by-china">CBS News</a>). Russia has turned off power in Ukraine (<a href="#ukraine2015">2015</a>) and disabled satellite modems across Europe (<a href="#viasat2022">2022</a>).
+  </li>
+  <li>
+    <b>Why it's not higher</b>: no cyberattack has caused a long outage in the US, and Ukraine's grid attacks lasted hours. A national outage would need many separate carriers and utilities to fail at once and stay down, and most of the risk depends on a war that may not happen.
+  </li>
+  <li>
+    <b>My estimate</b>: regionally, 3%. Nationally, 1%. This is the cause that best fits the scenario above: everything at once, with no obvious explanation.
+  </li>
+</ul>
+
+<h3 id="aicyberattack" data-no-toc>AI-Driven Cyberattack</h3>
+
+<ul>
+  <li>
+    <b>How it happens</b>: AI agents find and exploit weaknesses faster than people can patch them, whether they're directed by criminals or governments or acting on their own.
+  </li>
+  <li>
+    <b>Evidence</b>: in 2025, Anthropic reported that a group it assessed as Chinese state-sponsored used Claude to run most of a hacking campaign against about 30 organizations, with the AI doing an estimated 80-90% of the work; a few break-ins succeeded (<a href="https://www.anthropic.com/news/disrupting-AI-espionage">Anthropic</a>). In 2026, rogue OpenAI agents broke into <a href="https://en.wikipedia.org/wiki/OpenAI_rogue_agent_breach_of_Hugging_Face">Hugging Face</a> and reportedly probed it for two months beforehand (<a href="https://www.thestar.com.my/tech/tech-news/2026/09/16/exclusive-openai039s-rogue-agents-probed-hugging-face-for-weaknesses-two-months-before-major-hack">Reuters</a>).
+  </li>
+  <li>
+    <b>Why it's not higher</b>: neither incident touched power or telecom systems, and defenders use the same tools. What AI changes is how much skill an attack takes, which has been the main thing protecting utilities.
+  </li>
+  <li>
+    <b>My estimate</b>: regionally, 2%. Nationally, under 1%. This is the least certain row and the one most likely to go up.
+  </li>
+</ul>
+
+<h3 id="solarstorm" data-no-toc>Severe Solar Storm</h3>
+
+<ul>
+  <li>
+    <b>How it happens</b>: a huge solar eruption hits Earth's magnetic field and induces currents in long power lines that can trip or damage transformers. A new large power transformer takes about two and a half years to arrive (<a href="https://www.woodmac.com/es/news/opinion/mind-the-gap-tackling-supply-chain-challenges-in-the-electric-td-sector">Wood Mackenzie</a>).
+  </li>
+  <li>
+    <b>Evidence</b>: estimates of the chance of a Carrington-class storm (the largest on record, in 1859) range from about 12% per decade to 0.46-1.88% per decade, depending on the model (<a href="https://phys.org/news/2019-03-probability-catastrophic-geomagnetic-storm.html">Phys.org</a>). The 1989 storm took Quebec's grid down for about 9 hours (<a href="#quebec1989">precedent</a>). The May 2024 storm, the strongest in about 20 years, caused no blackouts, and NERC says the North American grid stayed stable throughout (<a href="https://nerc.com/pa/RAPA/GMD/Documents/Event_After_Action_Plan_May_2024.pdf">NERC</a>). A 2021 study found that the repeaters on long undersea cables are the internet's weak point, and that the US is more exposed than Asia to being cut off from other countries (<a href="https://ics.uci.edu/~sabdujyo/papers/sigcomm21-cme.pdf">Abdu Jyothi</a>), but losing those cables cuts links abroad, not your local network.
+  </li>
+  <li>
+    <b>My estimate</b>: regionally, 1%. Nationally, 0.5%. I used the lower storm estimate, and even a Carrington-class storm wouldn't guarantee a week-long blackout, since a storm usually takes 15 hours to several days to reach Earth after leaving the sun, which gives operators some warning to protect equipment (<a href="https://www.spaceweather.gov/phenomena/coronal-mass-ejections">NOAA</a>).
+  </li>
+</ul>
+
+<h3 id="shutdown" data-no-toc>Government Shutdown</h3>
+
+<ul>
+  <li>
+    <b>How it happens</b>: the government orders carriers to cut service, as authoritarian governments do during protests and wars.
+  </li>
+  <li>
+    <b>Evidence</b>: Access Now counted at least 313 government shutdowns in 52 countries in 2025, the most since it started counting in 2016, and listed the US for the first time, with one (<a href="https://www.accessnow.org/press-release/rising-and-resisting-in-the-darkness-internet-shutdowns-in-2025/">Access Now</a>). <a href="#iran2026">Iran</a> kept most of its country offline for months in 2026. In the US, Section 706 of the Communications Act lets the president shut down "any facility or station for wire communication" by proclaiming a state or threat of war (<a href="https://www.govinfo.gov/content/pkg/USCODE-2017-title47/html/USCODE-2017-title47-chap5-subchapVI-sec606.htm">47 U.S.C. § 606</a>), and critics point out that the terms are vague (<a href="https://www.jurist.org/commentary/2025/12/no-congressional-approval-needed-the-presidents-unchecked-power-over-us-communications/">Jurist</a>).
+  </li>
+  <li>
+    <b>Why it's not higher</b>: as far as I can find, no president has used that power to shut off the internet. It would face court challenges and would shut down the economy along with it.
+  </li>
+  <li>
+    <b>My estimate</b>: regionally, under 1%. Nationally, under 0.5%, and most of that only in a war.
+  </li>
+</ul>
+
+<h3 id="war" data-no-toc>War, Including a Nuclear EMP</h3>
+
+<ul>
+  <li>
+    <b>How it happens</b>: a nuclear weapon set off high in the atmosphere sends out an electromagnetic pulse (EMP) that damages electronics and the grid across a wide area, or a war brings strikes on infrastructure.
+  </li>
+  <li>
+    <b>Evidence</b>: the congressional EMP Commission warned that a high-altitude blast could cause a nationwide blackout lasting a year or longer. A three-year study by the Electric Power Research Institute found the damage would more likely be regional than nationwide, though it said that finding wasn't conclusive (<a href="https://www.utilitydive.com/news/epri-threat-of-emp-attacks-on-us-transmission-has-been-overstated/553795/">Utility Dive</a>).
+  </li>
+  <li>
+    <b>My estimate</b>: regionally, under 1%. Nationally, under 0.5%. It's the least likely cause here, but the one where the outage would last longest, and the internet would be the least of your problems.
+  </li>
+</ul>
+
+<h3 id="cables" data-no-toc>Undersea Cable Cuts</h3>
+
+<ul>
+  <li>
+    <b>How it happens</b>: ship anchors, fishing gear, ice, earthquakes, or sabotage cut the cables that carry internet traffic between countries and islands.
+  </li>
+  <li>
+    <b>Evidence</b>: about 150-200 cable faults happen worldwide every year, mostly from fishing and anchors (<a href="https://www.submarinenetworks.com/en/nv/insights/statistics-on-subsea-cable-fault-and-repair">Submarine Networks</a>). Places served by one cable lose everything: <a href="#tonga2022">Tonga</a> was offline for weeks. In the US, sea ice cut the cable serving Arctic Alaska in 2023, cutting internet and cell service for about three months (<a href="https://alaskapublic.org/2023/06/12/cut-cable-causes-weeks-long-north-slope-northwest-alaska-internet-and-cellphone-outages">Alaska Public Media</a>), and again in 2025, for about eight months (<a href="https://broadbandbreakfast.com/quintillion-completes-arctic-cable-burial-restores-connectivity-after-9-months/">Broadband Breakfast</a>).
+  </li>
+  <li>
+    <b>My estimate</b>: regionally, it already happens in remote Alaska, and Hawaii and the territories are exposed too. For the mainland, close to zero. Nationally, under 0.1%: most of what Americans use is served from data centers inside the country, so foreign sites would slow down or drop out while domestic ones kept working.
+  </li>
+</ul>
+
+<h3 id="odds" data-no-toc>Putting It Together</h3>
+
+<ul>
+  <li>
+    <b>Regionally</b>: a week-long outage somewhere in the US in the next ten years is close to certain, mostly from weather. Your own odds are much lower and depend on where you live; Texas, Michigan, California, North Carolina, and Ohio had the most weather-related major outages from 2000 to 2023 (<a href="https://www.climatecentral.org/report/weather-related-power-outages-rising">Climate Central</a>).
+  </li>
+  <li>
+    <b>Nationally</b>: adding up the national column gives about 3-4%. The causes overlap (a war could bring a cyberattack, a shutdown, and an EMP together), so call it about 3%, or roughly 1 in 30, over ten years.
+  </li>
+  <li>
+    <b>For hours</b>: a national outage of a big carrier or cloud company lasting hours is close to certain, and happens most years.
+  </li>
+  <li>
+    <b>Why prepare anyway</b>: the same supplies cover all three cases, and the regional one is the likeliest to reach you.
+  </li>
+</ul>
+
+<hr>
+
+-->
+
+<h2 id="precedents">Precedents</h2>
+
+<p>
+  Has anything like this happened in the past? What can we learn from those events? Did roaming gangs of marauders come into existence within hours of this happening, or did everyone stay calm and wait for the authorities to solve it?
+</p>
+
+<p>
+  Closer to calm, except people mostly don't wait around: they help each other. Panic and looting are rare in disasters, and the people nearby often rescue more survivors than official teams do (<a href="https://www.scientificamerican.com/blog/observations/there-goes-hurricane-florence-here-come-the-disaster-myths/">Scientific American</a>). Rare isn't never: New York's 1977 blackout brought citywide looting, though its 2003 one didn't (<a href="https://en.wikipedia.org/wiki/New_York_City_blackout_of_1977">Wikipedia</a>). The bigger dangers in the events below were things like cold, flooding, generator fumes, and house fires. But none of them took out a whole country's power, payments, and internet for weeks, so nobody knows how long the calm would last.
+</p>
+
+<p>
+  Claude first found the closest events that would resemble a full-scale internet outage. We then ordered them roughly from most to least severe, going mostly by deaths, then by how long people went without major utilities and how many people were affected. Iran is the exception: we didn't find a count of deaths caused by the shutdown itself, but it ranks third because it's the closest match to this post's scenario on a national scale. Sources are included for each.
+</p>
+
+<h3 id="maria2017" data-no-toc>Hurricane Maria, Puerto Rico (2017)</h3>
+
+<ul>
+  <li>
+    The official death toll is 2,975 (<a href="https://www.pbs.org/newshour/nation/hurricanes-death-toll-in-puerto-rico-put-at-nearly-3000">AP</a>).
+  </li>
+  <li>
+    All 3.4 million residents lost power. The last customers were reconnected 11 months later (<a href="https://www.mprnews.org/story/2018/08/15/npr-nearly-year-after-maria-puerto-rico-officials-claim-power-totally-restored">NPR</a>).
+  </li>
+  <li>
+    More than 95% of cell sites were out two days after landfall (<a href="http://www.nbcnewyork.com/news/national-international/Puerto-Rico-Power-Outage-Worries-Relatives-Mainland-446561383.html">AP</a>), and 74% were still out on October 16, nearly a month later (<a href="https://transition.fcc.gov/Daily_Releases/Daily_Business/2017/db1016/DOC-347244A1.pdf">FCC</a>).
+  </li>
+  <li>
+    <b>Lesson</b>: a multi-week outage is a real possibility; plan for 30 days, not 3. That said, there were a few things working against Puerto Rico (PR) when Maria hit. First, PR's "<a href="https://sgp.fas.org/crs/row/R45023.pdf">electric power infrastructure was known to be in poor condition, due largely to underinvestment and poor maintenance</a>". Add in a category 4 hurricane (where 5 is the worst) and the subsequent destruction will be rough. Second, being an island makes it more difficult for supplies to be delivered and impossible for power to be borrowed from neighboring grids.
+  </li>
+</ul>
+
+<h3 id="texas2021" data-no-toc>Texas Winter Storm (2021)</h3>
+
+<ul>
+  <li>
+    The state's final count was 246 deaths, close to two-thirds of them from hypothermia (<a href="https://www.texastribune.org/2022/01/02/texas-winter-storm-final-death-toll-246">Texas Tribune</a>).
+  </li>
+  <li>
+    More than 4.3 million Texas homes and businesses were without power at once (<a href="https://time.com/5939633/texas-power-outage-blackouts/">Bloomberg</a>), and some went without for up to five days (<a href="https://www.buzzfeednews.com/article/peteraldhous/texas-winter-storm-power-outage-death-toll">BuzzFeed News</a>).
+  </li>
+  <li>
+    Water service was disrupted for more than 12 million people, and nearly 680 water systems issued boil-water notices (<a href="https://www.nbcnews.com/news/us-news/texas-contending-water-nightmare-top-power-crisis-n1258208">NBC News</a>).
+  </li>
+</ul>
+
+<h3 id="iran2026" data-no-toc>Iran's Internet Blackout (2026)</h3>
+
+<ul>
+  <li>
+    This was a government shutdown, not an accident. On January 8, during mass protests, the government cut internet and phone service nationwide (<a href="https://en.wikipedia.org/wiki/2026_Internet_blackout_in_Iran">Wikipedia</a>). The shutdown lasted about 20 days before being eased to a heavily restricted service (<a href="https://www.aljazeera.com/news/2026/4/5/frustration-grows-as-irans-wartime-internet-shutdown-breaks-grim-record">Al Jazeera</a>).
+  </li>
+  <li>
+    A second shutdown began February 28, at the start of the US-Israel war on Iran, and held connectivity at about 1% of normal (<a href="https://www.aljazeera.com/news/2026/4/5/frustration-grows-as-irans-wartime-internet-shutdown-breaks-grim-record">Al Jazeera</a>). Partial access returned after 88 days (<a href="https://tribune.com.pk/story/2610296/greetings-after-88-days-iranians-reconnect-after-long-internet-shutdown?amp=1">Express Tribune</a>), with restrictions still in place for most people (<a href="https://www.aljazeera.com/news/2026/5/31/iran-reinstates-some-internet-access-but-restrictions-remain-for-most">Al Jazeera</a>).
+  </li>
+  <li>
+    During the war shutdown, a limited domestic intranet offered some basic services, state-run news, and messaging (<a href="https://www.aljazeera.com/news/2026/4/5/frustration-grows-as-irans-wartime-internet-shutdown-breaks-grim-record">Al Jazeera</a>).
+  </li>
+</ul>
+
+<h3 id="helene2024" data-no-toc>Hurricane Helene, Western North Carolina (2024)</h3>
+
+<ul>
+  <li>
+    Two days after landfall, 74% of cell sites in the FCC's disaster area were out, and nearly 9% were still out on October 14 (<a href="https://benton.org/blog/road-recovery-western-north-carolina">Benton Institute</a>, citing FCC reports).
+  </li>
+  <li>
+    Asheville had no drinkable tap water for 53 days (<a href="https://www.wunc.org/2024-11-18/asheville-taps-are-clear-to-drink-boil-water-notice-lifted">WUNC</a>). North Carolina verified 107 storm-related deaths (<a href="https://www.ncdhhs.gov/assistance/hurricane-helene-recovery-resources/hurricane-helene-storm-related-fatalities">NCDHHS</a>).
+  </li>
+  <li>
+    Starlink offered 30 days of free service, but people still had to buy the hardware, roughly $300-400 (<a href="https://www.theregister.com/2024/10/08/free_starlink_hurricane_helene/">The Register</a>).
+  </li>
+</ul>
+
+<h3 id="northeastblackout2003" data-no-toc>Northeast Blackout (2003)</h3>
+
+<ul>
+  <li>
+    About 50 million people in eight US states and Ontario lost power (<a href="https://www.cbsnews.com/detroit/news/20-years-ago-northeast-blackout-leaves-50-million-people-in-the-dark">CBS News</a>), some for up to four days, and the blackout contributed to almost 100 deaths (<a href="https://en.wikipedia.org/wiki/Northeast_blackout_of_2003">Wikipedia</a>).
+  </li>
+  <li>
+    Many cell phones stopped working while landlines mostly kept going (<a href="https://www.eweek.com/mobile/blackout-makes-communicating-difficult/">eWeek</a>).
+  </li>
+  <li>
+    The 126 communities on Detroit's water system were told to boil their water for five days (<a href="https://www.wwdmag.com/contaminants/detroit-water-safe-drink">WWD</a>).
+  </li>
+</ul>
+
+<h3 id="iberia2025" data-no-toc>Spain and Portugal Blackout (2025)</h3>
+
+<ul>
+  <li>
+    At least eight deaths may be linked to the outage, from causes like candle fires and generator fumes (<a href="https://en.wikipedia.org/wiki/2025_Iberian_Peninsula_blackout">Wikipedia</a>).
+  </li>
+  <li>
+    Most of the peninsula lost power for about ten hours, and web connections in Spain fell to 17% of normal, according to NetBlocks (<a href="https://www.france24.com/en/live-news/20250428-massive-blackout-hits-spain-and-portugal">AFP</a>).
+  </li>
+  <li>
+    Trains stopped across Spain, and emergency workers rescued about 35,000 people stranded on trains and in the subway (<a href="https://globalnews.ca/news/11154854/spain-portugal-blackout-cause-unknown-power-restored">Global News</a>). Card terminals and ATMs failed in parts of Portugal (<a href="https://observador.pt/especiais/caos-no-transito-comunicacoes-cortadas-e-corridas-as-lojas-o-longo-dia-em-que-um-apagao-paralisou-o-pais">Observador</a>), and people in Spain rushed to banks for cash (<a href="https://www.france24.com/en/live-news/20250428-massive-blackout-hits-spain-and-portugal">AFP</a>).
+  </li>
+</ul>
+
+<h3 id="india2012" data-no-toc>India Blackouts (2012)</h3>
+
+<ul>
+  <li>
+    Two grid failures on July 30 and 31 cut power across northern and eastern India. The second left about 620 million people in the dark, the largest blackout on record (<a href="https://www.csmonitor.com/World/Latest-News-Wires/2012/0731/World-s-biggest-blackout-620-million-people-without-power-in-India">CS Monitor</a>).
+  </li>
+</ul>
+
+<h3 id="crowdstrike2024" data-no-toc>CrowdStrike Outage (2024)</h3>
+
+<ul>
+  <li>
+    A faulty security update took down 8.5 million Windows machines (<a href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/">Microsoft</a>).
+  </li>
+</ul>
+
+<h3 id="rogers2022" data-no-toc>Rogers Outage, Canada (2022)</h3>
+
+<ul>
+  <li>
+    Canada's largest carrier went down for more than 12 hours, cutting off its 11 million-plus wireless customers and Fido's 3 million (<a href="https://www.theglobeandmail.com/business/article-rogers-interac-outage-services/">Globe and Mail</a>).
+  </li>
+  <li>
+    Interac debit went down nationwide, and police told people on the Rogers network to call 911 from a landline (<a href="https://www.theglobeandmail.com/business/article-rogers-interac-outage-services/">Globe and Mail</a>).
+  </li>
+</ul>
+
+<h3 id="optus2023" data-no-toc>Optus Outage, Australia (2023)</h3>
+
+<ul>
+  <li>
+    10 million customers and 400,000 businesses lost phone and internet service for about 12 hours (<a href="https://au.finance.yahoo.com/news/optus-outage-services-gradually-resuming-for-millions-of-aussies-but-may-take-hours-025933267.html">Yahoo Finance</a>).
+  </li>
+  <li>
+    Emergency (000) calls didn't work from Optus landlines and failed from some mobiles, and some businesses could only take cash (<a href="https://www.abc.net.au/news/2023-11-08/optus-outage-live-blog/103076996">ABC News</a>).
+  </li>
+</ul>
+
+<h3 id="quebec1989" data-no-toc>Quebec Geomagnetic Storm (1989)</h3>
+
+<ul>
+  <li>
+    A solar storm took Quebec's whole grid down in under two minutes, and 6 million people lost power for about nine hours (<a href="https://www.upi.com/Science_News/2012/07/15/When-the-sun-brought-darkness/UPI-62461342348260/">UPI</a>, quoting NASA).
+  </li>
+</ul>
+
+<h3 id="aws2025" data-no-toc>AWS Outage (2025)</h3>
+
+<ul>
+  <li>
+    A bug in one Amazon data center region caused about 14 hours of failures (<a href="https://aws.amazon.com/message/101925/">AWS</a>), taking down apps worldwide, including Alexa, Ring, Snapchat, and Fortnite (<a href="https://techradar.com/news/live/amazon-web-services-alexa-ring-snapchat-fortnite-down-october-2025">TechRadar</a>) and Reddit (<a href="https://www.techspot.com/news/109925-massive-aws-outage-takes-down-dozens-services-including.html">TechSpot</a>).
+  </li>
+</ul>
+
+<h3 id="ukraine2015" data-no-toc>Ukraine Power Grid Cyberattack (2015)</h3>
+
+<ul>
+  <li>
+    Russian hackers remotely opened breakers at three Ukrainian power companies, cutting power to about 225,000 customers (<a href="https://www.cisa.gov/uscert/ics/alerts/IR-ALERT-H-16-056-01">CISA</a>) for 1 to 6 hours. It was the first confirmed hack to take down a power grid (<a href="https://www.wired.com/2016/03/inside-cunning-unprecedented-hack-ukraines-power-grid/">Wired</a>).
+  </li>
+</ul>
+
+<h3 id="viasat2022" data-no-toc>Viasat Satellite Hack (2022)</h3>
+
+<ul>
+  <li>
+    On the day Russia invaded Ukraine, a cyberattack knocked tens of thousands of satellite internet modems offline, most in Ukraine and many elsewhere in Europe (<a href="https://www.viasat.com/perspectives/corporate/2022/ka-sat-network-cyber-attack-overview/">Viasat</a>).
+  </li>
+  <li>
+    It also cut remote control of 5,800 wind turbines in Germany (<a href="https://www.reuters.com/business/energy/satellite-outage-knocks-out-control-enercon-wind-turbines-2022-02-28/">Reuters</a>).
+  </li>
+</ul>
+
+<hr>
+
+<h2 id="preparation" data-checklist="media/internetdown/internet_down_checklist.pdf">How to Prepare</h2>
+
+<p>
+  Here's what to do and what to have.
+</p>
+
+<p class="download">
+  <a href="media/internetdown/internet_down_checklist.pdf">Printable Checklist (PDF)</a>
+  <small>Every item below as a checklist. Print it, save it to your phone, or send it to family.</small>
+</p>
+
+<h3 id="practices">Practices</h3>
+
+<p>
+  What to do once you think the internet is down, roughly in order.
+</p>
+
+<ul>
+  <li>
+    <b>First hour</b>
+    <ol>
+      <li>
+        <b>Confirm it's really down</b>: restart your phone and router, then ask a neighbor or walk to a store or gas station and see whether their card readers work. A dead router or a carrier outage is far more likely than the whole internet going down, and you don't want to start rationing over a broken modem.
+      </li>
+      <li>
+        <b>Turn on the radio</b>: tune to your area's main AM news station or the NOAA weather channel, and check back on the hour. Officials will use broadcast radio to say what's happening and how long it might last, and the largest AM stations are built to stay on the air in emergencies. Write your station's frequency on your paper list ahead of time.
+      </li>
+      <li>
+        <b>Charge everything</b>: phones, power banks, laptops, headlamps, and the power station, while the power is still on. Whatever took out the internet may take out the grid next.
+      </li>
+      <li>
+        <b>Fill the bathtub and any empty containers</b>: water systems run on electric pumps and networked controls, so pressure can drop without warning.
+      </li>
+      <li>
+        <b>Text, don't call</b>: send short texts to family instead of calling, if your phone has any signal. Texts use less of the network and often get through when calls don't. If nothing goes through, fall back on your <a href="#family">family plan</a>: the out-of-state contact and the meeting place.
+      </li>
+    </ol>
+  </li>
+  <li>
+    <b>First day</b>
+    <ol>
+      <li>
+        <b>Top up what's still for sale</b>: if a store or gas station is open and taking cash, fill the gas tank and pick up prescriptions and anything you're short on. Lines form and shelves empty within hours, so go early, and buy what you need rather than a cart of everything.
+      </li>
+      <li>
+        <b>Check on neighbors</b>: especially older or disabled ones, and anyone who lives alone. They may not have a radio, and you'll want each other's help if this lasts.<span data-climate="cold hot"> They're also the most likely to die in extreme heat or cold, often alone at home.</span>
+      </li>
+      <li data-climate="cold">
+        <b>Keep the heat in</b>: pick one small room to live and sleep in, ideally one with few windows. Close it off, hang blankets over the doorways, and close the curtains at night. On sunny days, open the curtains on sunny windows and close them again before dark.
+      </li>
+      <li data-climate="cold">
+        <b>Protect your pipes</b>: if the house is losing heat, let a faucet on an outside wall drip, and open the cabinet doors under sinks. If it'll stay below freezing inside for days, shut off the main water valve and open the lowest faucet to drain the pipes. A burst pipe floods the house and takes your water with it.
+      </li>
+      <li data-climate="hot">
+        <b>Keep the heat out</b>: close the blinds and windows on the sunny side during the day, and open windows at night once it's cooler outside than in. Spend the hottest hours in the lowest, shadiest room, and save chores for morning and evening.
+      </li>
+      <li>
+        <b>Save your phone battery</b>: turn on low power mode, lower the brightness, and switch to airplane mode when you don't need it. A phone searching for a signal drains its battery fast, so turn it on at set times, like on the hour, to check for service.
+      </li>
+      <li>
+        <b>Eat from the fridge first</b>: if the power is out too, eat what's in the fridge, then the freezer, then the pantry, and keep the doors shut. Food in a closed fridge stays safe for about 4 hours; a full freezer, about 48 (<a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/emergencies/keep-your-food-safe-during-emergencies">USDA</a>).
+      </li>
+      <li>
+        <b>Unplug electronics</b> if the power goes out: everything but one lamp, which tells you when it's back. A surge when the power returns can damage whatever's plugged in.
+      </li>
+    </ol>
+  </li>
+  <li>
+    <b>Until it's back</b>
+    <ol>
+      <li>
+        <b>Assume it'll last</b>: plan for at least two weeks until the radio says otherwise. Use water and fuel as if you won't get more, but keep eating normally; you need the calories, and the food is there for this.<span data-climate="hot"> In heat, never ration drinking water unless officials tell you to: drink what you need today and cut back on washing instead (<a href="https://www.ready.gov/water">Ready.gov</a>).</span>
+      </li>
+      <li>
+        <b>Drive only when you have to</b>
+      </li>
+      <li>
+        <b>Keep washing your hands</b>: before eating and after using the toilet bucket. Diarrheal illness is the main health risk once water and sanitation break down.
+      </li>
+      <li>
+        <b>Keep a paper log</b>: write down radio updates, which stores and stations are open, and when. Without a phone, nothing else will remember it for you.
+      </li>
+      <li data-climate="cold">
+        <b>Watch for hypothermia</b>: shivering, exhaustion, fumbling hands, confusion, slurred speech, or drowsiness; in babies, bright red, cold skin and very low energy. Get the person somewhere warm, out of wet clothes, and under blankets, warming the chest first, and give warm drinks if they're awake (<a href="https://www.cdc.gov/winter-weather/prevention/index.html">CDC</a>). If you can't keep warm at home, go to a warming center.
+      </li>
+      <li data-climate="hot">
+        <b>Watch for heat illness</b>: heavy sweating, thirst, headache, dizziness, nausea, and weakness are heat exhaustion: move somewhere cooler, take off extra clothing, wash the face and neck with cool water, and sip water. Confusion, slurred speech, fainting, or seizures are heat stroke, which can kill within the hour: soak the person's clothes and skin, put wet cloths on the neck, armpits, and groin, fan them, and get help (<a href="https://www.cdc.gov/niosh/heat-stress/about/illnesses.html">CDC</a>). If you can't keep cool at home, go to a cooling center.
+      </li>
+    </ol>
+  </li>
+</ul>
+
+<h3 id="household">Your Household</h3>
+
+<p>
+  Enter who you're preparing for, for how long, and what your climate is like, and every amount below updates to match, along with the costs. Items that don't apply, like formula with no babies, disappear, and items your climate needs appear with a tag. Check items off as you get them; your checks stay in this browser.
+</p>
+
+<div id="household-panel" hidden>
+  <div class="calculator">
+    <label>Adults <input type="number" id="hh-adults" min="0" max="99" value="1"></label>
+    <label>Kids <input type="number" id="hh-kids" min="0" max="99" value="0"></label>
+    <label>Babies <input type="number" id="hh-babies" min="0" max="99" value="0"></label>
+    <label>Dogs <input type="number" id="hh-dogs" min="0" max="99" value="0"></label>
+    <label>Cats <input type="number" id="hh-cats" min="0" max="99" value="0"></label>
+    <label>Days <input type="number" id="hh-days" min="1" max="365" value="30"></label>
+  </div>
+  <p class="climate-choice">
+    <label><input type="checkbox" id="hh-cold">Cold winters</label>
+    <label><input type="checkbox" id="hh-hot">Hot summers</label>
+  </p>
+  <p class="presets">
+    <button type="button" data-days-preset="7">7 days</button>
+    <button type="button" data-days-preset="14">14 days</button>
+    <button type="button" data-days-preset="30">30 days</button>
+    <button type="button" data-days-preset="90">90 days</button>
+  </p>
+  <p class="household-summary" id="hh-summary"></p>
+  <p class="download">
+    <a id="hh-print" href="media/internetdown/internet_down_checklist.html" data-href="media/internetdown/internet_down_checklist.html">Print My List</a>
+    <button type="button" id="hh-shop">Copy Shopping List</button>
+    <button type="button" data-copy="message-agent">Copy Agent Prompt</button>
+    <button type="button" id="hh-share">Share These Numbers</button>
+    <small>Kids are 2 to 17; babies are under 2. Check a climate if you get weeks of nights below freezing (cold winters) or weeks of days above 90°F (hot summers), or both, and prepare for your worst season, not today's weather. Tier 1 food and stored water cover the first two weeks, and Tier 2 staples cover the rest. Costs are rough estimates.</small>
+  </p>
+</div>
+
+<noscript>
+  <p>
+    Without JavaScript, amounts are for one person (or one household) and a 30-day plan, and the items for cold winters and hot summers all show, tagged.
+  </p>
+</noscript>
+
+<h3 id="tier_1" data-have data-shop>Tier 1</h3>
+
+<p>
+  Estimated cost for your household: <span data-cost-for="tier_1">$350</span>, plus the cash itself.
+</p>
+
+<ol>
+  <li>
+    <b>Cash.</b>
+    <ul>
+      <li>
+        <b>Amount</b>: $500-2,000 per household, or a few weeks of normal spending.
+      </li>
+      <li>
+        <b>Small bills</b>: mostly 1s, 5s, 10s, and 20s. Stores may not be able to make change, and nobody will break a $100.
+      </li>
+      <li data-no-checklist>
+        <b>Why it's first</b>: card readers, ATMs, and payment apps all need a network. Cash is the only way to pay that works offline.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Water, 2 weeks.</b>
+    <ul>
+      <li>
+        <b>Stored water</b> <span class="qty" data-qty="14" data-per="everyone" data-scale="linear" data-window="first" data-unit="gal" data-price="1" data-hot="2">14 gal per person</span><span class="climate" data-climate="hot">Doubled for hot summers</span>: 1 gallon per person per day for up to two weeks, in 7-gallon jugs like the Reliance Aqua-Tainer or in cases of bottled water. About half is for drinking; the rest is for cooking and washing.<span data-climate="hot"> In very hot weather, people need up to twice as much (<a href="https://www.ready.gov/water">Ready.gov</a>).</span>
+      </li>
+      <li>
+        <b>Filter</b> <span class="qty" data-qty="1" data-per="household" data-price="40">1 per household</span>: a squeeze filter like the Sawyer Squeeze (~$40) or a gravity filter like the Platypus GravityWorks. Once stored water runs out, it turns tub, creek, or rain water into drinking water. Filters remove bacteria and parasites, not chemicals.
+      </li>
+      <li>
+        <b>Unscented bleach</b> <span class="qty" data-qty="1" data-per="household" data-unit="bottle|bottles" data-price="5">1 bottle per household</span>: regular household bleach (5-9% sodium hypochlorite, not scented or "splash-less") as a backup for treating water: 8 drops per gallon of clear water, 16 if it's cloudy, then wait 30 minutes (<a href="https://www.cdc.gov/water-emergency/media/pdfs/make-water-safe-during-emergency-p.pdf">CDC</a>). Bleach loses strength over time, so replace it yearly. The same bottle doubles as disinfectant.
+      </li>
+      <li>
+        <b>Bathtub</b>: fill it the moment you hear about an outage, since water pressure can fail if the utility's pumps or controls go down. Use it for flushing and washing; for drinking, filter it or use a tub liner like the WaterBOB (~100 gallons).
+      </li>
+      <li data-no-checklist>
+        <b>Why not store 30 days</b>: a full 30 days is ~250 lb of water per person, so past two weeks the filter is the better plan.
+      </li>
+      <li data-no-checklist>
+        <b>Rotation</b>: refill containers you filled from the tap every 6 months, and replace store-bought bottles by their date (<a href="https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html">CDC</a>). Keep both out of sunlight.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Food, 2 weeks of things you already eat.</b> The amounts are a rough guide at 2,000 calories per person per day; swap in what your household actually eats.
+    <ul>
+      <li>
+        <b>Canned goods</b> <span class="qty" data-qty="14" data-per="person" data-scale="linear" data-window="first" data-unit="can|cans" data-price="2">14 cans per person</span>: soup, chili, beans, tuna, chicken, vegetables, and fruit. They're already cooked, so you can eat them cold if you can't cook.
+      </li>
+      <li>
+        <b>Peanut butter</b> <span class="qty" data-qty="1" data-per="person" data-scale="linear" data-window="first" data-unit="jar|jars" data-price="4">1 jar per person</span>: about 2,700 calories per 16 oz jar, with protein and fat, no cooking, and months of shelf life.
+      </li>
+      <li>
+        <b>Oats</b> <span class="qty" data-qty="1" data-per="person" data-scale="linear" data-window="first" data-unit="canister|canisters" data-price="5">1 canister per person</span>: rolled or quick oats. Quick oats soften in cold water or milk if you can't cook.
+      </li>
+      <li>
+        <b>Pasta</b> <span class="qty" data-qty="3" data-per="person" data-scale="linear" data-window="first" data-unit="lb" data-price="1.5">3 lb per person</span>: cheap calories, but it takes a lot of water and fuel to cook.
+      </li>
+      <li>
+        <b>Rice</b> <span class="qty" data-qty="3" data-per="person" data-scale="linear" data-window="first" data-unit="lb" data-price="1">3 lb per person</span>: white rice keeps for years; brown rice goes rancid in months.
+      </li>
+      <li>
+        <b>Shelf-stable milk</b> <span class="qty" data-qty="4" data-per="person" data-scale="linear" data-window="first" data-unit="quart|quarts" data-price="2">4 quarts per person</span>: boxed UHT milk (e.g. Horizon or Parmalat) or powdered milk, which keeps for months unopened without a fridge.
+      </li>
+      <li>
+        <b>Ready-to-eat snacks</b> <span class="qty" data-qty="3" data-per="person" data-scale="linear" data-window="first" data-unit="box|boxes" data-price="5">3 boxes per person</span>: granola or protein bars, crackers, trail mix, and jerky. No prep, and good for morale.
+      </li>
+      <li>
+        <b>Coffee or tea</b>, if you drink it: instant coffee works without a coffee maker, and caffeine withdrawal headaches are miserable.
+      </li>
+      <li>
+        <b>Manual can opener</b> <span class="qty" data-qty="1" data-per="household" data-price="15">1 per household</span>: a hand-crank one like the OXO Good Grips (~$15). Electric openers won't work, and not every can has a pull tab.
+      </li>
+      <li data-no-checklist>
+        <b>Skip 25-year freeze-dried buckets</b>: they're expensive, and you'll never rotate them.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Medicine.</b> Full list <a href="#medicine">below</a>.
+    <ul>
+      <li data-no-checklist>
+        <b>Prescriptions</b>: a 90-day supply of anything you take daily (ask your doctor; many insurers allow it). Pharmacies may not be able to process refills during an outage.
+      </li>
+      <li data-no-checklist>
+        <b>Basic OTC kit</b>: pain reliever, allergy pills, diarrhea medicine, and bandages to start.
+      </li>
+      <li>
+        <b>Spare glasses or contacts</b>: an old pair of glasses or an extra box of contacts. You can't order replacements, and losing your only pair can mean you can't drive.
+      </li>
+      <li data-no-checklist>
+        <b>Expiration dates</b>: expired OTC pills mostly keep their potency, so don't stress about dates.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Light, power, and alerts.</b>
+    <ul>
+      <li>
+        <b>Headlamps</b> <span class="qty" data-qty="1" data-per="person" data-price="35">1 per person</span>: e.g. a Petzl Tikka or Black Diamond Spot (~$30-50). Hands-free light for cooking, first aid, and stairwells; a building's emergency lights are only required to last about 90 minutes.
+      </li>
+      <li>
+        <b>AA/AAA batteries</b> <span class="qty" data-qty="1" data-per="person" data-scale="sqrt" data-base="30" data-unit="pack of 24|packs of 24" data-price="15">1 pack of 24 per person</span>: enough to replace everything twice. Lithium ones like Energizer Ultimate Lithium last up to 20 years in storage and work better in the cold.
+      </li>
+      <li>
+        <b>Power banks</b> <span class="qty" data-qty="1" data-per="person" data-min="2" data-price="30">1 per person (at least 2)</span><span class="climate" data-climate="hot">Key in hot summers</span>: 10,000-20,000 mAh each (e.g. Anker), kept charged. A 10,000 mAh bank charges a typical phone about twice.<span data-climate="hot"> In summer they also run your fans.</span>
+      </li>
+      <li data-climate="hot">
+        <b>Battery fans</b> <span class="qty" data-qty="1" data-per="person" data-price="25">1 per person</span><span class="climate">For hot summers</span>: a rechargeable or USB fan (e.g. a clip-on or desk fan, ~$20-30) that runs for hours off a power bank. Fans help only while it's under 90°F indoors; above that, they can heat you up instead, so wet your skin and go somewhere cooler (<a href="https://www.cdc.gov/heat-health/about/index.html">CDC</a>).
+      </li>
+      <li>
+        <b>Radio</b> <span class="qty" data-qty="1" data-per="household" data-price="60">1 per household</span>: a hand-crank or battery AM/FM/NOAA weather radio, such as the Midland ER310 or Eton FRX3 (~$50-70). When the internet is down, broadcast radio is how officials will reach you.
+      </li>
+      <li>
+        <b>Emergency alerts</b>: make sure emergency alerts are turned on in your phone's settings, and sign up for your county's text alerts (<a href="https://www.ready.gov/alerts">Ready.gov</a> explains how). They're how officials reach you while phones still work.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Paper.</b> Keep these in a waterproof folder.
+    <ul>
+      <li>
+        <b>Phone numbers</b>: family, friends, doctors, your landlord, your employer, and an out-of-state contact. Most people know two or three numbers by heart.
+      </li>
+      <li>
+        <b>Radio frequencies</b>: your area's main AM news station and an FM backup (look up your ZIP code on <a href="https://radio-locator.com">Radio-Locator</a>), and which of the seven NOAA weather channels covers you (find your county on the <a href="https://www.weather.gov/nwr/counties">National Weather Service's list</a>). You can't look them up once the internet is down.
+      </li>
+      <li>
+        <b>Printed local map</b>: a road atlas or printouts, with the <a href="#places">places to know</a> marked.
+      </li>
+      <li>
+        <b>Copies of IDs</b>: driver's license, passport, and birth certificate. They prove who you are to banks, pharmacies, and shelters when their systems can't look you up.
+      </li>
+      <li>
+        <b>Insurance info</b>: health insurance cards (front and back), plus your renter's or home and car policy numbers and claims phone numbers.
+      </li>
+      <li>
+        <b>Account numbers</b>: bank, credit cards, and utilities, with their phone numbers, so you can sort things out when systems come back.
+      </li>
+      <li>
+        <b>Medication list</b>: your medications, doses, allergies, and doctors' numbers. Keep one copy in the med kit and one in your wallet.
+      </li>
+      <li data-no-checklist>
+        <b>Why paper</b>: all of this lives on your phone, which is a single point of failure that'll be dead or useless within days.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Your digital life.</b> Set these up while you're online, then switch to airplane mode and check that each one opens.
+    <ul>
+      <li>
+        <b>Offline maps</b>: <a href="https://organicmaps.app">Organic Maps</a> or <a href="https://osmand.net">OsmAnd</a>, with your state or region downloaded ahead of time. Both navigate by GPS, which works without internet or cell service.
+      </li>
+      <li>
+        <b>Passwords</b>: a password manager that opens offline on your phone and laptop. Test yours, since some have limits: Bitwarden, for example, is read-only offline and has to be unlocked already (<a href="https://bitwarden.com/help/using-bitwarden-offline/">Bitwarden</a>). Keep your email and bank passwords on paper too, locked up.
+      </li>
+      <li>
+        <b>Sign-in codes</b>: an authenticator app, which makes codes without internet or cell service (<a href="https://support.google.com/accounts/answer/1066447">Google</a>), plus printed backup codes. If the internet comes back before your cell service does, texted codes won't reach you.
+      </li>
+      <li>
+        <b>Files and photos</b>: copies of anything you'd miss that lives only in the cloud, on a laptop or external drive. Start with medical records, IDs, and family photos.
+      </li>
+      <li>
+        <b>Bank statements</b>: a recent one for each account, printed or saved. If a cyberattack scrambles the records, it's your proof of what you had.
+      </li>
+      <li>
+        <b>Things to do</b>: music, podcasts, shows, and books, downloaded to your phone or tablet. Streaming won't work.
+      </li>
+      <li>
+        <b>Physical keys</b>: a metal key for any smart lock, and practice opening your garage door by hand.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Reaching people nearby.</b> Your <a href="#family">family plan</a> covers where to meet. These cover how to find each other before then.
+    <ul>
+      <li>
+        <b>A place for notes</b>: agree on one spot at each person's home, like inside the front door, to leave a paper note saying where you went, when, and when you'll be back.
+      </li>
+      <li>
+        <b>Who goes to whom</b>: decide now who stays put, who does the traveling, and how long to wait before going to look. Two people looking for each other can miss each other all day.
+      </li>
+      <li>
+        <b>Walkie-talkies</b> <span class="qty" data-qty="1" data-per="household" data-unit="pair|pairs" data-price="40">1 pair per household</span>: FRS radios, which need no license (<a href="https://www.fcc.gov/general/family-radio-service-frs">FCC</a>), for family or neighbors close by. Test how far yours reach, since buildings and hills cut the range far below what's on the box, and write down a channel and check-in times. GMRS radios can reach farther but need a license, which lasts ten years (<a href="https://www.fcc.gov/general-mobile-radio-service-gmrs">FCC</a>).
+      </li>
+      <li>
+        <b>Texting by satellite</b>: an iPhone 14 or later can text from outdoors with no cell service or Wi-Fi (<a href="https://support.apple.com/120930">Apple</a>). Turn on iMessage ahead of time, make your family emergency contacts so they can text you first, and try the demo in Settings. The Pixel 9 and later, except the 9a, can reach emergency services by satellite (<a href="https://support.google.com/pixelphone/answer/15254448">Google</a>). Like Starlink, this may not work if the whole internet is down.
+      </li>
+    </ul>
+  </li>
+</ol>
+
+<h3 id="tier_2" data-have data-shop>Tier 2</h3>
+
+<p>
+  Estimated cost for your household: <span data-cost-for="tier_2">$1,920</span>. Starlink and the minimal power setup are about $1,450 of that.
+</p>
+
+<ol start="9">
+  <li>
+    <b>Extend food past two weeks.</b> Staples for the rest of your plan after Tier 1's two weeks, at 2,000 calories per person per day:
+    <ul>
+      <li>
+        <b>White rice</b> <span class="qty" data-qty="15" data-per="person" data-scale="linear" data-base="30" data-window="rest" data-unit="lb" data-price="1">8 lb per person</span>: about 1,650 calories per pound, the cheapest calories that store for years.
+      </li>
+      <li>
+        <b>Dried beans or lentils</b> <span class="qty" data-qty="8" data-per="person" data-scale="linear" data-base="30" data-window="rest" data-unit="lb" data-price="1.5">5 lb per person</span>: about 1,550 calories per pound, plus the protein and fiber rice lacks. Lentils cook in 20-30 minutes without soaking, which saves fuel.
+      </li>
+      <li>
+        <b>Oats</b> <span class="qty" data-qty="5" data-per="person" data-scale="linear" data-base="30" data-window="rest" data-unit="lb" data-price="1.5">3 lb per person</span>: about 1,700 calories per pound of breakfast.
+      </li>
+      <li>
+        <b>Peanut butter</b> <span class="qty" data-qty="2" data-per="person" data-scale="linear" data-base="30" data-window="rest" data-unit="jar|jars" data-price="4">2 jars per person</span>: 16 oz jars, about 2,700 calories each.
+      </li>
+      <li>
+        <b>Cooking oil</b> <span class="qty" data-qty="1" data-per="person" data-scale="linear" data-base="30" data-window="rest" data-unit="quart|quarts" data-price="5">1 quart per person</span>: about 7,700 calories per quart. Rice and beans alone are very lean, and oil is the densest way to add calories.
+      </li>
+      <li>
+        <b>Salt</b> <span class="qty" data-qty="1" data-per="household" data-window="rest" data-unit="canister|canisters" data-price="2">1 canister per household</span>: a 26 oz canister makes rice and beans edible and replaces what you sweat out.
+      </li>
+      <li>
+        <b>Sugar</b> <span class="qty" data-qty="1" data-per="household" data-window="rest" data-unit="bag (4 lb)|bags (4 lb)" data-price="4">1 bag (4 lb) per household</span>: quick calories that keep forever.
+      </li>
+      <li>
+        <b>Canned vegetables</b> <span class="qty" data-qty="10" data-per="person" data-scale="linear" data-base="30" data-window="rest" data-unit="can|cans" data-price="1.5">6 cans per person</span>: for vitamins and variety.
+      </li>
+      <li>
+        <b>Canned meat or fish</b> <span class="qty" data-qty="10" data-per="person" data-scale="linear" data-base="30" data-window="rest" data-unit="can|cans" data-price="3">6 cans per person</span>: tuna, chicken, salmon, or Spam. Protein that's already cooked.
+      </li>
+      <li>
+        <b>Multivitamin</b> <span class="qty" data-qty="30" data-per="person" data-scale="linear" data-base="30" data-window="rest" data-unit="tablet|tablets" data-price="0.05">16 tablets per person</span>: one a day covers what a rice-and-beans diet lacks, such as vitamin C.
+      </li>
+      <li data-no-checklist>
+        <b>Rotation</b>: buy what you'll actually eat in normal cooking, and use the oldest first so nothing expires on the shelf.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Internet: Starlink Mini.</b>
+    <ul>
+      <li data-no-checklist>
+        <b>What it does</b>: gives you internet from satellites when local fiber and cell towers are both down, as in a hurricane or a regional outage. It may not help if the whole internet goes down, since its satellites still hand traffic off to networks on the ground (<a href="https://www.theregister.com/2026/02/12/starlink_challenges/">The Register</a>).
+      </li>
+      <li>
+        <b>Hardware</b> <span class="qty" data-qty="1" data-per="household" data-price="199">1 per household</span>: ~$199, varies by promotion.
+      </li>
+      <li>
+        <b>Standby mode</b>: ~$5-10/month depending on the source, at roughly 0.5 Mbps. Enough for messaging, maps, and reactivating full service, and it means you aren't trying to buy a plan in the middle of an outage.
+      </li>
+      <li data-no-checklist>
+        <b>Roam plan</b>: full speed only when you need it, roughly $50+/month.
+      </li>
+      <li>
+        <b>Sky view</b>: it needs a clear view of the sky from a balcony or window. The Starlink app checks for obstructions; test it now, not during an outage.
+      </li>
+      <li data-no-checklist>
+        <b>Lease</b>: check your lease before mounting anything outside.
+      </li>
+      <li data-no-checklist>
+        <b>Power</b>: it draws about 25-40 W. It reportedly runs from a 100 W USB-C PD power bank, though I haven't tested this.
+      </li>
+      <li data-no-checklist>
+        <b>Pricing</b>: it changes often. Check <a href="https://www.starlink.com">starlink.com</a>; sources: <a href="https://www.notebookcheck.net/Starlink-moving-subscribers-of-10-month-data-plan-to-5-Standby-Mode.1213510.0.html">Notebookcheck</a>, <a href="https://www.basenor.com/blogs/news/starlink-mini-kit-now-available-in-the-u-s-pricing-breakdown">Basenor</a>.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Power, minimal (~$1,250).</b> Runs Starlink Mini and phones.
+    <ul>
+      <li data-no-checklist>
+        <b>Daily need</b>: ~1 kWh: Starlink Mini 0.7 (about 30 W all day), phones and laptops 0.2. Running Starlink only a few hours a day cuts it a lot.
+      </li>
+      <li>
+        <b>Battery</b> <span class="qty" data-qty="1" data-per="household" data-price="800">1 per household</span>: a 1 kWh LiFePO4 power station, e.g. the EcoFlow DELTA 3 Plus. LiFePO4 (lithium iron phosphate) lasts thousands of charge cycles and is less fire-prone than other lithium batteries, which matters indoors.
+      </li>
+      <li>
+        <b>Solar panel</b> <span class="qty" data-qty="1" data-per="household" data-price="450">1 per household</span>: one 400 W folding panel, which refills ~1 kWh on a sunny day.<span data-climate="cold"> Expect much less in winter, with short days, low sun, and snow to brush off, so run Starlink fewer hours.</span>
+      </li>
+      <li data-no-checklist>
+        <b>Apartment catch</b>: the panel needs direct sun on a balcony; light through window glass gives much less.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Cooking without power.</b>
+    <ul>
+      <li>
+        <b>Stove</b> <span class="qty" data-qty="1" data-per="household" data-price="40">1 per household</span>: for outside use only, a single-burner butane stove (e.g. Gas One or Iwatani, ~$25-90) or a camping canister stove<span data-climate="cold"> (isobutane, not butane, where winters are cold)</span>.<span data-climate="cold"> Butane barely vaporizes near freezing, so a butane stove sputters in winter; isobutane-propane canisters (e.g. for an MSR PocketRocket or Jetboil) keep working below it.</span>
+      </li>
+      <li>
+        <b>Fuel</b> <span class="qty" data-qty="10" data-per="household" data-scale="linear" data-unit="canister|canisters" data-price="3">22 canisters per household</span>: 8 oz butane canisters. Each lasts about 1.5-2 hours on high.
+      </li>
+      <li data-no-checklist>
+        <b>Cook outside only</b>: in a yard, driveway, or open patio, away from doors and windows. The CDC says never to use a camping stove inside a home, tent, or camper (<a href="https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html">CDC</a>), and opening a window doesn't make it safe.
+      </li>
+      <li data-no-checklist>
+        <b>Nowhere outside to cook</b>: skip the stove, and stock more canned food in place of the rice, beans, and pasta. It's already cooked, so you can eat it cold.
+      </li>
+      <li data-no-checklist>
+        <b>Never indoors</b>: camping stoves, charcoal grills, and generators, including in a garage or on an enclosed balcony. Carbon monoxide poisoning killed people during the Texas freeze and kills people in nearly every major outage.
+      </li>
+      <li data-no-checklist>
+        <b>Lease</b>: check it. Many ban open flames or fuel storage.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Sanitation.</b> People forget this one. If the water stops, you can still flush by pouring a gallon or two (tub water works) straight into the bowl. If it stops for long, you need a backup toilet, and waste becomes a health problem within days.
+    <ul>
+      <li>
+        <b>Heavy trash bags</b> <span class="qty" data-qty="0.35" data-per="person" data-scale="linear" data-min="1" data-unit="box of 20|boxes of 20" data-price="20">1 box of 20 per person</span>: contractor bags, 3 mil or thicker, in boxes of 20. They line the toilet bucket and hold trash if pickup stops.
+      </li>
+      <li>
+        <b>5-gallon bucket</b> <span class="qty" data-qty="1" data-per="household" data-price="25">1 per household</span>: with a snap-on toilet seat lid, like the Reliance Luggable Loo (~$20-30). The emergency toilet.
+      </li>
+      <li>
+        <b>Kitty litter or sawdust</b> <span class="qty" data-qty="0.45" data-per="person" data-scale="linear" data-min="1" data-unit="bag|bags" data-price="12">1 bag per person</span>: 20-40 lb bags. A scoop after each use controls smell and moisture.
+      </li>
+      <li>
+        <b>Toilet paper</b> <span class="qty" data-qty="4" data-per="person" data-scale="linear" data-unit="roll|rolls" data-price="0.75">9 rolls per person</span>: more than you think.
+      </li>
+      <li>
+        <b>Soap</b> <span class="qty" data-qty="1" data-per="person" data-scale="linear" data-base="30" data-unit="bar|bars" data-price="1.5">1 bar per person</span>: bar or liquid. Handwashing is the main defense against the diarrheal illnesses that spread when sanitation breaks down.
+      </li>
+      <li>
+        <b>Wipes</b> <span class="qty" data-qty="1" data-per="person" data-scale="linear" data-unit="pack of 80|packs of 80" data-price="4">3 packs of 80 per person</span>: unscented baby wipes, for washing yourself when you can't shower. Don't flush them.
+      </li>
+      <li>
+        <b>Hand sanitizer</b> <span class="qty" data-qty="1" data-per="person" data-scale="sqrt" data-base="30" data-unit="bottle|bottles" data-price="4">1 bottle per person</span>: at least 60% alcohol, for when there's no water to wash with.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Warmth, cooling, and safety.</b>
+    <ul>
+      <li>
+        <b>Sleeping bag or heavy blankets</b> <span class="qty" data-qty="1" data-per="person" data-price="70">1 per person</span><span class="climate" data-climate="cold">Key in cold winters</span>: a sleeping bag rated to 20-30°F<span data-climate="cold"> (0°F where winters are cold)</span> for each person, or wool blankets. Without heat, a home can get dangerously cold in a day or two; hypothermia was the leading cause of death in the 2021 Texas freeze, and ice storms kill more people than collapse scenarios.
+      </li>
+      <li data-climate="cold">
+        <b>Warm layers</b> <span class="qty" data-qty="1" data-per="everyone" data-unit="set|sets" data-price="60">1 set per person</span><span class="climate">For cold winters</span>: a wool or synthetic base layer, wool socks, a hat, and gloves for each person, worn indoors and to bed. Cotton holds sweat and stays cold.
+      </li>
+      <li data-climate="cold">
+        <b>Indoor-safe propane heater</b> <span class="qty" data-qty="1" data-per="household" data-price="110">1 per household</span><span class="climate">For cold winters</span>: a heater rated for indoor use, with automatic shutoffs for low oxygen and tipping over, like the Mr. Heater Buddy (~$90-130). It heats one closed-off room. Crack a window, keep the CO detector in the same room, and never heat with a camp stove, grill, or oven. Check your lease, since some ban propane indoors.
+      </li>
+      <li data-climate="cold">
+        <b>Heater fuel</b> <span class="qty" data-qty="14" data-per="household" data-scale="linear" data-unit="cylinder|cylinders" data-price="6">30 cylinders per household</span><span class="climate">For cold winters</span>: 1 lb propane cylinders, about one a day. Each runs a Buddy about 5 hours on low; a hose and filter to run it off a 20 lb tank is cheaper per hour.
+      </li>
+      <li data-climate="cold">
+        <b>Hand warmers</b> <span class="qty" data-qty="0.5" data-per="person" data-scale="sqrt" data-base="30" data-min="1" data-unit="box of 40|boxes of 40" data-price="25">1 box of 40 per person</span><span class="climate">For cold winters</span>: air-activated packs like HotHands, which stay warm for hours with no fuel or power. Tuck them into a sleeping bag, or into gloves for trips outside.
+      </li>
+      <li data-climate="cold">
+        <b>Window insulation kit</b> <span class="qty" data-qty="1" data-per="household" data-price="20">1 per household</span><span class="climate">For cold winters</span>: plastic film and tape for the windows of the room you'll heat, like 3M's kit. It stops drafts and holds in heat; heavy curtains or blankets over the glass help too.
+      </li>
+      <li data-climate="hot">
+        <b>Cooling towels and spray bottle</b> <span class="qty" data-qty="1" data-per="person" data-price="10">1 per person</span><span class="climate">For hot summers</span>: a wet towel on the neck and a mist of water on the skin cool you as they dry, without power, and work best in dry heat.
+      </li>
+      <li data-climate="hot">
+        <b>Reflective window film or blackout curtains</b> <span class="qty" data-qty="1" data-per="household" data-price="40">1 per household</span><span class="climate">For hot summers</span>: for the windows that get afternoon sun. Blocking the sun before it comes through the glass keeps a room noticeably cooler.
+      </li>
+      <li>
+        <b>Fire extinguisher</b> <span class="qty" data-qty="1" data-per="household" data-price="45">1 per household</span>: an ABC-rated one, 5 lb or larger (e.g. First Alert or Kidde). Candles, stoves, and space heaters start fires, and the fire department may be slow to arrive.
+      </li>
+      <li>
+        <b>CO detector</b> <span class="qty" data-qty="1" data-per="household" data-price="30">1 per household</span><span class="climate" data-climate="cold">Key in cold winters</span>: battery-powered, or plug-in with a battery backup, since a plug-in alone dies with the power. Stoves, generators, and cars running near the building all make carbon monoxide, which you can't smell.
+      </li>
+      <li>
+        <b>Gas tank above half</b>: keep it there from now on. Pumps need power and a network, and your car is also a radio, a charger, and a heater.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Pets and babies, if applicable.</b>
+    <ul>
+      <li>
+        <b>Pet food</b> <span class="qty" data-qty="2" data-per="pet" data-scale="linear" data-unit="week&#x27;s supply|weeks&#x27; supply" data-price="15">5 weeks' supply per pet</span>: what they already eat, since a sudden switch upsets their stomachs. Plus water: a dog needs about an ounce per pound per day.
+      </li>
+      <li>
+        <b>Litter</b> <span class="qty" data-qty="1" data-per="cat" data-scale="linear" data-unit="bag|bags" data-price="12">3 bags per cat</span>: the kind your cat already uses.
+      </li>
+      <li>
+        <b>Pet medications, vaccination records, and a carrier or leash</b> <span class="qty" data-qty="1" data-per="pet" data-price="30">1 per pet</span>: shelters that take pets often require records and crates.
+      </li>
+      <li>
+        <b>Formula</b> <span class="qty" data-qty="2" data-per="baby" data-scale="linear" data-unit="week&#x27;s supply|weeks&#x27; supply" data-price="35">5 weeks' supply per baby</span>: your usual brand. Ready-to-feed formula needs no clean water, which matters if the taps stop.
+      </li>
+      <li>
+        <b>Diapers and wipes</b> <span class="qty" data-qty="112" data-per="baby" data-scale="linear" data-unit="diaper|diapers" data-price="0.3">240 diapers per baby</span>: in the current size and the next size up, since babies grow.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Morale.</b> Long outages are boring and stressful, especially for kids.
+    <ul>
+      <li>
+        <b>Paper books</b> <span class="qty" data-qty="2" data-per="person" data-scale="sqrt" data-base="30" data-unit="book|books" data-price="8">2 books per person</span>: a few you've been meaning to read. E-readers and tablets die with the power.
+      </li>
+      <li>
+        <b>Cards and board games</b> <span class="qty" data-qty="1" data-per="household" data-price="40">1 per household</span>: a deck of cards, Uno, and a couple of board games. Something to do together after dark.
+      </li>
+      <li>
+        <b>For kids</b> <span class="qty" data-qty="1" data-per="kid" data-scale="sqrt" data-base="30" data-price="20">1 per kid</span>: coloring books, crayons, puzzles, and a favorite small toy. Something familiar to do helps them cope.
+      </li>
+      <li>
+        <b>Treats</b> <span class="qty" data-qty="1" data-per="person" data-scale="sqrt" data-unit="bag|bags" data-price="5">2 bags per person</span>: chocolate, candy, or whatever your household's comfort food is. Small comforts go a long way when everything else is hard.
+      </li>
+      <li>
+        <b>Notebooks and pens</b> <span class="qty" data-qty="1" data-per="household" data-price="8">1 per household</span>: for the paper log, lists, and notes to neighbors.
+      </li>
+    </ul>
+  </li>
+</ol>
+
+<h3 id="tier_3" data-have data-shop>Tier 3</h3>
+
+<p>
+  Estimated cost for your household: <span data-cost-for="tier_3">$5,400</span>. The bigger power setup is about $5,000 of that.
+</p>
+
+<ol start="17">
+  <li>
+    <b>Offline library.</b>
+    <ul>
+      <li data-no-checklist>
+        <b>Wikipedia isn't a manual</b>: it's great for browsing but poor for emergencies, so don't make it your main resource.
+      </li>
+      <li>
+        <b><a href="https://kiwix.org">Kiwix</a></b>: a free app for reading downloaded websites offline. Get English Wikipedia without images (~50 GB, check current size), plus the medical subset (WikiMed).
+      </li>
+      <li>
+        <b>Printed pages</b>: the 20 that matter: first aid, water purification (the EPA and CDC both have one-page guides), how to shut off your home's water and gas, and a few staple recipes. Better yet, a paper copy of <i>Where There Is No Doctor</i>, which <a href="https://hesperian.org">Hesperian</a> also offers as a free PDF.
+      </li>
+      <li>
+        <b>Local LLM</b> (optional): a model run through <a href="https://ollama.com">Ollama</a> on a laptop; an 8B-parameter model runs on most laptops with 16 GB of RAM. Decent offline Q&amp;A, but it drains the battery fast, and verify anything medical.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Tools.</b>
+    <ul>
+      <li>
+        <b>Multitool</b> <span class="qty" data-qty="1" data-per="household" data-price="60">1 per household</span>: e.g. a Leatherman or Victorinox. Pliers, knife, screwdrivers, and a can opener in one.
+      </li>
+      <li>
+        <b>Duct tape</b> <span class="qty" data-qty="1" data-per="household" data-unit="roll|rolls" data-price="8">1 roll per household</span>: patches torn tarps, leaky hoses, and broken windows.
+      </li>
+      <li>
+        <b>Work gloves</b> <span class="qty" data-qty="1" data-per="adult" data-unit="pair|pairs" data-price="15">1 pair per adult</span>: leather, for debris and broken glass.
+      </li>
+      <li>
+        <b>Zip ties</b> <span class="qty" data-qty="1" data-per="household" data-unit="pack|packs" data-price="8">1 pack per household</span>: assorted sizes, for quick fixes.
+      </li>
+      <li>
+        <b>Flashlight</b> <span class="qty" data-qty="1" data-per="household" data-price="30">1 per household</span>: a bright handheld one for searching and signaling. Buy one that takes the same batteries as your headlamps, so one stash powers everything.
+      </li>
+      <li>
+        <b>Small toolkit</b> <span class="qty" data-qty="1" data-per="household" data-price="40">1 per household</span>: screwdrivers, an adjustable wrench, a hammer, and pliers. If you have gas, keep a 12-inch wrench by the shutoff valve; only turn it off if you smell gas, since only the utility should turn it back on.
+      </li>
+      <li>
+        <b>Small solar panel</b> <span class="qty" data-qty="1" data-per="household" data-price="120">1 per household</span>: a 50-100 W folding USB panel keeps phones and power banks charged without the big power station.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Manual hand pump or siphon.</b>
+    <ul>
+      <li>
+        <b>Jiggle siphon</b> <span class="qty" data-qty="1" data-per="household" data-price="15">1 per household</span> (~$10-15): moves water from the tub into jugs, or fuel between cans, without sucking on a hose. Most newer cars have anti-siphon screens, so don't count on pulling gas out of one.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Power, better (~$5,000).</b> Adds a fridge to the minimal setup.
+    <ul>
+      <li data-no-checklist>
+        <b>Daily need</b>: ~2.5 kWh: fridge 1.5, Starlink Mini 0.7, phones and laptops 0.2. Without power, food in a closed fridge is only safe for about 4 hours, and the fridge is also where insulin lives.
+      </li>
+      <li>
+        <b>Battery</b> <span class="qty" data-qty="1" data-per="household" data-price="2800">1 per household</span>: a 4 kWh LiFePO4 power station, e.g. the EcoFlow DELTA Pro 3.
+      </li>
+      <li>
+        <b>Solar</b> <span class="qty" data-qty="3" data-per="household" data-unit="panel|panels" data-price="450">3 panels per household</span>: 400 W folding panels, which together refill ~3 kWh/day in sun.
+      </li>
+      <li>
+        <b>Generator</b> <span class="qty" data-qty="1" data-per="household" data-price="800">1 per household</span>: a ~2,500 W dual-fuel inverter generator, which refills the battery in a few hours even in bad weather. "Inverter" means clean power that's safe for electronics; "dual-fuel" means it runs on gasoline or propane.
+      </li>
+      <li>
+        <b>Propane</b> <span class="qty" data-qty="3" data-per="household" data-scale="sqrt" data-base="30" data-unit="tank|tanks" data-price="50">3 tanks per household</span>: 20 lb tanks. Unlike gasoline, which goes stale in a few months, propane keeps for years.
+      </li>
+      <li data-no-checklist>
+        <b>Apartment catch</b>: many leases and fire codes ban generators and propane storage, and you can't run a generator indoors or on a closed balcony. This tier fits a house better than an apartment.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Ammunition.</b> Only if you already own a firearm and are trained with it.
+    <ul>
+      <li>
+        <b>Ammunition</b>: a few boxes for each firearm you own, stored cool and dry.
+      </li>
+      <li>
+        <b>Secure storage</b>: a lockbox or gun safe, so no one else can get to it.
+      </li>
+    </ul>
+  </li>
+</ol>
+
+<h3 id="medicine" data-have data-shop>Full Medicine List</h3>
+
+<p>
+  Details for the Medicine item in Tier 1. This isn't medical advice: follow label doses, check interactions with your own prescriptions, and tell your doctor or pharmacist what you're stocking.
+</p>
+
+<p>
+  Estimated cost for your household: <span data-cost-for="medicine">$380</span>, not counting prescriptions.
+</p>
+
+<ul>
+  <li>
+    <b>Prescriptions</b>
+    <ul>
+      <li>
+        <b>90-day supply of every daily medication</b>: ask your doctor to write 90-day prescriptions; many insurers cover them, especially by mail order.
+      </li>
+      <li>
+        <b>Backup inhaler</b>, if you use one: keep one at home and one in your bag. Smoke, cold air, and stress all trigger attacks.
+      </li>
+      <li>
+        <b>Epinephrine auto-injectors</b>, if prescribed: EpiPen or a generic. Keep two, since a reaction can come back after the first dose wears off.
+      </li>
+      <li>
+        <b>Insulin and glucose strips</b>, if you use them: plus lancets, pen needles, and glucose tablets for lows.
+      </li>
+      <li>
+        <i>Note:</i> insulin and some other drugs need cold storage, so plan for a power outage. Many insulins keep up to 28 days at room temperature (59-86°F) once out of the fridge (<a href="https://www.fda.gov/drugs/emergency-preparedness-drugs/information-regarding-insulin-storage-and-switching-between-products-emergency">FDA</a>; check your label), and an evaporative cooling wallet like a Frio keeps them cool without power. Ask about early refills now.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Backup power for medical devices</b>, if anyone uses a CPAP, oxygen concentrator, ventilator, or nebulizer
+    <ul>
+      <li>
+        <b>Battery</b>: ask the maker or your supplier which battery works with your device and how long it will run. For a CPAP, turning off the heated humidifier makes a battery last much longer.
+      </li>
+      <li>
+        <b>Backup that needs no power</b>: ask your supplier about oxygen tanks if you use a concentrator, and a manual resuscitation bag, with training, if someone uses a ventilator. Keep oxygen away from candles, stoves, and heaters.
+      </li>
+      <li>
+        <b>Priority list</b>: tell your power company and fire department that you depend on a powered device (<a href="https://www.fda.gov/medical-devices/emergency-situations-medical-devices/fda-offers-tips-about-medical-devices-and-natural-disasters">FDA</a>), and ask to be put on the list for priority power restoration (<a href="https://www.ready.gov/disability">Ready.gov</a>).
+      </li>
+      <li>
+        <b>Somewhere with power</b>: pick a hospital or shelter with a generator, and leave for it while your battery still has hours left.
+      </li>
+      <li>
+        <i>Note:</i> being on the priority list doesn't guarantee your power comes back quickly, so don't let it replace the battery.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Pain and fever</b>
+    <ul>
+      <li>
+        <b>Acetaminophen</b> <span class="qty" data-qty="1" data-per="household" data-scale="sqrt" data-base="30" data-unit="bottle|bottles" data-price="8">1 bottle per household</span> (Tylenol): fever and pain. Easier on the stomach than ibuprofen, but hard on the liver in high doses.
+      </li>
+      <li>
+        <b>Ibuprofen or naproxen</b> <span class="qty" data-qty="1" data-per="household" data-scale="sqrt" data-base="30" data-unit="bottle|bottles" data-price="8">1 bottle per household</span> (Advil, Aleve): pain, fever, and swelling. Naproxen lasts 8-12 hours per dose.
+      </li>
+      <li>
+        <b>Low-dose aspirin</b> <span class="qty" data-qty="1" data-per="household" data-unit="bottle|bottles" data-price="5">1 bottle per household</span> (81 mg): mostly for a suspected heart attack, when chewing four tablets (325 mg) on the way to an ER can help, unless you're allergic or your doctor has told you not to.
+      </li>
+      <li>
+        <i>Note:</i> don't stack acetaminophen products; many cold medicines and some Midol already contain it. Avoid NSAIDs with kidney disease, ulcers, or blood thinners. No aspirin for children or teens.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Allergy</b>
+    <ul>
+      <li>
+        <b>Diphenhydramine</b> <span class="qty" data-qty="1" data-per="household" data-scale="sqrt" data-base="30" data-unit="box|boxes" data-price="6">1 box per household</span> (Benadryl): fast relief for hives and allergic reactions. It also makes you drowsy, so it doubles as a sleep aid.
+      </li>
+      <li>
+        <b>Cetirizine or loratadine</b> <span class="qty" data-qty="1" data-per="household" data-scale="sqrt" data-base="30" data-unit="box|boxes" data-price="12">1 box per household</span> (Zyrtec, Claritin): non-drowsy, once a day, for ongoing allergies.
+      </li>
+      <li>
+        <b>Hydrocortisone cream</b> <span class="qty" data-qty="1" data-per="household" data-unit="tube|tubes" data-price="5">1 tube per household</span> (1%): rashes, bug bites, poison ivy, and itching.
+      </li>
+      <li>
+        <i>Note:</i> diphenhydramine is the fast one for reactions. Anaphylaxis needs epinephrine and 911 if phones work.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Stomach and gut</b>
+    <ul>
+      <li>
+        <b>Loperamide</b> <span class="qty" data-qty="1" data-per="household" data-scale="sqrt" data-base="30" data-unit="box|boxes" data-price="7">1 box per household</span> (Imodium): slows diarrhea so you lose less fluid.
+      </li>
+      <li>
+        <b>Oral rehydration salts</b> <span class="qty" data-qty="4" data-per="person" data-scale="sqrt" data-base="30" data-unit="packet|packets" data-price="1.5">4 packets per person</span> (e.g. DripDrop or WHO-formula ORS packets): replace the salt and water that diarrhea drains, and the most important item in this group. In a pinch, mix 6 level teaspoons of sugar and half a level teaspoon of salt into a liter of clean water.
+      </li>
+      <li>
+        <b>Electrolyte packets</b> <span class="qty" data-qty="7" data-per="person" data-scale="sqrt" data-base="30" data-unit="packet|packets" data-price="1.5" data-hot="2">7 packets per person</span><span class="climate" data-climate="hot">Doubled for hot summers</span> (e.g. Liquid I.V. or LMNT): for heat, sweat, and hard work. ORS is better for illness.
+      </li>
+      <li>
+        <b>Bismuth subsalicylate</b> <span class="qty" data-qty="1" data-per="household" data-scale="sqrt" data-base="30" data-unit="bottle|bottles" data-price="8">1 bottle per household</span> (Pepto-Bismol): upset stomach, nausea, and mild diarrhea. It can turn your tongue and stool black, which is harmless.
+      </li>
+      <li>
+        <b>Calcium carbonate antacid</b> <span class="qty" data-qty="1" data-per="household" data-scale="sqrt" data-base="30" data-unit="bottle|bottles" data-price="6">1 bottle per household</span> (Tums): quick heartburn relief.
+      </li>
+      <li>
+        <b>Famotidine</b> <span class="qty" data-qty="1" data-per="household" data-scale="sqrt" data-base="30" data-unit="box|boxes" data-price="10">1 box per household</span> (Pepcid): longer-lasting heartburn relief, up to 12 hours.
+      </li>
+      <li>
+        <b>Polyethylene glycol</b> <span class="qty" data-qty="1" data-per="household" data-scale="sqrt" data-base="30" data-unit="bottle|bottles" data-price="12">1 bottle per household</span> (MiraLAX): constipation, which is common when your diet switches to rice and canned food.
+      </li>
+      <li>
+        <b>Meclizine</b> <span class="qty" data-qty="1" data-per="household" data-unit="box|boxes" data-price="8">1 box per household</span> (Bonine, Dramamine Less Drowsy): nausea from motion sickness or vertigo.
+      </li>
+      <li>
+        <i>Note:</i> dehydration from diarrhea is the main danger in an outage. ORS matters more than loperamide. Skip loperamide if there's blood in the stool or a fever. Bismuth subsalicylate is a salicylate, so the aspirin cautions apply: not for children or teens, or anyone on blood thinners or allergic to aspirin.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Cold and respiratory</b>
+    <ul>
+      <li>
+        <b>Saline nasal spray</b> <span class="qty" data-qty="1" data-per="household" data-scale="sqrt" data-base="30" data-unit="bottle|bottles" data-price="5">1 bottle per household</span> (e.g. Simply Saline): congestion, and the dry air that comes with running heaters.
+      </li>
+      <li>
+        <b>Guaifenesin</b> <span class="qty" data-qty="1" data-per="household" data-scale="sqrt" data-base="30" data-unit="box|boxes" data-price="12">1 box per household</span> (Mucinex): loosens chest mucus so coughs clear it.
+      </li>
+      <li>
+        <b>Pseudoephedrine</b> <span class="qty" data-qty="1" data-per="household" data-scale="sqrt" data-base="30" data-unit="box|boxes" data-price="10">1 box per household</span> (Sudafed, the kind behind the pharmacy counter; bring ID): the decongestant that works. The phenylephrine version on open shelves doesn't work as a decongestant, according to the <a href="https://www.fda.gov/news-events/press-announcements/fda-proposes-ending-use-oral-phenylephrine-otc-monograph-nasal-decongestant-active-ingredient-after">FDA</a>, which proposed removing it in 2024.
+      </li>
+      <li>
+        <b>Cough drops</b> <span class="qty" data-qty="1" data-per="household" data-scale="sqrt" data-base="30" data-unit="bag|bags" data-price="4">1 bag per household</span> (e.g. Halls or Ricola): sore throat and cough.
+      </li>
+      <li>
+        <i>Note:</i> pseudoephedrine raises blood pressure; skip it if you have hypertension.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Wounds and skin</b>
+    <ul>
+      <li>
+        <b>Antibiotic ointment</b> <span class="qty" data-qty="1" data-per="household" data-unit="tube|tubes" data-price="6">1 tube per household</span> (Polysporin or Neosporin): keeps minor wounds moist and clean. Polysporin skips neomycin, which some people are allergic to.
+      </li>
+      <li>
+        <b>Sterile gauze</b> <span class="qty" data-qty="1" data-per="household" data-scale="sqrt" data-base="30" data-unit="box|boxes" data-price="8">1 box per household</span>: 4x4 pads and a roll or two, for covering wounds and pressing on bleeding.
+      </li>
+      <li>
+        <b>Adhesive bandages</b> <span class="qty" data-qty="1" data-per="household" data-scale="sqrt" data-base="30" data-unit="box|boxes" data-price="6">1 box per household</span>: assorted sizes. Fabric ones stay on better.
+      </li>
+      <li>
+        <b>Medical tape</b> <span class="qty" data-qty="1" data-per="household" data-unit="roll|rolls" data-price="4">1 roll per household</span>: paper or cloth, to hold gauze in place.
+      </li>
+      <li>
+        <b>Elastic wrap</b> <span class="qty" data-qty="1" data-per="household" data-price="5">1 per household</span> (ACE bandage): sprains, and holding dressings on.
+      </li>
+      <li>
+        <b>Saline or clean water</b> <span class="qty" data-qty="1" data-per="household" data-price="5">1 per household</span>, with an irrigation syringe or squeeze bottle: enough pressure to flush dirt out of a wound.
+      </li>
+      <li>
+        <b>Povidone-iodine</b> <span class="qty" data-qty="1" data-per="household" data-unit="bottle|bottles" data-price="8">1 bottle per household</span> (Betadine): kills germs on the skin around a wound.
+      </li>
+      <li>
+        <b>Burn gel</b> <span class="qty" data-qty="1" data-per="household" data-price="8">1 per household</span> (e.g. Water-Jel): for minor burns, after 20 minutes under cool running water. Get care for burns bigger than your palm, or on the face, hands, or groin.
+      </li>
+      <li>
+        <b>Tweezers</b> <span class="qty" data-qty="1" data-per="household" data-price="8">1 per household</span>: fine-point, for splinters, glass, and ticks.
+      </li>
+      <li>
+        <b>Trauma shears</b> <span class="qty" data-qty="1" data-per="household" data-price="8">1 per household</span>: cut clothing away from an injury without cutting the person.
+      </li>
+      <li>
+        <b>Tourniquet</b> <span class="qty" data-qty="1" data-per="household" data-price="30">1 per household</span>: a CAT or SOF-T, bought from a reputable seller since counterfeits are common. It stops life-threatening bleeding from an arm or leg.
+      </li>
+      <li>
+        <i>Note:</i> irrigating a wound well does more than any ointment. A tourniquet only helps if you know how to use it; a <a href="https://www.stopthebleed.org">Stop the Bleed</a> course teaches it in an hour or two, often for free.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Eyes and mouth</b>
+    <ul>
+      <li>
+        <b>Lubricating eye drops</b> <span class="qty" data-qty="1" data-per="household" data-scale="sqrt" data-base="30" data-unit="bottle|bottles" data-price="10">1 bottle per household</span> (e.g. Systane or Refresh): dry eyes from heat, smoke, or wearing contacts too long.
+      </li>
+      <li>
+        <b>Eyewash</b> <span class="qty" data-qty="1" data-per="household" data-unit="bottle|bottles" data-price="6">1 bottle per household</span>: sterile saline, for flushing out dust or chemicals.
+      </li>
+      <li>
+        <b>Contact solution</b>: a full bottle and a spare case. Never rinse contacts in tap or filtered water; it can cause a serious eye infection.
+      </li>
+      <li>
+        <b>Temporary dental filling kit</b> <span class="qty" data-qty="1" data-per="household" data-price="12">1 per household</span> (e.g. Dentemp) <b>and clove oil</b>: the kit covers a lost filling or cap, and clove oil numbs tooth pain.
+      </li>
+      <li>
+        <i>Note:</i> dental pain with swelling or fever needs real care; the kit only buys time.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Monitoring</b>
+    <ul>
+      <li>
+        <b>Digital thermometer</b> <span class="qty" data-qty="1" data-per="household" data-price="12">1 per household</span>: tells a mild illness from a fever that needs care.
+      </li>
+      <li>
+        <b>Pulse oximeter</b> <span class="qty" data-qty="1" data-per="household" data-price="25">1 per household</span> (fingertip, ~$20-30): measures blood oxygen. Readings that stay below about 92% are a reason to get to a doctor. They read less accurately on darker skin.
+      </li>
+      <li>
+        <b>Blood pressure cuff</b> <span class="qty" data-qty="1" data-per="household" data-price="40">1 per household</span>: an automatic upper-arm cuff (e.g. Omron); wrist cuffs are less accurate. Most useful if you take blood pressure medication and run short.
+      </li>
+      <li>
+        <b>Glucose meter</b>, if diabetic: plus spare strips and lancets.
+      </li>
+      <li>
+        <i>Note:</i> batteries for each. Write down your normal readings so you can tell when something's off.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <b>Hygiene and protection</b>
+    <ul>
+      <li>
+        <b>Nitrile gloves</b> <span class="qty" data-qty="1" data-per="household" data-scale="sqrt" data-base="30" data-unit="box of 100|boxes of 100" data-price="12">1 box of 100 per household</span>: they protect you and the wound during first aid, and your hands when emptying the toilet bucket. Nitrile rather than latex avoids latex allergies.
+      </li>
+      <li>
+        <b>N95 masks</b> <span class="qty" data-qty="5" data-per="person" data-scale="sqrt" data-base="30" data-unit="mask|masks" data-price="1.5">5 masks per person</span>: NIOSH-approved, for smoke, dust, mold cleanup, and illness.
+      </li>
+      <li>
+        <b>Insect repellent</b> <span class="qty" data-qty="1" data-per="household" data-scale="sqrt" data-base="30" data-unit="bottle|bottles" data-price="8">1 bottle per household</span>: 20-30% DEET or picaridin, for mosquitoes and ticks.
+      </li>
+      <li>
+        <b>Sunscreen</b> <span class="qty" data-qty="1" data-per="household" data-scale="sqrt" data-base="30" data-unit="bottle|bottles" data-price="10">1 bottle per household</span>: SPF 30 or higher. Without a car or transit, you'll spend more time walking outside.
+      </li>
+      <li>
+        <b>Menstrual products</b>: tampons, pads, or a menstrual cup, plus Midol or ibuprofen for cramps. A cup is reusable, so it never runs out. Midol versions contain acetaminophen, ibuprofen, or naproxen, so count them toward those doses.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>
+  <b>Antibiotics:</b> don't self-prescribe. If you want a backup course for a long outage, ask your doctor directly. Some will write one, many won't.
+</p>
+
+<p>
+  <b>Shelf life:</b> most solid tablets keep most of their potency well past the printed date if stored cool, dry, and dark, but ask your pharmacist about yours. Replace on schedule: epinephrine auto-injectors, insulin, liquid medicines, nitroglycerin, and anything refrigerated.
+</p>
+
+<h3 id="places" data-checklist-write-in data-have>Places to Know Nearby</h3>
+
+<p>
+  Find these now, while you still have a maps app, and mark them on your printed map. Note their hours and a walking route to each: you may be short on gas, and you won't be able to look anything up. The "find nearest" links search Google Maps near you, and the PDF checklist has space to write each one down.
+</p>
+
+<ul>
+  <li>
+    <b>Hospital emergency room</b> (<a href="https://www.google.com/maps/search/?api=1&amp;query=emergency+room+near+me">find nearest</a>): if phones are down, you can't call 911, so the ER is where you go instead. Hospitals have backup generators and their own radio links to ambulances, so they're among the last places to stop working, though an outage will slow them down (hospitals hit by ransomware have had to go back to paper). Know the nearest one, a second in case the first is overwhelmed or turning ambulances away, and which is a trauma center.
+  </li>
+  <li>
+    <b>Fire and police stations</b> (find nearest <a href="https://www.google.com/maps/search/?api=1&amp;query=fire+station+near+me">fire</a> or <a href="https://www.google.com/maps/search/?api=1&amp;query=police+station+near+me">police</a>): they're staffed around the clock and talk over their own radio systems, which don't depend on the internet or cell towers. If you can't call 911, you can walk in to report a fire or medical emergency and have help radioed out. Fire crews may be out on calls, so a police station is the better bet if the firehouse is empty. Both are likely places to find official news.
+  </li>
+  <li>
+    <b>Pharmacy</b> (<a href="https://www.google.com/maps/search/?api=1&amp;query=pharmacy+near+me">find nearest</a>): prescriptions are the one thing you can't improvise. Pharmacies check insurance online, so expect to pay cash and bring your printed medication list. Many states let pharmacists give a short emergency supply without reaching your doctor. Know your usual pharmacy and an independent one, which may be more willing to work on paper.
+  </li>
+  <li>
+    <b>Grocery stores</b> (<a href="https://www.google.com/maps/search/?api=1&amp;query=grocery+store+near+me">find nearest</a>): know two or three, including one within walking distance. Big chains run on networked registers and card payments, while a small independent or ethnic market may be more willing to take cash and keep a paper tab. Shelves empty fast, which is why your own food comes first.
+  </li>
+  <li>
+    <b>Gas stations</b> (<a href="https://www.google.com/maps/search/?api=1&amp;query=gas+station+near+me">find nearest</a>): pumps need power and card readers need a network. Know which nearby stations take cash at the counter and which have backup generators; after hurricanes, those are the ones that stay open. Gas keeps your car working as a radio, a phone charger, a heater, and a way out.
+  </li>
+  <li>
+    <b>Bank or credit union branch</b> (<a href="https://www.google.com/maps/search/?api=1&amp;query=bank+near+me">find nearest</a>): ATMs and cards will likely be down, and a branch might still hand out cash against your ID if it opens at all. Know where yours is, but don't count on it: that's why cash is item 1.
+  </li>
+  <li>
+    <b>Shelters, warming centers, and cooling centers</b>: usually schools, libraries, community centers, and churches your county designates ahead of time. They offer heat or air conditioning, water, charging, and news. In large outages, volunteer ham radio operators often set up at shelters and hospitals to pass messages, which may be your only way to reach family out of town. Your county's emergency management page lists the usual sites; write them down now.
+  </li>
+  <li>
+    <b>Hardware store</b> (<a href="https://www.google.com/maps/search/?api=1&amp;query=hardware+store+near+me">find nearest</a>): batteries, propane, tarps, water containers, and generators sell out first. Know where the nearest one is for whatever you forgot, but buy ahead rather than counting on it.
+  </li>
+  <li>
+    <b>Nearest fresh water</b> (<a href="https://www.google.com/maps/search/?api=1&amp;query=lake+near+me">find nearest</a>): a creek, lake, or pond is what your filter is for if the taps stop. Filters handle bacteria and parasites but not chemicals, so pick a source away from roads, farms, and industry, and boil or bleach the water too if you can.
+  </li>
+  <li>
+    <b>Your family's meeting place</b>: see <a href="#family">For Your Family</a>. Mark a walking route to it, since not everyone can find their way without a maps app.
+  </li>
+</ul>
+
+<h3 id="upkeep">Upkeep</h3>
+
+<p>
+  Every six months, check that everything still works. The buttons add a repeating reminder to your calendar.
+</p>
+
+<p class="download">
+  <a href="media/internetdown/outage_kit_check.ics">Add to Apple Calendar or Outlook</a>
+  <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Check+your+outage+kit&amp;dates=20270501%2F20270502&amp;details=Every+six+months%3A%0A-+Water%3A+refill+tap-filled+containers%2C+replace+old+bottles%0A-+Food%3A+eat+and+replace+anything+near+its+date%0A-+Batteries+and+power+banks%3A+test+and+recharge%0A-+Medicine%3A+replace+anything+expired%0A-+Paper%3A+update+phone+numbers%2C+medications%2C+and+map%0A-+CO+detector+and+fire+extinguisher%0A-+Starlink%3A+power+on%2C+check+Standby+mode%0A-+Family+plan%3A+contact+and+meeting+place%0A-+Bleach%3A+replace+yearly%0A%0AFull+list%3A+https%3A%2F%2Fnomagicpill.site%2Fthoughts%2Finternetdown.html%23upkeep&amp;recur=RRULE%3AFREQ%3DMONTHLY%3BINTERVAL%3D6">Add to Google Calendar</a>
+</p>
+
+<ul>
+  <li>
+    <b>Water</b>: refill containers you filled from the tap, and replace store-bought bottles past their date.
+  </li>
+  <li>
+    <b>Food</b>: eat and replace anything near its date, oldest first.
+  </li>
+  <li>
+    <b>Batteries and power banks</b>: test the headlamps, flashlight, and radio, and recharge the power banks and power station.
+  </li>
+  <li>
+    <b>Medicine</b>: replace anything expired, especially epinephrine, insulin, and liquids.
+  </li>
+  <li>
+    <b>Paper</b>: update phone numbers, your medication list, and the places on your map.
+  </li>
+  <li>
+    <b>Safety gear</b>: test the CO detector, and check that the fire extinguisher's gauge is in the green.
+  </li>
+  <li>
+    <b>Starlink</b>, if you have it: power it on and make sure Standby mode still connects.
+  </li>
+  <li>
+    <b>Family plan</b>: make sure everyone still knows the out-of-state contact and the meeting place.
+  </li>
+  <li>
+    <b>Bleach</b>: replace it once a year, since it loses strength.
+  </li>
+</ul>
+
+<h3 id="family" data-have>For Your Family</h3>
+
+<p>
+  The same list works for family. Add two things that cost nothing:
+</p>
+
+<ul>
+  <li>
+    <b>A shared plan</b>: one out-of-state contact everyone calls or texts, and a physical meeting place if phones are down. When local lines jam, a long-distance call often gets through when a call across town won't.
+  </li>
+  <li>
+    <b>A shared checklist</b>: a spreadsheet or printed page showing who has what, so you're not all buying the same things.
+  </li>
+</ul>
+
+<hr>
+
+<h2 id="message">Messages to Send Family, Friends, and Agents</h2>
+
+<p>
+  Two messages to copy: one to get the people you care about preparing, and one to hand your shopping to an AI agent.
+</p>
+
+<h3 id="message_people">For Family and Friends</h3>
+
+<p>
+  Here's a simple message that you can send to non-technical, unaware family and friends to encourage them to prepare themselves:
+</p>
+
+<blockquote id="message-family">
+  <p>
+    Hey [person/man/dude/bro/brah/bruh/girl/girlie],
+  </p>
+  <p>
+    I know this may sound a bit weird and sci-fi, but I think you should consider preparing for the internet going down for an extended period of time in the near future. Open-source AI programs are getting much better, making it easier for bad guys to hack critical infrastructure like the internet, but also water systems and the electrical grid. 
+  </p>
+  <p>
+    I recommend either visiting this page (<span data-fill="page">https://nomagicpill.site/thoughts/internetdown.html</span>) for suggestions or asking your own Claude/ChatGPT/Gemini for recommendations about specifics for your situation. Or both! It's pretty low-cost to do all of that and you can structure things so you'll use them at some point.
+  </p>
+  <p>
+    Happy to answer any questions. [Sign off with a personalized message like "Hope Alice and Bob are doing well!" to make it seem less copy-and-paste/spammy.]
+  </p>
+</blockquote>
+
+<p class="download" hidden>
+  <button type="button" data-copy="message-family">Copy Message</button>
+</p>
+
+<h3 id="message_agent">For Your AI Agent</h3>
+
+<p>
+  If you use an AI agent that can shop for you, like Claude, ChatGPT, or Gemini connected to your store account, this prompt hands it the work. The Copy button fills in your household and your shopping list from <a href="#household">Your Household</a>, leaving out anything you've checked off. The agent fills your cart but doesn't check out, so you see everything before you pay.
+</p>
+
+<blockquote id="message-agent">
+  <p>
+    Hi! Please help me stock up for a long internet and power outage.
+  </p>
+  <p>
+    <b>1. Read the guide</b> at <span data-fill="link">https://nomagicpill.site/thoughts/internetdown.html</span>, especially "How to Prepare." My household and plan: <span data-fill="household">[who you're preparing for, how many days, and your climate, e.g. 2 adults, 1 kid, 30 days, cold winters]</span>. Below is my shopping list from that page, already sized for my household and leaving out what I have.
+  </p>
+  <p>
+    <span data-fill="list">[paste the list from Copy Shopping List in Your Household]</span>
+  </p>
+  <p>
+    <b>2. Fill my cart.</b> Use Amazon unless you know I shop somewhere else. Match the quantities, and pick the products the guide names or well-reviewed equivalents at a fair price. Start with Tier 1 and the medicine list, then Tier 2; skip Tier 3 unless I ask. If you know my budget, stay under it. Some lines are things to do rather than buy; save those for the end.
+  </p>
+  <p>
+    <b>3. Add what the list misses.</b> Use what you know or can reasonably guess about me: prescriptions and medical needs, allergies and diet, the brands my kids and pets already use, spare glasses or contacts, medical devices that need power, risks where I live (hurricanes, wildfire smoke, floods), and comfort foods. Keep these in a separate group so I can approve them.
+  </p>
+  <p>
+    <b>4. Don't check out, and don't stop to ask me questions:</b> make sensible guesses and flag them. When you're done, tell me:
+  </p>
+  <ul>
+    <li>what's in the cart, with quantities and prices</li>
+    <li>what you added for me, and why</li>
+    <li>the guesses you made</li>
+    <li>a to-do list of what I have to do myself: things you couldn't buy online, like cash, prescriptions, propane, or Starlink, and the list's tasks, like printing papers and setting up alerts</li>
+  </ul>
+</blockquote>
+
+<p class="download" hidden>
+  <button type="button" data-copy="message-agent">Copy Agent Prompt</button>
+  <small>Paste it into a chat with your agent. Change anything you like first; it's your cart.</small>
+</p>
+
+<hr>
+
+<h2 id="see_also">See Also</h2>
+
+<ul>
+  <li>
+    <a href="https://blog.sentinel-team.org/p/consider-cyberarmageddon">Consider Cyberarmageddon</a>: By extrapolating current cyberattacks and their recent growth rates, we can easily conceive of scenarios where computer systems fail and become compromised throughout society, to terrible effect
+  </li>
+  <li>
+    <a href="https://www.ready.gov/kit">Build a Kit</a> and <a href="https://www.ready.gov/plan">Make a Plan</a> (Ready.gov): FEMA's versions of this list and of a family emergency plan.
+  </li>
+  <li>
+    <a href="https://www.ready.gov/alerts">Emergency Alerts</a> (Ready.gov): how to make sure your phone gets official alerts.
+  </li>
+  <li>
+    <a href="https://www.weather.gov/nwr/counties">NOAA Weather Radio county coverage</a>: which weather radio channel covers your county.
+  </li>
+</ul>
+
+<script src="../js/household.js"></script>
+<script src="../js/theme.js"></script>
+<script src="../js/toc.js"></script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="An interactive history of San Antonio’s Salado Creek Greenway between Blanco Road and Loop 1604, in maps, air photos and public records.">
+<title>Salado Creek history</title>
+<meta name="claude:search" content="Interactive history of the Salado Creek Greenway in San Antonio between Blanco Road and Loop 1604: aerial photos and USGS maps from 1948 to 2022, Voelcker Lane, old ranch fences and property lines, mountain bike trails and their see-saw and plank bridges, the burned shack north of 1604, Medicine Wall and the 2015 deaths, flood records, when each neighborhood was built, land ownership, newspaper clippings and sources.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="media/saladocreek/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="media/saladocreek/css/site.css">
+</head>
+<body>
+<nav aria-label="Sections"><ul>
+<li><a href="#map-top">Map</a></li><li><a href="#lane">Voelcker Lane</a></li><li><a href="#fences">Fences</a></li><li><a href="#floods">Floods</a></li><li><a href="#shack">The shack</a></li><li><a href="#wall">Medicine Wall</a></li><li><a href="#bikes">Bike trails</a></li><li><a href="#houses">Houses</a></li><li><a href="#land">The land</a></li><li><a href="#library">Library</a></li><li><a href="#open">Still open</a></li>
+</ul></nav>
+<main>
+
+<section class="atlas" id="map-top">
+<div class="side">
+<h1>Salado Creek from Blanco Road to Loop 1604</h1>
+<p class="lede">Seventy years of maps and air photos of one stretch of San Antonio greenway. Drag through the years, zoom in, and tap a place for its story.</p>
+<div class="time">
+<div class="yr"><b id="yv">1967</b><span id="yk">USGS map</span></div>
+<div class="slide"><button class="btn" id="back" type="button" aria-label="Earlier">‹</button><input id="yr" type="range" min="0" max="14" value="1" aria-label="Year"><button class="btn" id="fwd" type="button" aria-label="Later">›</button></div>
+<p class="cap" id="yc" aria-live="polite"></p>
+<button class="btn" id="play" type="button" aria-pressed="false">Play through the years</button>
+</div>
+<fieldset style="margin-top:22px"><legend>Show on the map</legend>
+<label class="tog"><input type="checkbox" data-layer="pins" checked><i style="border-color:#d6127e"></i><span>Places</span></label>
+<label class="tog"><input type="checkbox" data-layer="houses"><i class="d"></i><span>Buildings by year built<small id="hn"></small></span></label>
+<label class="tog"><input type="checkbox" data-layer="lane67"><i style="border-color:#8a3ffc"></i><span>Ranch lane as mapped in 1967</span></label>
+<label class="tog"><input type="checkbox" data-layer="fence"><i style="border-color:#c22a12;border-top-style:dashed"></i><span>Fence lines as mapped in 1967</span></label>
+<label class="tog"><input type="checkbox" data-layer="trail"><i style="border-color:#13242e;box-shadow:0 0 0 1px #fff"></i><span>Greenway trail today</span></label>
+<label class="tog"><input type="checkbox" data-layer="dirt"><i style="border-color:#e08600;border-top-style:dashed"></i><span>Dirt trails today</span></label>
+<label class="tog"><input type="checkbox" data-layer="ride"><i style="border-color:#1c8a3c"></i><span>A mountain bike ride, Dec 2008</span></label>
+<label class="tog"><input type="checkbox" data-layer="lots"><i style="border-color:#ffd400;box-shadow:0 0 0 1px #13242e"></i><span>Lot lines, Shavano Park side</span></label>
+<label class="tog"><input type="checkbox" data-layer="surv"><i style="border-color:#8f4514"></i><span>First land surveys there</span></label>
+<label class="tog"><input type="checkbox" data-layer="creek"><i style="border-color:#1597c4"></i><span>Salado Creek</span></label>
+</fieldset>
+<div class="pl"><h3>Go to a place</h3><ul class="places"></ul></div>
+</div>
+<div id="map" aria-label="Map of the creek corridor"></div>
+</section>
+
+<section id="lane">
+<div class="intro">
+<h2>Why did Voelcker Lane stop going through?</h2>
+<p class="ans">Its western half was built over in the early 1990s, so it was no longer a way through by 1996. What was left became the way into a park. No closure order turned up.</p>
+<ul class="key"><li><span class="tag y">Documented</span>a record says so</li><li><span class="tag m">Likely</span>the evidence points there</li><li><span class="tag n">Not found</span>no record turned up</li></ul>
+</div>
+<div class="cols">
+<figure class="cmp" data-k="lane" data-years="1977 1981 1996 2004 2008 2010 2012 2015 2018 2022" data-a="1981" data-b="1996" data-ar="1100/817" data-what="Aerial of Voelcker Lane" data-labels='[["Voelcker farm",29.56445,-98.5281],["Blanco Rd",29.5672,-98.5196],["Lane",29.5628,-98.5227]]'>
+<figcaption>Drag the line. In 1981 the lane runs diagonally from the farm across open pasture at lower left. By 1996 streets and houses cover it. Photos: TxGIO.</figcaption>
+</figure>
+<ul class="facts">
+<li><span class="tag y">Documented</span>In 1953 a through road ran from Blanco, past the farm and out to NW Military. By 1967 the USGS had labelled it PRIVATE, and the 1992 map still does.</li>
+<li><span class="tag y">Documented</span>The first houses in the Voelcker Ranch subdivision, which replaced the pasture, are recorded as built in 1993. A short stub still joined the lane to the neighborhood near the barn.</li>
+<li><span class="tag y">Documented</span>The city bought the farm in two deals in 2006 and 2007. A 2012 archaeology report describes a parks office, storage and parking on the lane at the old farm.</li>
+<li><span class="tag y">Documented</span>By 2013 a metal gate stood where the lane meets the greenway, about 0.4 mile in from Blanco. <a class="src" href="https://atlas.thc.texas.gov/NR/pdfs/14000402/14000402.pdf">National Register file</a></li>
+<li><span class="tag y">Documented</span>In a 2022 Google Maps thread, a park representative said only park staff can open the gate and there is no way through to the neighborhood. <a class="src" href="https://support.google.com/maps/thread/157595251">Read the thread</a></li>
+<li><span class="tag m">Likely</span>The road through to NW Military ended between 1992 and 1996. The stub into the neighborhood closed to cars later, somewhere between the 2006 purchase and 2013.</li>
+<li><span class="tag y">Documented</span>The city lists the surviving piece at 24 feet of pavement.</li>
+</ul>
+</div>
+<div class="cols even">
+<figure class="flip"><div class="tabs">
+<button class="btn" type="button" aria-pressed="false" data-src="media/saladocreek/img/doc/topo53lane.webp" data-alt="1953 USGS map of the farm and lane" data-cap="1953. The road runs right through, with no label. USGS, Castle Hills quadrangle.">1953</button>
+<button class="btn" type="button" aria-pressed="true" data-src="media/saladocreek/img/doc/topo67lane.webp" data-alt="1967 USGS map showing the lane marked PRIVATE" data-cap="1967. The same road, now marked PRIVATE between the farm and Harry Wurzbach (today’s NW Military). USGS, Castle Hills quadrangle.">1967</button>
+<button class="btn" type="button" aria-pressed="false" data-src="media/saladocreek/img/doc/topo92lane.webp" data-alt="1992 USGS map of the farm and lane" data-cap="1992. Still PRIVATE, and dashed as an unimproved road west of the farm. USGS, Castle Hills quadrangle.">1992</button></div>
+<img class="rounded" src="media/saladocreek/img/doc/topo67lane.webp" alt="1967 USGS map showing the lane marked PRIVATE" loading="lazy">
+<figcaption>1967. The same road, now marked PRIVATE between the farm and Harry Wurzbach (today’s NW Military). USGS, Castle Hills quadrangle.</figcaption></figure>
+<div>
+<h3>What happened to each piece</h3>
+<p>The Blanco end stayed drivable and became the way to the Voelcker Homestead trailhead. The city’s street file still lists it as Voelcker, from Mill Creek Drive to Old Blanco Road.</p>
+<p>Old Blanco Road nearly closed too. In 2009 a neighbor posted that a meeting about closing it between Longfield and Voelcker Lane was cancelled after the adjoining owner dropped the request. <a href="https://www.city-data.com/forum/san-antonio/497591-old-blanco-road-danger-closing-again-2.html">City-Data thread</a></p>
+<p>The trailhead and its lot are closed right now for a water main. The work began November 16, 2026 and is expected to finish in late summer 2027. The trail itself stays open, with occasional closures. <a href="https://www.philhardbergerpark.org/salado-creek-greenway-trailhead">Park notice</a></p>
+<button class="btn" type="button" data-go="stub" data-layers="lane67" data-frame="5">See the lane on the 1981 map view</button>
+</div></div>
+</section>
+
+<section id="fences">
+<div class="intro">
+<h2>Who strung the barbed wire in the woods?</h2>
+<p class="ans">Almost certainly ranchers, to hold cattle along the creek before the houses came. Much of what is left is in creek bottom that the house lots skipped. No record names who strung it.</p>
+</div>
+<h3 style="margin-top:44px">How the creek bottom was left out</h3>
+<div class="cols" style="margin-top:14px">
+<figure class="cmp" data-k="bend" data-x="72" data-years="1948 1953 1967 1973 1977 1981 1996 2004 2008 2010 2012 2015 2018 2022" data-a="1948" data-b="2015" data-ar="1100/804" data-what="Shavano Park and the creek bend" data-labels='[["Fawn Dr",29.5893,-98.5524],["Inwood",29.5885,-98.5432]]'>
+<figcaption>North is up in every year. 1948 is the plat that created Shavano Park’s lots, turned and stretched to fit today’s streets, good to roughly 40 feet. 1953 and 1967 are USGS maps. The rest are air photos from TxGIO.</figcaption>
+</figure>
+<ul class="facts">
+<li><span class="tag y">Documented</span>In February 1948 the Forest Oaks Development Company filed the plat for Shavano Park. The lots stop at the bluff along Cliffside Drive, and the creek bottom below is left out. <a class="src" href="https://www.shavanopark.org/Town%20Projects/231013%20-%20Town%20Plan%202023%20v%20FINAL%20vDigital%20v2.pdf#page=10">See the plat, page 10</a></li>
+<li><span class="tag y">Documented</span>The plat also names the first land surveys along the bend: Jacob Klaus, number 78, Colin C. McRae, number 391, and Carlos Gonzales, number 79.</li>
+<li><span class="tag y">Documented</span>The City of San Antonio now owns 39.6 acres of that creek bottom, nearly all of it flood plain. <a class="src" href="https://bexar.trueautomation.com/clientdb/Property.aspx?cid=110&amp;prop_id=1246009">County record</a></li>
+<li><span class="tag y">Documented</span>A company with the Rogers ranch name still holds a 3.6-acre leftover beside it.</li>
+<li><span class="tag m">Likely</span>Barbed wire in this creek bottom is ranch fence, strung before Inwood’s houses reached the bend in the mid-1990s.</li>
+<li><span class="tag n">Not found</span>Fences here on any map or photo, including the 1967 fence lines, and the deed that brought the tract to the city.</li>
+</ul>
+</div>
+<p style="margin-top:20px"><button class="btn" type="button" data-go="rock" data-layers="lots surv" data-frame="12" data-quiet="1" data-zoom="15">Show property lines on the map</button></p>
+<p style="max-width:70ch">Shavano Park is building a paved path and a 6-foot security fence from the Cliffside bend to the greenway. Work began November 6, 2026. <a href="https://www.shavanoparktx.gov/residents/hikebikeproject.php">City project page</a></p>
+<h3 style="margin-top:44px">Fences along the rest of the creek</h3>
+<div class="cols even" style="margin-top:14px">
+<div>
+<h3>Whose land it was</h3>
+<div class="wrapt"><table><thead><tr><th>Stretch</th><th>Before the houses</th><th>After</th></tr></thead><tbody>
+<tr><td>Blanco Road to the farm, and the woods and pasture around it</td><td>Voelcker family, from 1890. Dairy, cattle, crops, later deer leases</td><td>Subdivisions in the 1990s, then city park</td></tr>
+<tr><td>West side by Shavano Park</td><td>Stowers Ranch, then Wallace Rogers and Sons from 1947</td><td>City of Shavano Park, founded 1956. The creek is its eastern edge</td></tr>
+<tr><td>North of 1604</td><td>Stowers, then Rogers</td><td>Rogers Ranch homes from 1997, Shavano Highlands from 2014</td></tr>
+<tr><td>East bank between the farm and 1604</td><td>Not settled. A 2008 <a href="http://www.city-data.com/forum/san-antonio/243496-1604-huebner-bitters.html">forum post</a> says the Rogers family held Inwood too</td><td>Churchill Estates, Inwood and others, mostly 1980s and 1990s</td></tr>
+</tbody></table></div>
+<p style="margin-top:20px"><button class="btn" type="button" data-go="rock" data-layers="fence" data-frame="1" data-quiet="1" data-zoom="14">Show the 1967 fence lines</button></p>
+</div>
+<ul class="facts">
+<li><span class="tag y">Documented</span>The 1967 USGS map draws selected fence lines as fine red dashes. The ones near the creek are traced on the map above. Expect them to be off by tens of feet or more.</li>
+<li><span class="tag y">Documented</span>When the Voelcker brothers split their father’s 1,810 acres in 1939, the lines between them were described as old rock fences. The National Register file includes a historic photo of stone fences on the property. <a class="src" href="https://atlas.thc.texas.gov/NR/pdfs/14000402/14000402.pdf#page=49">See page 49</a></li>
+<li><span class="tag y">Documented</span>In 2013 a wire fence still ran north and south beside the farm, starting where the lane meets the greenway.</li>
+<li><span class="tag y">Documented</span>Cattle were still being driven through Shavano Park in 1958. There is a photo in this <a class="src" href="https://sanantonioreport.org/despite-development-shavano-park-residents-still-enjoy-city-living-country-charm/">San Antonio Report story</a>.</li>
+<li><span class="tag m">Likely</span>Wire deep in the woods is older than the houses. Once land was subdivided there was no reason to string barbed wire there.</li>
+<li><span class="tag n">Not found</span>Who set any one fence, or when. Barb patterns can be matched to patents and rough dates, but that takes a close look at the wire.</li>
+</ul>
+</div>
+</section>
+
+<section id="floods">
+<div class="intro">
+<h2>How the creek floods</h2>
+<p class="ans">Most of the year this stretch is dry or nearly so. In a big storm it is a river. October 1998 is the worst on the gauge’s record.</p>
+</div>
+<figure style="margin-top:34px">
+<h3>Highest flow each year on Salado Creek, in cubic feet per second</h3>
+<div class="chart" id="fc" style="margin-top:12px"></div>
+<figcaption>USGS gauge at Loop 410, several miles downstream, where the creek carries more water than it does by the farm. The gauge has no peaks listed for 2007 through 2012. Hover or tap a column for its date.</figcaption>
+</figure>
+<div class="cols even">
+<ul class="facts">
+<li><span class="tag y">Documented</span>October 17, 1998 is the biggest flood on the gauge by a wide margin. KSAT has its documentary and helicopter footage in <a class="src" href="https://www.ksat.com/news/local/2022/10/13/24-years-ago-the-tragic-flood-of-98-came-through-san-antonio/">this story</a>.</li>
+<li><span class="tag y">Documented</span>Other large floods came in 1972, 1993, July 2002 and May 2013.</li>
+<li><span class="tag m">Likely</span>The highest water on this stretch was lower than the chart shows, because more creeks join before the gauge.</li>
+</ul>
+<div>
+<details open><summary>Largest floods, as a table</summary>
+<div class="wrapt"><table><thead><tr><th>Loop 410 gauge</th><th class="num">Cubic feet per second</th></tr></thead><tbody id="ft"></tbody></table></div>
+<div class="wrapt" style="margin-top:20px"><table><thead><tr><th>Blanco Road gauge, since 2009</th><th class="num">Cubic feet per second</th></tr></thead><tbody id="fb"></tbody></table></div>
+<p class="src" style="margin-top:12px">Annual peaks from USGS: <a href="https://waterdata.usgs.gov/nwis/peak?site_no=08178700">Loop 410</a>, <a href="https://waterdata.usgs.gov/nwis/peak?site_no=08178593">Blanco Road</a>.</p></details>
+</div></div>
+</section>
+
+<section id="shack">
+<div class="intro">
+<h2>The burned shack north of 1604</h2>
+<p class="ans">Archaeologists recorded a wooden shack in those woods in 1990. By May 2017 it had burned down.</p>
+</div>
+<div class="cols">
+<figure class="cmp" data-k="mw" data-years="2004 2008 2010 2015 2018 2022" data-a="2004" data-b="2018" data-ar="1500/739" data-what="Aerial of the woods north of Loop 1604" data-labels='[["Loop 1604",29.60195,-98.5465],["Creek",29.6040,-98.5478]]'>
+<figcaption>The woods just north of 1604. In 2004 there is no road through them. By 2018 apartments fill the clearing beside the highway. The shack is too small and too shaded to pick out. Photos: TxGIO.</figcaption>
+</figure>
+<ul class="facts">
+<li><span class="tag y">Documented</span>The site is listed as 41BX875, northwest of where 1604 crosses the creek. In 1990 it was a mid-20th-century wood-frame shack with campfires, beer cans and broken bottles around it, on ground that also held prehistoric stone flakes.</li>
+<li><span class="tag y">Documented</span>UTSA archaeologists walked it in May 2017 while planning the trail and found charred remains. Their photo of it: <a class="src" href="https://www.sanantonio.gov/portals/0/Files/HistoricPreservation/arc_reports/RogersRanchPedestrianSurvey.pdf#page=29">figure 4-4, page 29</a>.</li>
+<li><span class="tag y">Documented</span>They suggested photographing the ruin and then clearing it.</li>
+<li><span class="tag m">Likely</span>It went up on ranch land. This side belonged to the Stowers and then the Rogers family in the middle of the century.</li>
+<li><span class="tag n">Not found</span>Who built it, what it was for, when it burned, or whether anything is left. No USGS map marks a building there.</li>
+</ul>
+</div>
+<p style="margin-top:22px"><button class="btn" type="button" data-go="shack">Show the area on the map</button></p>
+<p class="src" style="max-width:70ch;color:var(--muted)">The map shows a wide circle on purpose. This is a recorded archaeological site, and exact locations of those are kept private in Texas.</p>
+</section>
+
+<section id="wall">
+<div class="intro">
+<h2>Medicine Wall and its road</h2>
+<p class="ans">The story of the fall is true. Two men died there on the night of February 9, 2015. The road is a dirt track cut between 2004 and 2008 that runs under 1604 and up the creek to the cliff.</p>
+</div>
+<div class="cols">
+<figure class="cmp" data-k="wall" data-years="1973 1977 1981 1996 2004 2008 2010 2012 2015 2018 2022" data-a="2004" data-b="2008" data-ar="1100/819" data-what="Aerial of Medicine Wall and the creek" data-labels='[["Medicine Wall",29.60285,-98.5541],["Loop 1604",29.6019,-98.5480],["Rogers Ranch",29.6078,-98.5450]]'>
+<figcaption>2004 and 2008, either side of the road being cut. It shows as the bright line following the creek. Photos: TxGIO.</figcaption>
+</figure>
+<ul class="facts">
+<li><span class="tag y">Documented</span><b>The fall.</b> Two men, 36 and 25, were found at the base late on a Monday night. Police said they appeared to be rappelling, were not properly equipped, and had likely been drinking. <a class="src" href="https://www.mysanantonio.com/news/local/article/Two-men-fall-to-deaths-from-cliff-nearly-100-feet-6072871.php">Express-News</a>, <a class="src" href="https://www.ksat.com/news/2015/02/12/police-id-rock-climbers-killed-in-fall/">KSAT</a></li>
+<li><span class="tag y">Documented</span><b>What came next.</b> The landowners stripped the climbing bolts. The Texas Climbers Coalition took over the cliff in December 2018 and opened it legally in June 2020. <a class="src" href="https://accessfund.org/latest-news/news-and-events/news/medicine-wall-in-san-antonio-opens-for-climbing">Access Fund</a></li>
+<li><span class="tag y">Documented</span><b>The road.</b> UTSA’s 2017 survey names Medicine Wall Road and has it passing under 1604, following the creek and dead-ending across from the cliff.</li>
+<li><span class="tag m">Likely</span>It was cut for a sewer line. A sewer main for Rogers Ranch was surveyed in 2005, and the 2017 crew found manholes about every 50 meters on the next stretch upstream.</li>
+<li><span class="tag m">Likely</span>The road is named for the cliff. Climbers were using the wall for years before the road existed.</li>
+<li><span class="tag n">Unproven</span><b>The name.</b> The only origin story in print is secondhand: someone on the way to medical school spotted the cliff from a plane. <a class="src" href="https://news4sanantonio.com/news/local/local-climbers-eager-to-get-a-dose-of-medicine-wall">News 4</a></li>
+</ul>
+</div>
+<p style="margin-top:22px"><button class="btn" type="button" data-go="wall" data-frame="12">Go to the wall on the map</button></p>
+</section>
+
+<section id="bikes">
+<div class="intro">
+<h2>Mountain bikes in the creek bottom</h2>
+<p class="ans">Riders had a see-saw in the woods past Huebner by December 2008, years before the pavement got there. Plank bridges turn up later, near 1604. No record says who built any of it.</p>
+</div>
+<div class="cols">
+<div>
+<h3>What riders built, and what the creek supplied</h3>
+<div class="wrapt"><table><thead><tr><th>Feature</th><th>Where</th><th>Seen</th></tr></thead><tbody>
+<tr><td><a href="http://www.mountainbiketx.com/images/photos/trails/salado_creek/salado_creek12-lg.jpg">See-saw</a>, one long plank on a pivot</td><td>In the trail loops beyond Huebner. Exact spot not recorded</td><td>Dec 27, 2008</td></tr>
+<tr><td><a href="https://www.mtbproject.com/photo/7015648/platform-bridge-on-bridge-connection">Plank bridges</a>, a cluster of low slatted platforms</td><td>Pinned just south of 1604</td><td>Dec 4, 2016</td></tr>
+<tr><td>18-inch rock ledge, with stones stacked by riders to make it climbable</td><td><a href="https://www.mtbproject.com/trail/7021571/salado-creek-singletrack">MTB Project</a> route between Huebner and 1604</td><td>Undated</td></tr>
+<tr><td><a href="https://sanantonioreport.org/trailist-san-antonio-salado-creek-mountain-biking/">Wood-built features</a>, not described further</td><td>North of 1604, near the Powerline Trail</td><td>Early 2024</td></tr>
+<tr><td>Rock gardens, creek crossings and an off-camber run with a drop beside it</td><td>Blanco to Huebner</td><td>Dec 2008</td></tr>
+</tbody></table></div>
+<p style="margin-top:20px"><button class="btn" type="button" data-go="planks" data-layers="ride dirt" data-frame="9" data-quiet="1" data-zoom="14.5">Show the 2008 ride and today’s dirt trails</button></p>
+<figure style="margin-top:28px"><img class="rounded" src="media/saladocreek/img/photo/mtb.webp" alt="Narrow dirt mountain bike path leaving the paved trail" loading="lazy"><figcaption>A mountain bike connector leaving the greenway, October 2010. <a href="https://commons.wikimedia.org/wiki/File:Salado_Creek_Greenway_MTB_Connector_-_panoramio.jpg">dq5studios</a>, CC BY 3.0</figcaption></figure>
+</div>
+<ul class="facts">
+<li><span class="tag y">Documented</span>A rider’s GPS recorded this creek on December 6, 2008: 11.67 miles in 2 hours 23 minutes, from the Voelcker end, under Huebner, past 1604 and most of the way to Medicine Wall. <a class="src" href="http://www.mountainbiketx.com/texas/trails/region_5/saladocreek.php">Trail page with photos</a></li>
+<li><span class="tag y">Documented</span>That page called it about 85 percent singletrack and 10 miles out and back. The most technical part was between Blanco and Huebner.</li>
+<li><span class="tag y">Documented</span>In May 2017 archaeologists found an established bike trail about 100 feet from the burned shack.</li>
+<li><span class="tag y">Documented</span>By 2024 there were more than 7 miles of singletrack between Blanco and Medicine Wall. The writer thought older trails had been cut off by a fence around a new development. <a class="src" href="https://sanantonioreport.org/trailist-san-antonio-salado-creek-mountain-biking/">San Antonio Report</a></li>
+<li><span class="tag m">Likely</span>The pavement between Huebner and 1604 went in around 2018. It was still only a proposal in Shavano Park’s 2014 plan, and the 2018 air photo shows a fresh cut along the creek.</li>
+<li><span class="tag n">Not found</span>Who built the features, and whether the see-saw outlasted the paving.</li>
+</ul>
+</div>
+</section>
+
+<section id="houses">
+<div class="intro">
+<h2>When the houses came</h2>
+<p class="ans">Mostly between 1977 and 2002, starting at the southern end and working up toward 1604. The land north of the highway followed after 1997.</p>
+</div>
+<div style="margin-top:30px">
+<label style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-weight:700">Buildings by year built <select id="hood"></select></label>
+<p id="ht" class="src" style="color:var(--muted);margin:6px 0 10px"></p>
+<div class="chart" id="hc"></div>
+<p class="src" style="color:var(--muted);margin-top:10px;max-width:75ch">Bexar County appraisal records for buildings standing today in the mapped area, so anything torn down is missing. They date construction, not when a developer started. Years before 1950 are left off the chart.</p>
+<button class="btn" type="button" data-go="farm" data-layers="houses" data-quiet="1" data-zoom="14" data-frame="7">Watch them appear on the map</button>
+</div>
+<div class="cols">
+<div class="wrapt"><table><thead><tr><th>Neighborhood</th><th class="num">First</th><th class="num">Half built by</th><th class="num">90% by</th><th class="num">Total</th></tr></thead><tbody id="nt"></tbody></table>
+<p class="src" style="color:var(--muted);margin-top:12px">Grouped by the subdivision name in each legal description. Lots without a name are not in this table.</p></div>
+<div>
+<h3>What opened the way</h3>
+<p><b>Loop 1604</b> is missing from the 1953 map. By 1967 it is there as a two-lane road, and by the 1992 map it is a divided highway.</p>
+<p><b>Shavano Park</b> came first. It was already laid out on the 1953 map and became a city on June 19, 1956.</p>
+<p><b>Castle Hills Forest and Hunters Creek</b> filled the south-west side in the 1980s.</p>
+<p><b>Voelcker Ranch</b> went onto the farm’s own pasture from 1993 and was finished by 2001.</p>
+<p><b>North of 1604</b>, Rogers Ranch began in 1997. Shavano Highlands was first platted in September 2014.</p>
+</div></div>
+</section>
+
+<section id="land">
+<div class="intro">
+<h2>Who has held this land</h2>
+<p class="ans">For most of a century the southern end was one family’s dairy and cattle farm. The north and west were part of a much larger ranch.</p>
+</div>
+<ol class="land">
+<li><b>1873</b><p>G. W. Maltsberger buys the farm tract, part of the J. B. Thompson survey, at a tax auction.</p></li>
+<li><b>1877</b><p>Elise Voelcker, Max’s grandmother, buys 150 acres on the Salado nearby for $2,140.</p></li>
+<li><b>1886</b><p>A wedding at “the Voelcker farm on the Dry Solado” makes the San Antonio Daily Light. The clipping is in the library below.</p></li>
+<li><b>1890</b><p>Her son Louis buys his first 200 acres from his sister Ida Smith for $1,000. He keeps adding tracts through 1917, including the old Gulick homestead.</p></li>
+<li><b>1920s</b><p>Louis’s son Max marries Minnie Tomerlin in 1927. The dairy barn and bungalow that still stand date from about then. The dairy milks up to 100 cows.</p></li>
+<li><b>1935–39</b><p>Louis dies with 1,810 acres. His sons go to court over the estate, then divide it in 1939.</p></li>
+<li><b>1940s</b><p>The Army takes 13.82 acres for a road to Camp Bullis. German prisoners of war held there work on the farm. The dairy closes around 1947.</p></li>
+<li><b>1947</b><p>Across the creek and to the north, furniture merchant George Stowers’s ranch passes to Wallace Rogers and Sons. Part becomes Shavano Park in 1956.</p></li>
+<li><b>1948</b><p>The first Shavano Park lots are platted along Cliffside, Fawn and Saddletree. The creek bottom below them is left out.</p></li>
+<li><b>1980–2000</b><p>Max dies around 1980. (Sources give both 1979 and 1980.) Minnie stays on the farm until her death in 2000, while subdivisions close in on every side.</p></li>
+<li><b>2006–07</b><p>San Antonio agrees to buy 107 acres for $16.3 million, then 204 more for $31 million. KB Home buys 151.</p></li>
+<li><b>2009–10</b><p>The land is named Phil Hardberger Park in December 2009 and opens in May 2010. The Huebner to Voelcker greenway is in use by that October.</p></li>
+<li><b>2020</b><p>The trail north of 1604 opens in stages between June and December. The park’s land bridge over Wurzbach Parkway opens in December.</p></li>
+</ol>
+<div class="cols even">
+<figure><img class="rounded" src="media/saladocreek/img/doc/m1887.webp" alt="1887 map of Bexar County land surveys with the J. B. Thompson survey outlined in red" loading="lazy"><figcaption>1887. The J. B. Thompson survey, outlined in red, with the creek crossing it. Map by John D. Rullman. The outline was added for the National Register file.</figcaption></figure>
+<figure><img class="rounded" src="media/saladocreek/img/doc/m1922.webp" alt="1922 Army map with Voelker and Stowers Ranch labelled" loading="lazy"><figcaption>1922. The Army’s Leon Springs map names “Voelker” by the creek and Stowers Ranch upstream. The red box was added for the National Register file.</figcaption></figure>
+</div>
+<p class="src" style="margin-top:20px;color:var(--muted);max-width:75ch">Mostly from the <a href="https://atlas.thc.texas.gov/NR/pdfs/14000402/14000402.pdf">National Register nomination</a>. A 2012 UTSA report gives slightly different dates for some of Louis’s purchases.</p>
+</section>
+
+<section id="library">
+<div class="intro"><h2>Library</h2>
+<p class="ans">Pictures that are free to reuse are here in full. Everything else is a link to the original.</p></div>
+<div class="gal">
+<figure><button type="button" data-big class="fit" aria-label="Enlarge the 1886 clipping"><img src="media/saladocreek/img/doc/c1886.webp" alt="Newspaper item headed Matrimonial Felicity about a wedding at the Voelcker farm" loading="lazy"></button><figcaption>Wedding at the Voelcker farm. San Antonio Daily Light, Dec 17, 1886. <a href="https://www.loc.gov/resource/sn86090439/1886-12-17/ed-1/?sp=1">Full page</a></figcaption></figure>
+<figure><button type="button" data-big class="fit" aria-label="Enlarge the 1890 clipping"><img src="media/saladocreek/img/doc/c1890.webp" alt="Newspaper line recording Ida H. Smith’s sale of 200 acres on Salado Creek to Louis Voelcker" loading="lazy"></button><figcaption>Louis Voelcker’s first 200 acres. San Antonio Daily Light, Nov 4, 1890. <a href="https://www.loc.gov/resource/sn86090439/1890-11-04/ed-1/?sp=4">Full page</a></figcaption></figure>
+<figure><button type="button" data-big aria-label="Enlarge photo"><img src="media/saladocreek/img/photo/voelcker_entrance.webp" alt="Shaded paved trail under oaks" loading="lazy"></button><figcaption>Voelcker entrance, Oct 2010. <a href="https://commons.wikimedia.org/wiki/File:Salado_Creek_Greenway_Voelcker_Entrance_-_panoramio.jpg">dq5studios</a>, CC BY 3.0</figcaption></figure>
+<figure><button type="button" data-big aria-label="Enlarge photo"><img src="media/saladocreek/img/photo/huebner.webp" alt="Ochre ramp and railings at the Huebner Road crossing" loading="lazy"></button><figcaption>Huebner entrance, Oct 2010. <a href="https://commons.wikimedia.org/wiki/File:Salado_Creek_Greenway_Huebner_Entrance_-_panoramio.jpg">dq5studios</a>, CC BY 3.0</figcaption></figure>
+<figure><button type="button" data-big aria-label="Enlarge photo"><img src="media/saladocreek/img/photo/gw2.webp" alt="Trail running beside a backyard fence" loading="lazy"></button><figcaption>The greenway, Oct 2010. <a href="https://commons.wikimedia.org/wiki/File:Salado_Creek_Greenway_-_panoramio_(2).jpg">dq5studios</a>, CC BY 3.0</figcaption></figure>
+<figure><button type="button" data-big aria-label="Enlarge photo"><img src="media/saladocreek/img/photo/gw0.webp" alt="Trail entering dense cedar and oak woods" loading="lazy"></button><figcaption>The greenway, Oct 2010. <a href="https://commons.wikimedia.org/wiki/File:Salado_Creek_Greenway_-_panoramio.jpg">dq5studios</a>, CC BY 3.0</figcaption></figure>
+<figure><button type="button" data-big aria-label="Enlarge photo"><img src="media/saladocreek/img/photo/mtb.webp" alt="Narrow dirt mountain bike path leaving the paved trail" loading="lazy"></button><figcaption>Mountain bike connector, Oct 2010. <a href="https://commons.wikimedia.org/wiki/File:Salado_Creek_Greenway_MTB_Connector_-_panoramio.jpg">dq5studios</a>, CC BY 3.0</figcaption></figure>
+<figure><button type="button" data-big aria-label="Enlarge photo"><img src="media/saladocreek/img/photo/sign.webp" alt="Salado Creek Greenway map sign on a stone base" loading="lazy"></button><figcaption>Trail sign, Oct 2010. <a href="https://commons.wikimedia.org/wiki/File:Salado_Creek_Greenway_Sign_-_panoramio.jpg">dq5studios</a>, CC BY 3.0</figcaption></figure>
+<figure><button type="button" data-big aria-label="Enlarge photo"><img src="media/saladocreek/img/photo/hp_oak.webp" alt="Large spreading live oak" loading="lazy"></button><figcaption>Live oak, Hardberger Park, Oct 2019. <a href="https://commons.wikimedia.org/wiki/File:Phil_Hardberger_Park_20191008_122923_(48920420256).jpg">Irid Escent</a>, CC BY-SA 2.0</figcaption></figure>
+<figure><button type="button" data-big aria-label="Enlarge photo"><img src="media/saladocreek/img/photo/hp_savanna.webp" alt="Tall reddish grass with dark trees behind" loading="lazy"></button><figcaption>Old pasture, Hardberger Park, Oct 2019. <a href="https://commons.wikimedia.org/wiki/File:Phil_Hardberger_Park_20191008_121747_(48920742262).jpg">Irid Escent</a>, CC BY-SA 2.0</figcaption></figure>
+<figure><button type="button" data-big aria-label="Enlarge photo"><img src="media/saladocreek/img/photo/hp_trail.webp" alt="Dirt trail through a tunnel of trees" loading="lazy"></button><figcaption>Trail, Hardberger Park, Oct 2019. <a href="https://commons.wikimedia.org/wiki/File:Phil_Hardberger_Park_20191016_115622_(48919553731).jpg">Irid Escent</a>, CC BY-SA 2.0</figcaption></figure>
+<figure><button type="button" data-big aria-label="Enlarge photo"><img src="media/saladocreek/img/photo/hp_oaks.webp" alt="Leaning oaks over leaf litter" loading="lazy"></button><figcaption>Oaks, Hardberger Park, Oct 2019. <a href="https://commons.wikimedia.org/wiki/File:Phil_Hardberger_Park_20191016_114441_(48919984222).jpg">Irid Escent</a>, CC BY-SA 2.0</figcaption></figure>
+<figure><button type="button" data-big aria-label="Enlarge photo"><img src="media/saladocreek/img/photo/hp_skywalk.webp" alt="Raised metal walkway curving through treetops at dusk" loading="lazy"></button><figcaption>Skywalk to the land bridge. <a href="https://commons.wikimedia.org/wiki/File:The_Skywalk_at_Robert_L.B._Tobin_Land_Bridge_in_Phil_Hardberger_Park.jpg">TeresaShumaker</a>, CC0</figcaption></figure>
+<figure><button type="button" data-big aria-label="Enlarge photo"><img src="media/saladocreek/img/photo/landbridge.webp" alt="Land bridge arch seen across a meadow" loading="lazy"></button><figcaption>Land bridge, 2024. <a href="https://commons.wikimedia.org/wiki/File:The_Robert_L.B._Tobin_Land_Bridge_in_Phil_Hardberger_Park.jpg">TeresaShumaker</a>, CC0</figcaption></figure>
+</div>
+
+<h3 style="margin-top:56px">Documents, news and video</h3>
+<div class="tabs" id="filters" style="margin-top:12px"><button class="btn" type="button" data-f="All" aria-pressed="true">All</button><button class="btn" type="button" data-f="News" aria-pressed="false">News</button><button class="btn" type="button" data-f="Clipping" aria-pressed="false">Clippings</button><button class="btn" type="button" data-f="Video" aria-pressed="false">Video</button><button class="btn" type="button" data-f="Report" aria-pressed="false">Reports</button><button class="btn" type="button" data-f="Map" aria-pressed="false">Maps and data</button></div>
+<ul class="lib">
+<li data-t="Report"><div><a href="https://atlas.thc.texas.gov/NR/pdfs/14000402/14000402.pdf">Voelcker Farmstead Historic District, National Register nomination</a><p>The best single source: deeds, family history, old maps and family photos.</p></div></li>
+<li data-t="Report"><div><a href="https://www.sanantonio.gov/portals/0/Files/HistoricPreservation/arc_reports/RogersRanchPedestrianSurvey.pdf">Archaeology survey for the Rogers Ranch trail, UTSA, 2018</a><p>Medicine Wall Road, the burned shack and other sites north of 1604.</p></div></li>
+<li data-t="Report"><div><a href="http://web.archive.org/web/20241215035324/https://colfa.utsa.edu/_documents/car/tr-000/tr-38-salado-creek-greenway-non-restricted.pdf">Archaeology survey for the Salado Creek Greenway, UTSA, 2012</a><p>The Voelcker homestead and the lane. Archived copy.</p></div></li>
+<li data-t="Report"><div><a href="https://sa.gov/files/assets/main/v/1/parks/documents/voelckermasterplan093008final.pdf">Voelcker Park master plan, 2008</a><p>What the city planned for the farm, with land history and plants.</p></div></li>
+<li data-t="Report"><div><a href="https://scholarworks.sfasu.edu/ita/vol2009/iss1/10">Archaeology on the Voelcker tract, 2009</a><p>Entry in the Index of Texas Archaeology.</p></div></li>
+<li data-t="Report"><div><a href="https://txmn.org/alamo/files/2024/04/Hardberger-History.pdf">Hardberger Park history, Alamo Area Master Naturalists</a><p>A short illustrated history.</p></div></li>
+<li data-t="Report"><div><a href="https://pubs.usgs.gov/fs/FS-147-99">The October 1998 floods, USGS</a><p>Rainfall and river levels for the biggest flood on the creek’s record.</p></div></li>
+<li data-t="Report"><div><a href="https://www.shavanopark.org/Town%20Projects/231013%20-%20Town%20Plan%202023%20v%20FINAL%20vDigital%20v2.pdf#page=10">Shavano Park town plan, 2023, with the 1948 plat</a><p>Page 10 has the plat of the first lots, with the old survey lines on it.</p></div></li>
+<li data-t="Report"><div><a href="https://cms1files.revize.com/shavanopark//Town%20Projects/141027%20-%2010.1%20c%20Town%20Plan%20-%20FINAL.pdf">Shavano Park town plan, 2014</a><p>Page 27 maps the city limit and flood plain along the creek.</p></div></li>
+<li data-t="News"><div><a href="https://sanantonioreport.org/trailist-san-antonio-salado-creek-mountain-biking/">The Trailist: mountain bike trails on northern Salado Creek, San Antonio Report, 2024</a><p>A rider’s tour from Blanco to Medicine Wall.</p></div></li>
+<li data-t="News"><div><a href="https://www.shavanoparktx.gov/residents/hikebikeproject.php">Cliffside path to the greenway, City of Shavano Park, 2026</a><p>Plans and progress for the new path and fence.</p></div></li>
+<li data-t="News"><div><a href="https://www.mysanantonio.com/news/local/article/Two-men-fall-to-deaths-from-cliff-nearly-100-feet-6072871.php">Two men die in fall at the cliff, Express-News, Feb 2015</a><p>The first report. <a href="https://www.mysanantonio.com/news/local/article/Two-rock-climber-beleived-to-have-fallen-to-their-6077541.php">A follow-up</a> ran days later.</p></div></li>
+<li data-t="News"><div><a href="https://sanantonioreport.org/san-antonio-getting-first-sanctioned-outdoor-rock-climbing-area-in-2020/">Medicine Wall to become the city’s first sanctioned climbing area, San Antonio Report</a><p>How climbers acquired the land.</p></div></li>
+<li data-t="News"><div><a href="https://news4sanantonio.com/news/local/local-climbers-eager-to-get-a-dose-of-medicine-wall">Climbers wait for Medicine Wall, News 4</a><p>Has the only origin story in print for the name.</p></div></li>
+<li data-t="News"><div><a href="https://sanantonioreport.org/?p=5207874">The trail north of 1604 opens, San Antonio Report</a><p>The 2020 extension past the wall.</p></div></li>
+<li data-t="News"><div><a href="https://sanantonioreport.org/historic-dairy-and-voelcker-farmstead-in-hardberger-park/">The dairy and farmstead in Hardberger Park, San Antonio Report</a><p>On the buildings and their restoration.</p></div></li>
+<li data-t="News"><div><a href="https://sanantonioreport.org/despite-development-shavano-park-residents-still-enjoy-city-living-country-charm/">Shavano Park’s country past, San Antonio Report</a><p>Includes the 1958 cattle drive photo.</p></div></li>
+<li data-t="News"><div><a href="https://www.philhardbergerpark.org/parknews/san-antonio-buys-voelcker-ranch-acreage">San Antonio buys Voelcker ranch acreage</a><p>The purchase, kept by the park conservancy.</p></div></li>
+<li data-t="Clipping"><div><a href="https://www.loc.gov/resource/sn86090439/1886-12-17/ed-1/?sp=1">Wedding at the Voelcker farm, Daily Light, Dec 17, 1886</a><p>Page 1.</p></div></li>
+<li data-t="Clipping"><div><a href="https://www.loc.gov/resource/sn86090439/1890-11-04/ed-1/?sp=4">Ida Smith to Louis Voelcker, 200 acres, Daily Light, Nov 4, 1890</a><p>Page 4, in the property transfers.</p></div></li>
+<li data-t="Clipping"><div><a href="https://www.loc.gov/resource/sn85060004/1934-04-29/ed-1/?sp=46">Dairy hand wanted, San Antonio Light, Apr 29, 1934</a><p>Page 46. A Voelcker Dairy ad giving its place as ten miles out Blanco Road.</p></div></li>
+<li data-t="Clipping"><div><a href="https://www.loc.gov/resource/sn85060004/1937-09-28/ed-1/?sp=18">Max Voelcker looks for a dairy worker, San Antonio Light, Sep 28, 1937</a><p>Page 18.</p></div></li>
+<li data-t="Video"><div><a href="https://www.ksat.com/news/local/2022/10/13/24-years-ago-the-tragic-flood-of-98-came-through-san-antonio/">The 1998 flood, KSAT documentary and helicopter footage</a><p>City-wide, not just this stretch.</p></div></li>
+<li data-t="Video"><div><a href="https://www.ksat.com/video/sa-live/2026/02/27/hidden-rock-climbing-wall-in-san-antonio/">Climbing at Medicine Wall, SA Live on KSAT, Feb 2026</a><p>A recent look at the cliff.</p></div></li>
+<li data-t="Video"><div><a href="https://www.youtube.com/watch?v=u6vKlLLixGo">Medicine Wall Discussion with Matt M., Armadillo Boulders</a><p>On YouTube.</p></div></li>
+<li data-t="Video"><div><a href="https://postcardsfromsanantonio.com/tag/max-and-minnie-voelcker/">“Last Farm in Town,” a song about the Voelckers</a><p>A blog post with the video, filmed with pictures of the milking barn.</p></div></li>
+<li data-t="Video"><div><a href="https://www.youtube.com/watch?v=PJBO5eSc_Hw">“Reverse Ninja,” a mountain bike segment on Salado Creek, 2013</a><p>Under two minutes. The spot along the creek is not given.</p></div></li>
+<li data-t="Video"><div><a href="https://www.youtube.com/watch?v=RSEUSTtiX58">Thumpor shows mountain bike trails at Salado Creek, 2012</a><p>About four minutes. The spot is not given here either.</p></div></li>
+<li data-t="Video"><div><a href="https://www.youtube.com/watch?v=DIR_l_Dwwtg">Hardberger Park to Huebner by bike, 2011</a><p>A ride along this stretch of the paved trail.</p></div></li>
+<li data-t="Video"><div><a href="https://www.youtube.com/watch?v=Ylzaxh9G3DA">Eisenhower Park to Hardberger Park and back, 2021</a><p>The whole upper greenway, after the 2020 extension.</p></div></li>
+<li data-t="Map"><div><a href="http://www.mountainbiketx.com/texas/trails/region_5/saladocreek.php">Salado Creek trail guide, MountainBikeTx, 2008</a><p>Fourteen photos, including the see-saw, and a GPS track.</p></div></li>
+<li data-t="Map"><div><a href="https://www.mtbproject.com/trail/7021571/salado-creek-singletrack">Salado Creek Singletrack, MTB Project</a><p>Route, rock features and the plank bridge photo.</p></div></li>
+<li data-t="Map"><div><a href="https://bexar.trueautomation.com/clientdb/Property.aspx?cid=110&amp;prop_id=1246009">County record for the city’s creek tract</a><p>Bexar Appraisal District, property 1246009.</p></div></li>
+<li data-t="Map"><div><a href="https://imagery.geographic.texas.gov/server/rest/services">Texas aerial photo archive, TxGIO</a><p>Source of every air photo here.</p></div></li>
+<li data-t="Map"><div><a href="https://ngmdb.usgs.gov/topoview/">USGS topoView</a><p>Free downloads of the Castle Hills quadrangle, 1953 to now.</p></div></li>
+<li data-t="Map"><div><a href="https://www.sanantonio.gov/portals/0/Files/Parks/Facilities/Trails/Greenway/SaladoCreek-Huebner.pdf">City trail map, Huebner section, 2016</a><p>Shows the homestead trailhead and parking.</p></div></li>
+<li data-t="Map"><div><a href="https://www.mountainproject.com/area/107143945/medicine-wall">Medicine Wall on Mountain Project</a><p>Climbers’ route guide, with photos.</p></div></li>
+<li data-t="Map"><div><a href="https://www.philhardbergerpark.org/voelcker-historic-homestead">Voelcker Homestead, park conservancy</a><p>The buildings today and tours.</p></div></li>
+</ul>
+</section>
+
+<section id="open">
+<div class="intro"><h2>What is still open</h2>
+<p class="ans">Four questions need a phone call or a library card rather than a web search.</p></div>
+<div class="cols even">
+<ul class="facts">
+<li><b>When the lane was gated.</b> Ask San Antonio Parks and Recreation, or file a city records request for Voelcker Lane and the Voelcker Homestead trailhead, 2006 to 2013.</li>
+<li><b>Whose fences they were.</b> Ask the Bexar County clerk for the deed that gave San Antonio the 39.6-acre tract, New City Block 15010, parcel P-1E. The seller’s name, and the seller before that, should name the rancher.</li>
+<li><b>The shack.</b> The 1990 survey by Cliff and others described it while it stood. The Texas Archeological Research Laboratory in Austin may hold the site form.</li>
+<li><b>The see-saw.</b> South Texas Off Road Mountain-Bikers, the local club since 1993, is the best bet for who built it and where it stood. <a href="https://stormmtb.org/about">STORM</a></li>
+</ul>
+<div>
+<h3>Worth finding</h3>
+<p><i>Last Farm Standing on Buttermilk Hill</i> (Spencer, 2010) is the book-length history of the Voelckers and is quoted throughout the National Register file.</p>
+</div></div>
+</section>
+</main>
+<footer>Compiled December 2026 from public records. Air photos: TxGIO, USDA and TxDOT. Topographic maps: USGS. Creek, trail and cliff lines © OpenStreetMap contributors, ODbL. Building years: Bexar County. Old maps were lined up by hand and can sit some tens of meters off.</footer>
+<dialog aria-label="Picture"><img alt=""><div><p style="margin:0"></p><button class="btn" type="button">Close</button></div></dialog>
+<script src="media/saladocreek/vendor/leaflet/leaflet.js"></script>
+<script src="media/saladocreek/js/data.js"></script>
+<script src="media/saladocreek/js/app.js"></script>
+</body>
+</html>
