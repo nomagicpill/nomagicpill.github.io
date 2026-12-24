@@ -344,6 +344,13 @@ world; edits there don't generalize.
 - `research/media/fabs*/` — small standalone games and simulations (LOTO,
   interlocks, valve, lot prioritization, robot) that posts link out to rather
   than embed.
+- `research/kowloon.html` — an interactive 3D model of Kowloon Walled City, and
+  the one page here that comes out of a build step. The page and everything in
+  `research/media/kowloon/` (five pages' scripts, data and pictures) are the
+  output of a Vite project kept outside this repo, so don't edit them here: the
+  next build overwrites them. That project's README says how to publish.
+  `research/kowloon/index.html` is written by hand: it sends the model's old
+  address on to the new one, and isn't part of the build.
 - `knowledge/links.html` (~844 KB) — the largest page; a flat reverse-chronological
   archive grouped by `<h2 id="month_year">`.
 - Explainers (`knowledge/powergrid.html`, …) — full-screen interactive models.
