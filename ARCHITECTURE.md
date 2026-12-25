@@ -702,6 +702,40 @@ The camera's controls, menu names and specifications follow Fujifilm's owner's
 manual and specification sheet for the X-T30 III, checked November 2026 and
 cited in the page's About topic.
 
+### bsl4 specifics
+
+A biosafety level 4 lab that can be taken apart, walked through and broken. Its
+scripts live in `knowledge/media/bsl4/`. Claude Opus 5.6 researched, designed and
+built it; the page says so at the top and in its "How This Page Was Made" topic.
+The building is invented: its layout follows the U.S. rules and its numbers sit
+inside published ranges.
+
+- `sim.js`: the model. Rooms joined by doors, ducts and leaks, each holding its
+  own pressure; fans, dampers, the supply interlock, power, breathing air and
+  door interlocks. Exports to node.
+- `kit.js`, `dioramas.js`: 3D parts (equipment, people, ducts), and the two side
+  worlds, the four levels side by side and the viruses to scale.
+- `scene.js`: the building, the camera views (`VIEWS`), clickable things and
+  labels (`THINGS`), and the overlays.
+- `story.js`: the 14-step walk in and out and the seven drills, as data: a
+  camera view, what is shown, and what happens. **The captions are not here.**
+  They are the numbered list in each topic, so the article and the animation
+  can't drift apart; the number of steps must match the number of list items.
+- `land.js`: coastlines for the map of labs.
+- `widgets.js`, `main.js`: as in powergrid. `main.js` sets `BSL4.app` for poking
+  at from the console.
+
+Widgets read their facts from tables in the page (`#level-table`, `#quiz-table`,
+`#agent-table`, `#labs-table`, `#incident-table`, and the lists in `#routes`), so
+correct a fact there, not in `widgets.js`. On a topic, `data-focus` picks the
+camera view, `data-select` the thing outlined and `data-show` the overlays; a
+button's `data-run` plays a sequence.
+
+Check the model by `require`-ing `sim.js`: with one exhaust fan off, no pressure
+should move; with both off, the lab must stay below zero with the interlock and
+go above it without. Facts are dated December 2026 and cited in the Sources
+topic. The Bundibugyo outbreak figures and the lab list will age first.
+
 ## Factory tours map
 
 `knowledge/factorytours.html` is a map of factory tours around the world with a

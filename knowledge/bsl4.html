@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Apply saved theme before first paint to avoid a flash. -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || t === 'light') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <!-- Hide the article while the 3D model loads so it doesn't flash first;
+       main.js reveals whichever version won, and this timer is the backstop. -->
+  <script>
+    if ('WebGLRenderingContext' in window) {
+      document.documentElement.classList.add('xp-booting');
+      setTimeout(function () { document.documentElement.classList.remove('xp-booting'); }, 8000);
+    }
+  </script>
+  <title>Inside a BSL-4 Lab - No Magic Pill</title>
+  <meta name="description" content="An interactive 3D model of a biosafety level 4 laboratory: the four biosafety levels, the viruses kept inside, suits and showers, air handling and HEPA filters, waste, security, and what happens when each part fails.">
+  <link rel="alternate" type="application/rss+xml" title="No Magic Pill RSS Feed" href="/feed.xml">
+  <link rel="stylesheet" type="text/css" href="../css/main.css">
+  <link rel="stylesheet" type="text/css" href="../css/explainer.css">
+  <link rel="icon" href="../media/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <style>
+    /* Chart colors, checked with a color-blindness validator in both themes.
+       They mirror main.css's three theme blocks. */
+    :root { --b4-s1: #2a78d6; --b4-s2: #eb6834; --b4-s3: #4a3aa7; --b4-land: #d9dcdf; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --b4-s1: #3987e5; --b4-s2: #d95926; --b4-s3: #9085e9; --b4-land: #3a3f45; }
+    }
+    :root[data-theme="dark"] { --b4-s1: #3987e5; --b4-s2: #d95926; --b4-s3: #9085e9; --b4-land: #3a3f45; }
+
+    /* ----- Readouts panel (top left) ----- */
+    .b4-hud {
+      position: fixed; top: 108px; left: 12px; width: 292px; padding: 8px 12px 10px; z-index: 20;
+      font-size: 0.86em; max-height: calc(100dvh - 250px); overflow-y: auto;
+    }
+    .b4-hud-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .b4-hud-compact { display: none; font-variant-numeric: tabular-nums; font-weight: bold; }
+    .b4-iconbtn {
+      font: inherit; color: var(--xp-ink-2); background: none; border: 1px solid var(--xp-panel-border);
+      border-radius: 6px; padding: 0 7px; cursor: pointer; line-height: 1.6;
+    }
+    .b4-hud[hidden] { display: none; }
+    .b4-hud.collapsed .b4-hud-body { display: none; }
+    .b4-hud.collapsed .b4-hud-compact { display: block; margin-top: 2px; }
+    .b4-hud.collapsed .b4-iconbtn { transform: rotate(-90deg); }
+    .b4-p { margin-top: 6px; }
+    .b4-p span { color: var(--xp-ink-3); display: block; font-size: 0.92em; }
+    .b4-p b { font-size: 1.6em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .b4-p small { color: var(--xp-ink-2); margin-left: 6px; }
+    .b4-cascade { display: block; width: 100%; height: 74px; margin: 6px 0; }
+    .b4-kv { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; }
+    .b4-kv div { display: contents; }
+    .b4-kv dt { color: var(--xp-ink-3); }
+    .b4-kv dd { margin: 0; font-variant-numeric: tabular-nums; }
+    .b4-extra { margin: 6px 0 0; font-weight: bold; }
+    .b4-extra:empty { display: none; }
+
+    /* ----- Caption panel: same size and place on every step (see fitStory) ----- */
+    .b4-story { box-sizing: border-box; width: min(590px, calc(100vw - 16px)); }
+    #story-next, #story-play { box-sizing: border-box; text-align: center; }
+    #story-next { min-width: 5.6em; }
+    #story-play { min-width: 6.4em; }
+
+    /* ----- Dock ----- */
+    .b4-dock { grid-template-columns: minmax(170px, 0.9fr) auto auto auto; }
+    .b4-row1 { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .b4-seg .xp-chip { padding-left: 9px; padding-right: 9px; }
+    .b4-dock .b4-lbl { display: block; margin-bottom: 4px; }
+    .b4-lbl { font-size: 0.72em; letter-spacing: 0.04em; text-transform: uppercase; color: var(--xp-ink-3); }
+    .b4-dock-toggle { align-self: end; margin-bottom: 3px; }
+    .b4-more { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; gap: 10px 18px; align-items: end; border-top: 1px solid var(--xp-panel-border); padding-top: 10px; }
+    .b4-more[hidden] { display: none; }
+    .b4-plegend { grid-column: 1 / -1; margin: 0; align-items: center; }
+    .b4-plegend[hidden] { display: none; }
+    .b4-plegend i { display: inline-block; width: 150px; height: 9px; border-radius: 3px; }
+    .b4-dock.collapsed { grid-template-columns: minmax(0, 1fr) auto; padding: 6px 10px; }
+    .b4-dock.collapsed .b4-seg, .b4-dock.collapsed .b4-over, .b4-dock.collapsed .b4-more,
+    .b4-dock.collapsed .b4-plegend, .b4-dock.collapsed .b4-f-scn > label { display: none; }
+    .b4-dock.collapsed .b4-f-scn select { width: 100%; }
+    .b4-dock.collapsed .b4-dock-toggle { transform: rotate(180deg); margin: 0; align-self: center; }
+    .b4-break[aria-pressed="true"] { background: var(--xp-critical-mark); border-color: var(--xp-critical-mark); color: #fff; }
+    .b4-break[aria-pressed="true"]::before { content: "\2715\00a0"; }
+    #xp-menu-btn { box-shadow: var(--xp-shadow); }
+    .b4-fade { animation: b4-fade 0.7s ease-out; }
+    @keyframes b4-fade { 0%, 45% { opacity: 0; } 100% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .b4-fade { animation: none; } }
+
+    /* ----- Figures ----- */
+    .b4-host { position: relative; }
+    .b4-tip {
+      position: absolute; z-index: 5; pointer-events: none; padding: 5px 8px; border-radius: 6px; width: max-content;
+      font-size: 0.78em; line-height: 1.35; background: var(--tooltip-bg); color: var(--tooltip-text); max-width: 230px;
+    }
+    .b4-chart { width: 100%; height: auto; display: block; font: 11.5px Arial, sans-serif; }
+    .b4-chart text { fill: var(--text); }
+    .b4-chart .dim { fill: var(--xp-ink-3); font-size: 10.5px; }
+    .b4-chart .mid { text-anchor: middle; }
+    .b4-chart .end { text-anchor: end; }
+    .b4-chart .grid { stroke: var(--xp-grid); stroke-width: 1; }
+    .b4-chart .axis { stroke: var(--xp-axis); stroke-width: 1; }
+    .b4-chart .cross { stroke: var(--xp-ink-3); stroke-width: 1; }
+    .b4-chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; }
+    .b4-chart .line.s1 { stroke: var(--b4-s1); }
+    .b4-chart .line.s2 { stroke: var(--b4-s2); }
+    .b4-chart .line.s3 { stroke: var(--b4-s3); }
+    .b4-chart .dot { fill: var(--text); stroke: var(--xp-chart-bg); stroke-width: 2; }
+    .b4-chart .bar { fill: var(--b4-s1); }
+    .b4-chart .bar.other { fill: var(--xp-axis); }
+    .b4-chart .hit { fill: transparent; }
+    .b4-chart .link { cursor: pointer; }
+    .b4-chart .b4-row:hover .hit, .b4-chart .b4-row:focus-visible .hit { fill: var(--xp-track); }
+    .b4-chart g:focus { outline: none; }
+    .b4-chart g:focus-visible .hit { stroke: var(--link); stroke-width: 1.5; }
+    .b4-ev { cursor: pointer; }
+    .b4-ev .pt { fill: var(--xp-chart-bg); stroke: var(--b4-s1); stroke-width: 2; }
+    .b4-ev:hover .pt, .b4-ev[data-on="1"] .pt { fill: var(--b4-s1); }
+    .b4-plan .room { stroke: var(--xp-chart-bg); stroke-width: 1.5; }
+    .b4-plan text { font-size: 10px; pointer-events: none; }
+    .b4-plan .num { font-weight: bold; font-variant-numeric: tabular-nums; }
+    .b4-plan .door { cursor: pointer; }
+    .b4-plan .leaf { fill: #f4f6f8; stroke: #14202b; stroke-width: 1; }
+    .b4-plan .door[data-open="1"] .leaf { fill: #ffcf40; }
+    .b4-plan .door.no .leaf { animation: b4-no 0.6s; }
+    @keyframes b4-no { 0%, 60% { fill: #e5484d; } 100% { fill: #f4f6f8; } }
+    .b4-key { display: inline-block; width: 16px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+    .b4-key.s1 { background: var(--b4-s1); }
+    .b4-key.s2 { background: var(--b4-s2); }
+    .b4-key.s3 { background: var(--b4-s3); }
+    .b4-key.mute { background: var(--xp-axis); }
+    .b4-key.disc, .b4-key.ring { width: 10px; height: 10px; border-radius: 50%; background: var(--b4-s1); }
+    .b4-key.ring { background: none; border: 2px solid var(--b4-s1); box-sizing: border-box; }
+    .b4-readouts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 14px; margin: 10px 0; font-size: 0.9em; }
+    .b4-readouts.two { grid-template-columns: 1fr 1fr; }
+    .b4-readouts.four { grid-template-columns: repeat(2, 1fr); }
+    .b4-readouts span { display: block; font-size: 0.82em; color: var(--xp-ink-3); }
+    .b4-readouts b { font-size: 1.12em; font-variant-numeric: tabular-nums; }
+    .b4-say { font-size: 0.88em; margin: 0.6em 0; min-height: 2.6em; }
+    .b4-lab { min-height: 4.4em; }
+    .b4-meter { height: 10px; border-radius: 5px; background: var(--xp-track); overflow: hidden; margin-top: 8px; }
+    .b4-meter i { display: block; height: 100%; border-radius: 5px; background: var(--b4-s1); }
+    .b4-share { display: grid; gap: 4px; margin: 0 0 12px; font-size: 0.9em; }
+    .b4-levels { margin: 10px 0; }
+    .b4-levels > div { display: grid; grid-template-columns: 98px 1fr; gap: 10px; padding: 6px 8px; border-bottom: 1px solid var(--xp-panel-border); font-size: 0.9em; }
+    .b4-levels dt { color: var(--xp-ink-3); }
+    .b4-levels dd { margin: 0; }
+    .b4-levels > div { border-left: 3px solid transparent; }
+    .b4-levels > .new { border-left-color: var(--b4-s1); }
+    .b4-levels em { font-style: normal; font-size: 0.82em; color: var(--xp-ink-3); white-space: nowrap; }
+    .b4-quiz-head { font-size: 0.8em; color: var(--xp-ink-3); }
+    .b4-quiz-q { font-size: 1.12em; font-weight: bold; margin: 0.3em 0 0.6em; min-height: 2.6em; }
+    .b4-quiz-a { font-size: 0.9em; min-height: 4.6em; margin-top: 8px; }
+    .xp-btn[data-mark="right"] { border-color: var(--xp-good); color: var(--xp-good); font-weight: bold; opacity: 1; }
+    .xp-btn[data-mark="wrong"] { border-color: var(--xp-critical); color: var(--xp-critical); text-decoration: line-through; opacity: 1; }
+    .b4-layers { list-style: none; padding: 0; margin: 6px 0; }
+    .b4-layers li { margin: 0 0 5px; }
+    .b4-layers button {
+      width: 100%; display: flex; justify-content: space-between; gap: 12px; text-align: left; font: inherit; font-size: 0.9em; cursor: pointer;
+      color: var(--text); background: var(--xp-panel-solid); border: 1px solid var(--xp-panel-border); border-left: 4px solid var(--xp-good); border-radius: 6px; padding: 7px 10px;
+    }
+    .b4-layers button i { font-style: normal; white-space: nowrap; color: var(--xp-good); }
+    .b4-layers button[aria-pressed="true"] { border-left-color: var(--xp-critical-mark); color: var(--xp-ink-3); }
+    .b4-layers button[aria-pressed="true"] span { text-decoration: line-through; }
+    .b4-layers button[aria-pressed="true"] i { color: var(--xp-critical); }
+    .b4-end { text-align: center; font-size: 0.8em; color: var(--xp-ink-3); }
+    .b4-map { position: relative; }
+    .b4-map canvas { display: block; width: 100%; }
+    html.xp-ready .b4-src:not(.show) { display: none; }
+    .b4-src { overflow-x: auto; }
+    .b4-src table, .b4-scroll table { font-size: 0.84em; }
+    .b4-scroll { overflow-x: auto; }
+    .b4-runbar { display: flex; flex-wrap: wrap; gap: 6px; margin: 1em 0; }
+    html:not(.xp-ready) .b4-runbar { display: none; }
+    .b4-steps li { margin-bottom: 0.7em; }
+    html.xp-ready #journey .b4-steps li { cursor: pointer; border-radius: 6px; }
+    html.xp-ready #journey .b4-steps li:hover { background: var(--xp-track); }
+    .b4-gloss dt { font-weight: bold; margin-top: 0.7em; }
+    .b4-gloss dd { margin-left: 0; }
+
+    /* ----- Narrow screens ----- */
+    @media (max-width: 1240px) {
+      .b4-dock:not(.collapsed) { grid-template-columns: minmax(170px, 0.7fr) 1fr auto; }
+      .b4-dock:not(.collapsed) .b4-over { grid-column: 1 / -1; grid-row: 2; }
+    }
+    @media (max-height: 640px) {
+      .xp-title p { display: none; }
+      .xp-story { font-size: 0.84em; padding: 8px 12px 8px; }
+      .b4-hud { top: 74px; max-height: calc(100dvh - 160px); }
+    }
+    @media (max-width: 900px) {
+      .b4-hud { top: 72px; left: 8px; width: min(292px, calc(100vw - 16px)); max-height: calc(100dvh - 260px); }
+      .b4-hud:not(.expanded-mobile) { width: auto; }
+      .b4-story .xp-controls { flex-wrap: nowrap; gap: 5px; }
+      .b4-story .xp-chip, .b4-story .xp-btn { padding-left: 8px; padding-right: 8px; white-space: nowrap; }
+      #story-next { min-width: 4.9em; }
+      #story-play { min-width: 5.8em; }
+      .b4-hud:not(.expanded-mobile) .b4-hud-body { display: none; }
+      .b4-hud:not(.expanded-mobile) .b4-hud-compact { display: block; }
+      .b4-hud.expanded-mobile .b4-hud-body { display: block; }
+      .b4-hud.expanded-mobile .b4-hud-compact { display: none; }
+      .b4-dock:not(.collapsed) { grid-template-columns: minmax(0, 1fr) auto; }
+      .b4-dock .b4-dock-toggle { grid-column: 2; grid-row: 1; }
+      .b4-dock:not(.collapsed) .b4-seg, .b4-dock:not(.collapsed) .b4-over { grid-column: 1 / -1; grid-row: auto; }
+      .b4-more { grid-template-columns: 1fr; }
+      .b4-readouts { grid-template-columns: 1fr 1fr; }
+      .b4-levels > div { grid-template-columns: 82px 1fr; }
+      html.xp-ready.xp-drawer-open .xp-labels { display: none; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+<!-- ===== App chrome (shown once js/explainer.js has started) ===== -->
+
+<div id="stage" class="xp-stage xp-only"></div>
+<div id="labels" class="xp-labels xp-only"></div>
+
+<header class="xp-topbar xp-only">
+  <div class="xp-panel xp-title">
+    <a class="xp-home" href="../index.html">&larr; Home</a>
+    <h1>Inside a BSL-4 Lab</h1>
+    <p>How people handle the deadliest viruses, safely.</p>
+  </div>
+  <button id="xp-menu-btn" class="xp-btn" type="button" aria-expanded="false" aria-controls="xp-menu">Explore &#9776;</button>
+</header>
+
+<nav id="xp-menu" class="xp-panel xp-menu xp-only" aria-label="Topics" hidden></nav>
+
+<section id="hud" class="xp-panel b4-hud xp-only" aria-label="Building readouts">
+  <div class="b4-hud-head">
+    <span id="hud-status" class="xp-status" data-level="0">Normal</span>
+    <button id="hud-toggle" class="b4-iconbtn" type="button" aria-expanded="true" aria-label="Show or hide readouts">&#9662;</button>
+  </div>
+  <div id="hud-compact" class="b4-hud-compact"></div>
+  <div class="b4-hud-body">
+    <div class="b4-p"><span>Suit lab, compared with outdoors</span><b id="hud-p">&minus;100 Pa</b><small id="hud-p-note"></small></div>
+    <canvas id="hud-cascade" class="b4-cascade" aria-hidden="true"></canvas>
+    <dl class="b4-kv">
+      <div><dt>Exhaust</dt><dd id="hud-fans"></dd></div>
+      <div><dt>Power</dt><dd id="hud-power"></dd></div>
+      <div><dt>Breathing air</dt><dd id="hud-air"></dd></div>
+    </dl>
+    <p id="hud-extra" class="b4-extra"></p>
+  </div>
+</section>
+
+<div id="story" class="xp-panel xp-story b4-story xp-only" role="status" aria-live="polite" hidden>
+  <div class="xp-story-head"><span id="story-head-l"></span><span id="story-head-r"></span></div>
+  <p id="story-text"></p>
+  <div class="xp-controls">
+    <button id="story-close" class="xp-chip" type="button">Leave</button>
+    <button id="story-more" class="xp-chip" type="button">Read more</button>
+    <button id="story-play" class="xp-chip" type="button" aria-pressed="false">Auto-play</button>
+    <button id="story-back" class="xp-btn" type="button">&#9664; Back</button>
+    <button id="story-next" class="xp-btn xp-primary" type="button">Next &#9654;</button>
+  </div>
+</div>
+
+<div id="dock" class="xp-panel xp-dock b4-dock xp-only" aria-label="Controls">
+  <div class="xp-field b4-f-scn">
+    <label for="k-scenario">Play</label>
+    <select id="k-scenario"></select>
+  </div>
+  <div class="b4-seg">
+    <span class="b4-lbl" id="l-floor">Look at</span>
+    <div class="b4-row1" role="group" aria-labelledby="l-floor">
+      <button class="xp-chip" type="button" data-floor="outside" aria-pressed="false">Outside</button>
+      <button class="xp-chip" type="button" data-floor="all" aria-pressed="true">Cutaway</button>
+      <button class="xp-chip" type="button" data-floor="filters" aria-pressed="false">Filters</button>
+      <button class="xp-chip" type="button" data-floor="lab" aria-pressed="false">Labs</button>
+      <button class="xp-chip" type="button" data-floor="support" aria-pressed="false">Below</button>
+      <button class="xp-chip" type="button" data-floor="levels" aria-pressed="false">BSL 1&ndash;4</button>
+      <button class="xp-chip" type="button" data-floor="virions" aria-pressed="false">Viruses</button>
+    </div>
+  </div>
+  <div class="b4-over">
+    <span class="b4-lbl" id="l-over">Show</span>
+    <div class="b4-row1" role="group" aria-labelledby="l-over">
+      <button class="xp-chip" type="button" data-overlay="air" aria-pressed="true">Airflow</button>
+      <button class="xp-chip" type="button" data-overlay="pressure" aria-pressed="false">Pressure</button>
+      <button class="xp-chip" type="button" data-overlay="breath" aria-pressed="false">Breathing air</button>
+      <button class="xp-chip" type="button" data-overlay="waste" aria-pressed="false">Waste water</button>
+      <button class="xp-chip" type="button" data-overlay="security" aria-pressed="false">Security</button>
+      <button class="xp-chip" type="button" data-overlay="labels" aria-pressed="true">Labels</button>
+      <button id="more" class="xp-chip" type="button" aria-expanded="false" aria-controls="more-panel">Break things&hellip;</button>
+    </div>
+  </div>
+  <button id="dock-toggle" class="b4-iconbtn b4-dock-toggle" type="button" aria-expanded="true" aria-label="Show or hide the controls">&#9662;</button>
+  <div id="pressure-legend" class="xp-legend b4-plegend" hidden>
+    <span>Outdoors, 0 Pa</span><i id="p-ramp"></i><span>&minus;140 Pa, air pulled in hardest</span>
+  </div>
+  <div id="more-panel" class="b4-more" hidden>
+    <div>
+      <span class="b4-lbl" id="l-break">Click to break it, click again to mend it</span>
+      <div id="breaks" class="b4-row1" role="group" aria-labelledby="l-break"></div>
+    </div>
+    <div class="b4-row1">
+      <button id="fix-all" class="xp-chip" type="button">Mend everything</button>
+      <button id="tg-rotate" class="xp-chip" type="button" aria-pressed="false">Slow orbit</button>
+      <button id="reset-view" class="xp-chip" type="button">Reset view</button>
+    </div>
+  </div>
+</div>
+
+<div id="tip" class="xp-tip xp-only" hidden></div>
+
+<!-- ===== The explainer. Without JavaScript this is the whole page. ===== -->
+
+<aside id="xp-drawer" class="xp-drawer" aria-label="Explainer" aria-hidden="true">
+  <div class="xp-drawer-head xp-only">
+    <span class="xp-crumb"></span>
+    <button class="xp-btn xp-close" type="button" aria-label="Close the explainer">Close &#10005;</button>
+  </div>
+  <div class="xp-drawer-body">
+
+<header class="xp-article-only">
+  <h3 id="home"><a href="../index.html">Home</a></h3>
+  <h1 id="bsl4lab">Inside a BSL-4 Lab</h1>
+  <p class="postmeta">
+    <span class="pub">Published <time datetime="2026-12-25">2026-12-25</time></span>
+    <!-- <span class="mod">Modified <time datetime="2026-12-25">2026-12-25</time></span> -->
+  </p>
+  <p>How the world's highest-containment laboratories work: what they keep, how people get in and out alive, and what happens when something breaks. Claude Opus 5.6 researched, designed and built this page. With JavaScript and WebGL it is an interactive 3D model; this is the same text as an article.</p>
+</header>
+
+<div id="xp-library">
+
+<!-- ================================================================== -->
+<!-- START                                                               -->
+<!-- ================================================================== -->
+
+<section class="xp-topic" id="overview" data-title="Start here" data-group="Start" data-focus="overview" data-next="levels">
+  <h2>A lab run like a submarine</h2>
+  <p class="xp-lede">
+    A submarine's air is at a lower pressure than the sea around it, so a leak lets water in. A biosafety level 4 lab, or BSL-4, works the same way. Its air is kept at a lower pressure than the air outside, so a leak lets clean air in and never lets a virus out.
+  </p>
+  <p>
+    BSL-4 is the highest level of biological containment. It is for germs like Ebola, Marburg and Nipah: they often kill, they can infect someone through the air of a lab, and most have no proven vaccine or cure. About 50 of these labs exist.
+  </p>
+  <p>Three ideas explain almost everything in the building:</p>
+  <ul>
+    <li><b>Boxes inside boxes.</b> The virus sits in a cabinet, in a sealed room, in a ring of other rooms, in a building.</li>
+    <li><b>Nobody shares air with it.</b> People wear a sealed suit fed by a hose, or reach into a sealed cabinet through built-in gloves.</li>
+    <li><b>Everything breaks eventually.</b> So there are two of whatever matters, and when both fail, the building settles into a safe state by itself.</li>
+  </ul>
+  <div class="b4-runbar">
+    <button class="xp-btn xp-primary" type="button" data-run="journey" data-close>&#9654; Walk in and out</button>
+    <button class="xp-btn" type="button" data-open="levels">Compare the four levels</button>
+    <button class="xp-btn" type="button" data-run="sc-exhaust" data-close>Break the exhaust</button>
+  </div>
+  <p class="xp-only">
+    Drag to turn the building, scroll to zoom, and click any label to read about it. The dots are air: blue is clean, orange has been in a room with a virus.
+  </p>
+  <p class="xp-note">
+    This building is invented. It follows the U.S. rules, and its numbers sit inside the range that real labs publish, but no real lab looks exactly like it. Claude Opus 5.6 researched, designed and built the page; <a href="#making">here is how</a>.
+  </p>
+</section>
+
+<!-- ================================================================== -->
+<!-- BIOSAFETY LEVELS                                                    -->
+<!-- ================================================================== -->
+
+<section class="xp-topic" id="levels" data-title="The four levels" data-group="Biosafety levels" data-focus="levels:all" data-next="bsl1">
+  <h2>What changes from BSL-1 to BSL-4</h2>
+  <p>
+    A biosafety level describes a <b>lab</b>: its rooms, its equipment and its habits. Each level keeps everything from the one below and adds to it. In the U.S. the levels come from a manual by the CDC and NIH called <a href="https://www.cdc.gov/labs/pdf/SF__19_308133-A_BMBL6_00-BOOK-WEB-final-3.pdf">BMBL</a>.
+  </p>
+  <figure class="xp-figure xp-only"><div data-widget="levels" data-level="4"></div></figure>
+  <div class="b4-src">
+  <table id="level-table">
+    <thead><tr><th></th><th>BSL-1</th><th>BSL-2</th><th>BSL-3</th><th>BSL-4</th></tr></thead>
+    <tbody>
+      <tr><th>Meant for</th><td>Microbes that don't normally make healthy adults ill</td><td data-new>Germs that cause human disease but pose a moderate hazard</td><td data-new>Germs that can cause serious or deadly disease when breathed in</td><td data-new>Dangerous germs that can spread through lab air, often kill, and have no vaccine or treatment, plus close relatives nobody understands yet</td></tr>
+      <tr><th>Examples</th><td><i>Bacillus subtilis</i></td><td>Hepatitis B, HIV, <i>Salmonella</i></td><td>Tuberculosis, Q fever, St. Louis encephalitis</td><td>Ebola, Marburg, Nipah, Crimean-Congo hemorrhagic fever</td></tr>
+      <tr><th>Getting in</th><td>A door</td><td data-new>A self-closing door that locks; restricted while work is going on</td><td data-new>Two self-closing doors, one after the other</td><td data-new>An airlock with airtight doors, a log of everyone in and out, and a complete change of clothes</td></tr>
+      <tr><th>Getting out</th><td>Wash your hands</td><td>Wash your hands</td><td>Leave protective clothing behind, wash your hands</td><td data-new>From a suit lab: a chemical shower in the suit, then a body shower. Every time.</td></tr>
+      <tr><th>What you wear</th><td>Lab coat; gloves and eyewear as needed</td><td>Lab coat, gloves, eye and face protection</td><td data-new>A solid-front gown; a respirator and second gloves where the risk calls for them</td><td data-new>A full-body suit with its own air supply, unless the germ is sealed inside a glove cabinet</td></tr>
+      <tr><th>Where work happens</th><td>The open bench</td><td data-new>The bench, with anything splashy or misty moved into a safety cabinet</td><td data-new>Never on the open bench: always in a cabinet or another container</td><td data-new>A gas-tight glove cabinet, or a safety cabinet used by someone in a suit</td></tr>
+      <tr><th>Air</th><td>No special rules</td><td>No special rules</td><td data-new>Ducted, always flowing inward, never recirculated to other areas</td><td data-new>A dedicated system. Suit-lab exhaust goes through two HEPA filters in a row</td></tr>
+      <tr><th>Waste</th><td>Infectious waste is decontaminated</td><td>A way to decontaminate it is close by</td><td data-new>Decontaminated, preferably inside the lab</td><td data-new>Everything, including water from the lab's drains, is treated before it leaves</td></tr>
+      <tr><th>When things fail</th><td>No special rules</td><td>No special rules</td><td data-new>Airflow must not reverse and flow out of the lab</td><td data-new>Spare exhaust fans, emergency power, batteries for the controls, and spare breathing air</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>
+    Germs have their own ranking, risk groups 1 to 4. The two scales often match, but not always: the level also depends on what you plan to do with the germ. A drop of blood going into a sealed tester is one thing, and a flask full of growing virus is another.
+  </p>
+  <p class="xp-note">
+    The World Health Organization has moved away from numbered levels. Its <a href="https://ehs.weill.cornell.edu/sites/default/files/who_laboratory_biosafety_manual_4th_edition_2020_0.pdf">2020 manual</a> talks about core, heightened and maximum containment, chosen by risk assessment. Many countries and most scientists still say "BSL-4", or "P4" in France and China.
+  </p>
+</section>
+
+<section class="xp-topic" id="bsl1" data-title="BSL-1" data-group="Biosafety levels" data-focus="levels:bsl1" data-next="bsl2">
+  <h2>BSL-1: a school lab</h2>
+  <p>
+    A door, a sink, a bench you can wipe down. BSL-1 is for well-understood microbes that don't make healthy adults ill, such as the soil bacterium <i>Bacillus subtilis</i>. High school and college teaching labs work this way.
+  </p>
+  <p>
+    The habits taught here carry all the way to the top: wash your hands before you leave, never pipette by mouth, don't eat or drink at the bench, be careful with needles, clean the bench when you finish.
+  </p>
+</section>
+
+<section class="xp-topic" id="bsl2" data-title="BSL-2" data-group="Biosafety levels" data-focus="levels:bsl2" data-next="bsl3">
+  <h2>BSL-2: most hospital and university labs</h2>
+  <p>
+    BSL-2 is for germs that do make people ill: <i>Salmonella</i>, hepatitis B, HIV. The door closes itself and locks, staff are offered vaccines, and there is a way to sterilize waste nearby.
+  </p>
+  <p>
+    The big addition is the <b>biosafety cabinet</b>, a workbench with a glass front and a fan. Air is pulled in at the front opening, so a mist made inside doesn't drift into your face, and it is filtered before it goes anywhere. Any step that might splash or make a mist goes in there.
+  </p>
+  <p>
+    The rules ask for nothing special from the building's ventilation. That starts at BSL-3.
+  </p>
+</section>
+
+<section class="xp-topic" id="bsl3" data-title="BSL-3" data-group="Biosafety levels" data-focus="levels:bsl3" data-next="bsl4">
+  <h2>BSL-3: when breathing it in can kill you</h2>
+  <p>
+    BSL-3 is for germs that can cause deadly disease through the lungs, such as tuberculosis. The building now does part of the work:
+  </p>
+  <ul>
+    <li>Two self-closing doors in a row, so one is always shut.</li>
+    <li>Air flows from clean areas toward the lab, and none of it is sent to other parts of the building.</li>
+    <li>A gauge at the entrance shows the air is flowing the right way.</li>
+    <li>Walls, floors and ceilings are sealed so the room can be fumigated.</li>
+    <li>Nothing open is ever handled on the bench.</li>
+  </ul>
+  <p>
+    Two surprises. First, HEPA filters on the room's exhaust aren't automatic: a BSL-3 lab may instead release its air away from people and other air intakes. Second, some famous killers live here, not at level 4. The rebuilt 1918 flu and the dangerous bird flus are handled at BSL-3 with extras such as filtered exhaust, respirators and a shower on the way out.
+  </p>
+</section>
+
+<section class="xp-topic" id="bsl4" data-title="BSL-4" data-group="Biosafety levels" data-focus="levels:bsl4" data-next="whichlevel">
+  <h2>BSL-4: no contact at all</h2>
+  <p>
+    At BSL-3 you wear protection and rely on good habits. At BSL-4 a person and a germ are never allowed to share the same air. There are two ways to do that:
+  </p>
+  <ul>
+    <li><b>Seal up the germ.</b> In a <a href="#cabinetlab">cabinet lab</a>, everything happens in a gas-tight steel box and you work through heavy gloves built into its side.</li>
+    <li><b>Seal up the person.</b> In a <a href="#hotlab">suit lab</a>, you wear a full-body suit blown up with clean air from a hose.</li>
+  </ul>
+  <p>
+    Suits won. Of 49 labs with public data in 2023, <a href="https://www.globalbiolabs.org/s/KCL0680_BioLabs-Report_Digital.pdf">41 were suit labs</a>, 7 were cabinet labs and 1 was both. A suit lets you use ordinary equipment, move around and care for animals.
+  </p>
+  <p>
+    On top of that come the parts you can explore here: airtight rooms, pressure steps, double filters, chemical showers, cookers for the waste water, and spare everything. Before anyone starts work, the containment and life support systems are inspected and signed off, every day.
+  </p>
+</section>
+
+<section class="xp-topic" id="whichlevel" data-title="Quiz: which level?" data-group="Biosafety levels" data-focus="levels:all" data-next="agents">
+  <h2>Which level would you pick?</h2>
+  <p>Deadly doesn't always mean level 4. Take a guess at the minimum U.S. level for each.</p>
+  <figure class="xp-figure xp-only"><div data-widget="quiz"></div></figure>
+  <div class="b4-src">
+  <table id="quiz-table">
+    <thead><tr><th>Work</th><th>Level</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr data-answer="4"><td>Growing Ebola virus</td><td>BSL-4</td><td>Often fatal, and dangerous if it gets into the air of a lab. A vaccine now exists for one species, but the level hasn't changed.</td></tr>
+      <tr data-answer="2"><td>Working with rabies virus</td><td>BSL-2</td><td>Rabies kills almost everyone who develops symptoms. But the vaccine works, and only two lab infections have ever been documented.</td></tr>
+      <tr data-answer="3"><td>Growing tuberculosis bacteria</td><td>BSL-3</td><td>It spreads through the air, but it can be treated. This is the classic BSL-3 germ.</td></tr>
+      <tr data-answer="1"><td><i>Bacillus subtilis</i>, a soil bacterium</td><td>BSL-1</td><td>It doesn't make healthy adults ill.</td></tr>
+      <tr data-answer="3"><td>The 1918 pandemic flu virus</td><td>BSL-3, with extras</td><td>The extras include filtered exhaust, respirators and a shower on the way out.</td></tr>
+      <tr data-answer="2"><td>Growing SARS-CoV-2, the virus behind COVID-19</td><td>BSL-2</td><td>This changed. Many older pages say BSL-3, but <a href="https://www.cdc.gov/covid/php/lab/index.html">CDC guidance from September 2025</a> gives BSL-2 as the minimum. SARS and MERS cultures still need BSL-3.</td></tr>
+      <tr data-answer="4"><td>Smallpox virus</td><td>BSL-4</td><td>And only in two buildings on Earth: one in Atlanta and one in Koltsovo, Russia.</td></tr>
+      <tr data-answer="2"><td>Human prions, which cause Creutzfeldt-Jakob disease</td><td>BSL-2 or higher</td><td>Always fatal and hard to destroy, but they don't spread between people except through things like contaminated surgery. The mad cow prion may call for BSL-3.</td></tr>
+      <tr data-answer="3"><td>Junin virus, when everyone in the lab is vaccinated against it</td><td>BSL-3</td><td>A vaccine can move a virus down a level. Without it, Junin is BSL-4.</td></tr>
+      <tr data-answer="4"><td>Nipah virus</td><td>BSL-4</td><td>For all work, no exceptions. It kills 40 to 75% of the people known to catch it and has no licensed vaccine or drug.</td></tr>
+      <tr data-answer="2"><td>Blood samples that may contain HIV</td><td>BSL-2</td><td>Growing it in quantity needs BSL-3 practices, and very large batches need BSL-3.</td></tr>
+      <tr data-answer="4"><td>A brand-new virus that looks like a close relative of Marburg</td><td>BSL-4</td><td>Unknown relatives of level 4 germs stay at level 4 until there is enough evidence to move them.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<!-- WHAT'S INSIDE                                                       -->
+<!-- ================================================================== -->
+
+<section class="xp-topic" id="agents" data-title="What's kept in there" data-group="What's inside" data-focus="virions:all" data-next="filoviruses">
+  <h2>What's kept in there</h2>
+  <p class="xp-lede">Every BSL-4 germ is a virus. No bacterium, fungus or parasite is on the U.S. list.</p>
+  <p>
+    Three things together put a virus at level 4. It causes a disease that is often deadly, it could infect someone through the air of a lab, and there is no vaccine or treatment to fall back on. Take one away and the level can drop.
+  </p>
+  <figure class="xp-figure xp-only"><div data-widget="fatality"></div></figure>
+  <div class="b4-src">
+  <table id="agent-table">
+    <thead><tr><th>Virus</th><th>Carried by</th><th>First seen</th><th>Died, of known cases</th><th>Vaccine or treatment</th></tr></thead>
+    <tbody>
+      <tr data-lo="25" data-hi="90" data-topic="filoviruses"><td>Ebola</td><td>Fruit bats, probably</td><td>1976</td><td>25&ndash;90% by outbreak, about half on average</td><td>One vaccine in the U.S., two antibody drugs</td></tr>
+      <tr data-lo="29" data-hi="53" data-topic="filoviruses"><td>Sudan virus</td><td>Fruit bats, probably</td><td>1976</td><td>29&ndash;53% by outbreak</td><td>None licensed</td></tr>
+      <tr data-lo="30" data-hi="50" data-topic="filoviruses"><td>Bundibugyo</td><td>Fruit bats, probably</td><td>2007</td><td>30&ndash;50% by outbreak</td><td>None licensed; trials under way</td></tr>
+      <tr data-lo="24" data-hi="88" data-topic="filoviruses"><td>Marburg</td><td>Egyptian fruit bat</td><td>1967</td><td>24&ndash;88% by outbreak, about half on average</td><td>None licensed</td></tr>
+      <tr data-lo="40" data-hi="75" data-topic="henipaviruses"><td>Nipah</td><td>Fruit bats</td><td>1998</td><td>40&ndash;75%</td><td>None licensed</td></tr>
+      <tr data-lo="57" data-hi="57" data-topic="henipaviruses"><td>Hendra</td><td>Flying foxes, by way of horses</td><td>1994</td><td>4 of the 7 people ever infected (57%)</td><td>A vaccine for horses only</td></tr>
+      <tr data-lo="1" data-hi="15" data-topic="arenaviruses"><td>Lassa</td><td>A West African rat</td><td>1969</td><td>About 1% of everyone infected, 15% or so of severe hospital cases</td><td>None licensed</td></tr>
+      <tr data-lo="15" data-hi="30" data-topic="arenaviruses"><td>Junin</td><td>An Argentine field mouse</td><td>1958</td><td>15&ndash;30% if untreated</td><td>A vaccine, and plasma from survivors</td></tr>
+      <tr data-lo="25" data-hi="35" data-topic="arenaviruses"><td>Machupo</td><td>A Bolivian field mouse</td><td>1959</td><td>25&ndash;35% or higher</td><td>None licensed</td></tr>
+      <tr data-lo="46" data-hi="60" data-topic="arenaviruses"><td>Chapare</td><td>Rodents, probably</td><td>2003</td><td>46&ndash;60%; sources differ</td><td>None licensed</td></tr>
+      <tr data-lo="80" data-hi="80" data-topic="arenaviruses"><td>Lujo</td><td>Unknown</td><td>2008</td><td>4 of the 5 people ever infected (80%)</td><td>None licensed</td></tr>
+      <tr data-lo="10" data-hi="40" data-topic="tickborne"><td>Crimean-Congo</td><td>Ticks, livestock</td><td>1944</td><td>10&ndash;40%</td><td>No widely licensed vaccine</td></tr>
+      <tr data-lo="3" data-hi="10" data-topic="tickborne"><td>Kyasanur Forest</td><td>Ticks, monkeys</td><td>1957</td><td>3&ndash;10%</td><td>A vaccine has been used in India</td></tr>
+      <tr data-lo="0.5" data-hi="3" data-topic="tickborne"><td>Omsk</td><td>Ticks, muskrats</td><td>1945&ndash;47</td><td>0.5&ndash;3%</td><td>None specific</td></tr>
+      <tr data-lo="30" data-hi="30" data-topic="smallpox"><td>Smallpox</td><td>Only people</td><td>Ancient</td><td>Up to 30%</td><td>Vaccines, and drugs never tested on patients</td></tr>
+      <tr data-lo="99" data-hi="100" data-topic="whichlevel" data-other="BSL-2"><td>Rabies, to compare</td><td>Bats, dogs and other mammals</td><td>Ancient</td><td>Almost everyone who develops symptoms</td><td>A very good vaccine</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>
+    Rabies, at the top, is a BSL-2 virus. Omsk, at the bottom, is a BSL-4 virus that kills around 1 in 100. How deadly a virus is does not set the level by itself.
+  </p>
+  <p>
+    Countries don't fully agree either. The <a href="https://www.hse.gov.uk/pubns/misc208.pdf">U.K. list</a> puts Kyasanur Forest, Omsk and Far Eastern tick-borne encephalitis one level lower than the U.S. does, because vaccines are available. But it puts herpes B, a monkey virus, at the top level for everything, where the U.S. splits it by task.
+  </p>
+  <p class="xp-note">
+    A death rate depends on who got counted. For Lassa, 1% of all infections are fatal, but in <a href="https://www.thisdaylive.com/2026/12/16/nigeria-records-283-lassa-fever-deaths-case-fatality-rises-to-22-4/">Nigeria in 2026</a> it was 22% of confirmed cases, because mild cases are rarely tested.
+  </p>
+</section>
+
+<section class="xp-topic" id="filoviruses" data-title="Ebola and Marburg" data-group="What's inside" data-focus="virions:ebola" data-next="henipaviruses">
+  <h2>Ebola, Marburg and their relatives</h2>
+  <p>
+    Filoviruses are long threads, about 80 to 100 nanometers thick and most infectious at 650 to 800 nanometers long, though some run past 20 micrometers. They bend into loops, U shapes and sixes.
+  </p>
+  <p>
+    <b>Marburg</b> came first. In 1967 lab workers in Marburg, Frankfurt and Belgrade fell ill after handling tissue from monkeys shipped from Uganda. Thirty-one people got sick and seven died. There was no such thing as BSL-4 yet, and this outbreak is one reason there is now.
+  </p>
+  <p>
+    <b>Ebola</b> followed in 1976, in two outbreaks at once in what are now the Democratic Republic of the Congo and South Sudan. They turned out to be two different species. People catch it from the blood and body fluids of someone who is sick or has died, not from casual contact.
+  </p>
+  <div class="xp-stats">
+    <div class="xp-stat"><b>28,610</b><span>Ebola cases in West Africa, 2014&ndash;2016, with 11,308 deaths</span></div>
+    <div class="xp-stat"><b>13,759</b><span>confirmed Bundibugyo cases in the DRC by December 22, 2026, with 6,917 deaths</span></div>
+  </div>
+  <p>
+    That second number is an epidemic happening as this page was written. <b>Bundibugyo virus</b> is an Ebola relative that had caused only small outbreaks before. WHO declared a global emergency on <a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON602">May 17, 2026</a>, and <a href="https://www.ecdc.europa.eu/en/ebola-outbreak-democratic-republic-congo-and-uganda">cases are still being counted</a>. The Ebola vaccine and drugs were made for a different species, so new ones are being tested in the middle of the outbreak.
+  </p>
+</section>
+
+<section class="xp-topic" id="henipaviruses" data-title="Nipah and Hendra" data-group="What's inside" data-focus="virions:nipah" data-next="arenaviruses">
+  <h2>Nipah and Hendra</h2>
+  <p>
+    Both live harmlessly in fruit bats and cause brain and lung infections in people.
+  </p>
+  <p>
+    <b>Hendra</b> is named after the Brisbane suburb where it appeared in 1994. Horses catch it from bats, and people catch it from horses. Only seven people are known to have had it, and four died.
+  </p>
+  <p>
+    <b>Nipah</b> was found in 1998 among pig farmers in Malaysia. In South Asia, people also get it from raw date palm sap that bats have been drinking from, and it can pass from person to person. It kills 40 to 75% of known cases. The latest outbreak, in India's Telangana state in December 2026, had <a href="https://www.greaterkashmir.com/health/who-reports-7-nipah-cases-5-deaths-in-telangana-assesses-public-health-risk-as-low-12928114">seven cases and five deaths</a>.
+  </p>
+  <p>
+    The U.S. manual is blunt: "BSL-4 is required for all work with these viruses." There is a Hendra vaccine for horses, developed with the help of BSL-4 labs. Vaccines for people are in early trials.
+  </p>
+</section>
+
+<section class="xp-topic" id="arenaviruses" data-title="Lassa and the arenaviruses" data-group="What's inside" data-focus="virions:lassa" data-next="tickborne">
+  <h2>Lassa and the arenaviruses</h2>
+  <p>
+    Mostly round, 40 to 200 nanometers across, and carried by rodents. People get infected by food, dust or household things soiled by the animals.
+  </p>
+  <ul>
+    <li><b>Lassa</b> (Nigeria, 1969) is by far the most common. It circulates in West Africa every year.</li>
+    <li><b>Junin</b> (Argentina, 1958) is a disease of farm workers, and the one success story: Argentina has its own vaccine, Candid #1, in its national schedule since 2007.</li>
+    <li><b>Machupo</b> and <b>Chapare</b> come from Bolivia, <b>Guanarito</b> from Venezuela and <b>Sabia</b> from Brazil.</li>
+    <li><b>Lujo</b> has been seen once. In 2008 a patient was flown from Zambia to Johannesburg; five people were infected and four died. Nobody knows which animal carries it.</li>
+  </ul>
+  <p>
+    Junin shows how a vaccine changes the rules. If everyone at risk is vaccinated and the exhaust is HEPA-filtered, the U.S. lets it be handled at BSL-3. The vaccine strain itself needs only BSL-2.
+  </p>
+</section>
+
+<section class="xp-topic" id="tickborne" data-title="Viruses from ticks" data-group="What's inside" data-focus="virions:ticks" data-next="smallpox">
+  <h2>Viruses that come from ticks</h2>
+  <p>
+    <b>Crimean-Congo hemorrhagic fever</b> is the most widespread BSL-4 disease carried by ticks. People get it from a bite or from the blood of infected livestock, so farmers, butchers and nurses are most at risk. It kills 10 to 40% of known cases. Iraq alone confirmed <a href="https://www.thestar.com.my/news/world/2026/08/07/iraq-reports-313-crimean-congo-hemorrhagic-fever-cases-24-deaths">313 cases and 24 deaths</a> in the first seven months of 2026.
+  </p>
+  <p>
+    The others are tiny, 50-nanometer relatives of yellow fever and dengue:
+  </p>
+  <ul>
+    <li><b>Kyasanur Forest disease</b>, or monkey fever, in southwest India: 400 to 500 cases a year, 3 to 10% fatal.</li>
+    <li><b>Omsk hemorrhagic fever</b> in Siberia, classically caught by muskrat hunters.</li>
+    <li><b>Tick-borne encephalitis</b>, Far Eastern type. The milder Central European type can be handled at BSL-3 by vaccinated staff.</li>
+  </ul>
+</section>
+
+<section class="xp-topic" id="smallpox" data-title="Smallpox" data-group="What's inside" data-focus="virions:variola" data-next="storage">
+  <h2>Smallpox: the one we beat</h2>
+  <p>
+    Variola, the smallpox virus, is a giant among viruses: a brick about 200 by 200 by 250 nanometers. It killed up to 30% of the people it infected and lived only in humans, which is why it could be wiped out. The last natural case was in Somalia in 1977, and the world was declared free of it on May 8, 1980.
+  </p>
+  <p>
+    Two places may still keep it: the CDC in Atlanta and the VECTOR institute in Koltsovo, Russia. WHO inspects both. The latest visits were in <a href="https://apps.who.int/gb/ebwha/pdf_files/WHA79/A79_26Add1-en.pdf">November 2025 and April 2026</a>.
+  </p>
+  <p>
+    WHO's members first agreed to destroy the last stocks by June 1999. It keeps being put off, on the argument that live virus is still needed to test vaccines, drugs and diagnostics. There is still no date.
+  </p>
+  <h3>The vials nobody knew about</h3>
+  <p>
+    In 2014 staff clearing out a cold storage room on the NIH campus in Bethesda found a box of vials from the 1950s, some labeled "variola". There were 16, and <a href="https://apps.who.int/gb/ebwha/pdf_files/WHA72/A72_28-en.pdf">six held live virus</a>. They were destroyed with WHO watching. It is the best argument there is for keeping a good inventory.
+  </p>
+</section>
+
+<section class="xp-topic" id="storage" data-title="Storage" data-group="What's inside" data-focus="store" data-select="store" data-next="products">
+  <h2>How it's stored</h2>
+  <p>
+    Frozen, in small sealed tubes, in racks, in locked freezers inside the containment area. Biological archives in general use mechanical freezers at around &minus;80&nbsp;&deg;C and tanks cooled by liquid nitrogen vapor at around &minus;150&nbsp;&deg;C. The big white tank outside this building holds the nitrogen.
+  </p>
+  <p>
+    BSL-4 labs must keep an inventory of everything stored: what it is, where it is and who is responsible for it. Access is limited to people who need it.
+  </p>
+  <p>
+    There's an honest limit to this. You can count tubes, but a virus can be grown, so counting the exact amount of virus is, in the U.S. manual's word, "impractical". That is why the rules put so much weight on who gets in and on the log of what they did.
+  </p>
+</section>
+
+<section class="xp-topic" id="products" data-title="What it's all for" data-group="What's inside" data-focus="hot" data-next="journey">
+  <h2>What it's all for</h2>
+  <p>
+    Someone has to work with the live virus to test whether a vaccine, a drug or a new diagnostic kit works on the real thing. Some of what has come out of it:
+  </p>
+  <ul>
+    <li><b>Ervebo</b>, the first Ebola vaccine, approved in Europe and the U.S. in late 2019. In a trial in Guinea nobody vaccinated right away caught Ebola, against 16 people in the group that waited. It is recommended for U.S. staff at BSL-4 labs.</li>
+    <li><b>Inmazeb and Ebanga</b>, two antibody drugs approved in 2020. In a trial, about 34% of people given one of them died, against about 50% on another treatment. Ebanga came from the blood of a person who survived the 1995 outbreak.</li>
+    <li><b>Candid #1</b>, the Junin vaccine used in Argentina.</li>
+    <li><b>The Hendra vaccine</b> for horses, on sale since 2012, which protects the people around them too.</li>
+    <li><b>Smallpox drugs</b>, tecovirimat and brincidofovir. They have never been tried on a person with smallpox, because there are none. They were approved under a U.S. rule that accepts animal tests when human ones would be unethical or impossible.</li>
+  </ul>
+  <p>
+    Right now, three vaccines and two treatments are <a href="https://cepi.net/bundibugyo-ebolavirus-vaccine-trial-drc-expands-include-modernas-investigational-candidate">in trials against Bundibugyo virus</a> in the DRC. No results had been published by December 25, 2026.
+  </p>
+</section>
+
+<!-- ================================================================== -->
+<!-- GOING IN                                                            -->
+<!-- ================================================================== -->
+
+<section class="xp-topic" id="journey" data-title="In and out, step by step" data-group="Going in" data-focus="outside" data-show="security" data-next="suit">
+  <h2>In and out, step by step</h2>
+  <p>
+    Dressing in and out takes <a href="https://www.bu.edu/articles/2012/neidl-goes-public">about an hour</a> at Boston University's lab. Follow someone through a whole visit, or click a step to jump to it.
+  </p>
+  <div class="b4-runbar"><button class="xp-btn xp-primary" type="button" data-run="journey">&#9654; Start walking</button></div>
+  <ol class="b4-steps">
+    <li><b>The gate.</b> The lab knows you're coming. Only people who have been vetted and trained get past the fence without an escort.</li>
+    <li><b>The lobby.</b> Badge in. Labs often add a second check, such as a fingerprint or iris scan. In Boston the readers for the highest-level areas want two scientists present.</li>
+    <li><b>The gauges.</b> Before the door opens you read the pressures from outside. If the air isn't flowing inward, nobody goes in. The daily checks are done? Sign the log.</li>
+    <li><b>The clean change room.</b> Everything comes off: clothes, underwear, jewelry. Glasses may stay. You put on scrubs, socks and a first pair of gloves.</li>
+    <li><b>Check the suit.</b> Past the shower, dry on the way in, is the suit room. You seal your suit, blow it up like an air mattress and spend about five minutes looking and listening for leaks.</li>
+    <li><b>Suit up.</b> Step in, zip up, plug in a hose. The suit swells and the air roars. From now on you talk by radio or hand signals.</li>
+    <li><b>The airlock.</b> You unplug and go in through the chemical shower. Its two airtight doors can never be open together. Each room you enter is at a lower pressure than the last.</li>
+    <li><b>Plug in again.</b> Hoses hang from the ceiling all over the lab. To cross the room you unplug, walk, and plug into the next one, on the air left in your suit.</li>
+    <li><b>Work.</b> Slowly, and with your hands inside a safety cabinet. Between you and the virus are a pane of glass, a curtain of moving air, two pairs of gloves and a suit that leaks outward. No glass tools, and as few needles as possible.</li>
+    <li><b>Finish up.</b> Samples go back in the freezer, waste goes to the autoclave, and surfaces get wiped down. You disinfect your gloves, unplug and head for the shower.</li>
+    <li><b>The chemical shower.</b> Disinfectant, then water, with you still in the suit. Arms up, turn around, scrub the folds and the boots. Berlin's takes six minutes. The drain leads to the cookers in the basement.</li>
+    <li><b>Out of the suit.</b> It hangs up to dry. You are now in the "dirty" change room in your scrubs, which stay behind to be sterilized.</li>
+    <li><b>The body shower.</b> With soap, for at least three minutes in one NIH program. There's no other way out, and no skipping it.</li>
+    <li><b>Out.</b> Your own clothes, your own air, and your name in the log again. If you run a fever in the next few weeks, you call the lab first.</li>
+  </ol>
+  <p class="xp-note">
+    The order of the rooms on the way out is set by the U.S. rules: chemical shower, dirty change room, personal shower, clean change room. The times come from single labs, so yours may vary.
+  </p>
+</section>
+
+<section class="xp-topic" id="suit" data-title="The suit" data-group="Going in" data-focus="suitclose" data-next="hotlab">
+  <h2>The suit</h2>
+  <p>
+    A plastic suit with a clear hood, boots and gloves attached, and a socket for an air hose. More air goes in than you could ever breathe, and the extra leaves through one-way valves. That keeps the suit puffed up, so if it tears, air rushes <b>out</b> and nothing drifts in.
+  </p>
+  <div class="xp-stats">
+    <div class="xp-stat"><b>3.8 kg</b><span>weight, plus about 2 kg of boots (8.4 and 4.5 lb)</span></div>
+    <div class="xp-stat"><b>250&ndash;515</b><span>liters of air a minute</span></div>
+    <div class="xp-stat"><b>&lt; 80 dB</b><span>noise inside, about as loud as a vacuum cleaner</span></div>
+  </div>
+  <p class="xp-caption">One maker's <a href="https://ph7.co.nz/wp-content/uploads/2025/06/M-BSL4-User-Manual.pdf">published figures</a>. A person at rest breathes less than 10 liters a minute.</p>
+  <figure class="xp-figure">
+    <figcaption>What a hole does</figcaption>
+    <div data-widget="suitleak"></div>
+  </figure>
+  <h3>Living with it</h3>
+  <ul>
+    <li>A whistle sounds if the airflow drops too low.</li>
+    <li>The leak test is stricter than real use. This model is pumped up to 1,700 pascals, set to 1,650, and must still hold 1,350 after six minutes.</li>
+    <li>Outer gloves are the weak point. One NIH program changes them at least every seven days, sooner if damaged.</li>
+    <li>In an <a href="https://researchfestival.nih.gov/festival11/poster-RSCHSUPP-7.html">NIH survey</a>, nearly half of all suit failures were in the feet or the zipper.</li>
+    <li>Showering in disinfectant wears suits out. This one is retired after 15 years or 10 patches.</li>
+    <li>The only U.S.-made model was discontinued. The Department of Agriculture is <a href="https://www.ars.usda.gov/research/project/?accnNo=450340">paying for a tougher replacement</a>.</li>
+  </ul>
+</section>
+
+<section class="xp-topic" id="hotlab" data-title="The suit lab" data-group="Going in" data-focus="hot" data-select="hot" data-show="air" data-next="cabinetlab">
+  <h2>The suit lab, or "hot lab"</h2>
+  <p>
+    Most of it looks like any other lab: incubators, microscopes, centrifuges, freezers. The differences are in the details.
+  </p>
+  <ul>
+    <li><b>Hoses hang everywhere</b>, so you are never far from the next one.</li>
+    <li><b>Safety cabinets do the first job.</b> The suit is there in case the cabinet fails. Air is pulled in at the front opening at about 100 feet a minute, and both the air blown over the work and the air leaving pass through HEPA filters.</li>
+    <li><b>Nothing sharp.</b> Glass is replaced with plastic, corners are rounded and needles are avoided. A cut glove is the most likely way to get hurt.</li>
+    <li><b>Centrifuges have sealed cups</b>, so a broken tube stays inside.</li>
+    <li><b>Hoods and hoses make you slow and half deaf.</b> Jobs take longer than anywhere else.</li>
+  </ul>
+  <p>
+    People don't stay in long. A virologist at NIH's lab in Montana <a href="https://www.kpbs.org/news/2016/12/04/what-its-like-to-handle-the-nastiest-pathogens-as">put the limit at about five hours</a>: no food, no water, no bathroom. The rules set no number.
+  </p>
+</section>
+
+<section class="xp-topic" id="cabinetlab" data-title="The cabinet lab" data-group="Going in" data-focus="cabinet" data-select="cabinet" data-show="air" data-next="animals">
+  <h2>The cabinet lab: the box wears the suit</h2>
+  <p>
+    The older design. Instead of sealing up people, seal up the work in a line of <b>Class III cabinets</b>: gas-tight steel boxes with windows that don't open and heavy rubber gloves built into the side. You sit outside in scrubs.
+  </p>
+  <ul>
+    <li>The inside is kept at least 125 pascals below the room, a stronger pull than between any two rooms here. If a glove tears, air rushes into the box.</li>
+    <li>Air enters through one HEPA filter and leaves through two in a row.</li>
+    <li>Things go in and out through an autoclave or a tank of disinfectant attached to the line.</li>
+    <li>The gloves are inspected before use and replaced at least once a year.</li>
+  </ul>
+  <p>
+    You still change clothes and shower on the way out, but there is no chemical shower, because there's no suit to clean. The trade-off is reach. Everything you need must already be in the box, and thick gloves make fine work hard.
+  </p>
+</section>
+
+<section class="xp-topic" id="animals" data-title="Animal rooms" data-group="Going in" data-focus="animal" data-select="animal" data-show="air" data-next="chemshower">
+  <h2>Animal rooms</h2>
+  <p>
+    Vaccines and drugs for these viruses usually have to be shown to work in animals, because giving people Ebola on purpose is out of the question. The animal version of the level is called ABSL-4. In 2023, 15 of the world's labs could do it.
+  </p>
+  <p>
+    Animals are less predictable than test tubes. They bite, scratch, and shed virus into the air and bedding. So:
+  </p>
+  <ul>
+    <li>Cages are ventilated through their own HEPA filters, and are sealed or kept inside another enclosure.</li>
+    <li>Animals are handled under anesthesia or in restraints where possible.</li>
+    <li>These rooms are often at the lowest pressure in the building. In this model it's &minus;125 pascals.</li>
+    <li>Bedding, cages and carcasses are sterilized before they leave.</li>
+  </ul>
+  <p>
+    Cattle and other large animals don't fit in cages, so the room itself becomes the first barrier, with the walls and filters tested like a cabinet. A few labs are built for that, such as Geelong in Australia and Winnipeg in Canada.
+  </p>
+</section>
+
+<section class="xp-topic" id="chemshower" data-title="The chemical shower" data-group="Going in" data-focus="chem" data-select="chem" data-show="waste" data-next="training">
+  <h2>The chemical shower</h2>
+  <p>
+    The only way out of a suit lab. You stand in the airlock in your suit while nozzles spray it with disinfectant from every side, then with water.
+  </p>
+  <p>
+    How long depends on the lab. <a href="https://www.rki.de/DE/Aktuelles/Neuigkeiten-und-Presse/Fotos-Videos-Infografiken/RKI-Hochsicherheitslabor.html">Berlin's cycle takes six minutes</a>. One NIH program describes about a minute of scrubbing in disinfectant followed by a rinse. Lyon's uses 70 liters of disinfectant each time. The U.S. manual names no chemical and no time. The lab has to show that its own method works.
+  </p>
+  <p>
+    If the shower fails, people must still be able to get out, so the rules require a backup that works without pumps. In this building it's the tank above the shower: open a valve and gravity does the rest.
+  </p>
+  <p>
+    The two doors are <a href="#doors">interlocked</a>, so they can't both be open. Used water goes to the <a href="#effluent">cook tanks</a>, not the sewer.
+  </p>
+</section>
+
+<section class="xp-topic" id="training" data-title="Training" data-group="Going in" data-focus="suits" data-next="shell">
+  <h2>Who gets to do this</h2>
+  <p>
+    People who have already done years of careful work at lower levels. The rules ask for "high proficiency" without giving hours, so programs set their own.
+  </p>
+  <ul>
+    <li>At one NIH program at Fort Detrick: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5092084/">at least 40 supervised visits and 100 hours</a> of practical work before working alone, with a mentor alongside for the first five.</li>
+    <li>In Boston, trainees practice suiting up at least five times in a mock lab first.</li>
+    <li>Staff are offered vaccines where they exist. The Ebola vaccine is recommended for people who work in U.S. BSL-4 labs.</li>
+    <li>Everyone practices emergencies: a torn suit, a failed air supply, a colleague who collapses.</li>
+  </ul>
+  <p>
+    Labs also need somewhere to look after a worker who may have been infected. At USAMRIID the isolation suite was nicknamed <a href="https://wwwnc.cdc.gov/eid/article/14/6/07-1489_article">"the slammer"</a>, after the sound of its heavy doors.
+  </p>
+  <p class="xp-note">
+    Is working alone allowed? WHO says no. The U.S. manual doesn't say, for this kind of lab. Many labs require two people anyway.
+  </p>
+</section>
+
+<!-- ================================================================== -->
+<!-- THE BUILDING                                                        -->
+<!-- ================================================================== -->
+
+<section class="xp-topic" id="shell" data-title="The sealed box" data-group="The building" data-focus="shell" data-next="pressure">
+  <h2>The sealed box</h2>
+  <p>
+    The containment floor is a room-sized airtight box. Walls, floor and ceiling form one continuous shell, and everything that passes through it (every pipe, wire and duct) is sealed around the edge.
+  </p>
+  <ul>
+    <li><b>Floors have no seams</b> and curve up into the walls, so there are no corners to trap anything.</li>
+    <li><b>Walls are usually concrete with a thick epoxy skin.</b> Concrete cracks as it dries, and a crack is a leak, so builders use low-shrinkage mixes. One U.S. lab has 10-inch walls.</li>
+    <li><b>Windows</b> are sealed and break-resistant.</li>
+    <li><b>Water pipes</b> coming in have two valves in a row that stop water flowing backward.</li>
+    <li><b>A buffer corridor</b> surrounds the labs in this model, so even the outside of the box is watched.</li>
+  </ul>
+  <h3>How do you prove a room is airtight?</h3>
+  <p>
+    Shut it, change its pressure by 500 pascals, turn everything off and wait. After 20 minutes at least half of the difference must still be there. <a href="https://www.ars.usda.gov/ARSUserFiles/FD/CIAMMB/242.1M%20ARS%20Facilities%20Design%20Standards.pdf">U.S. Department of Agriculture labs</a> have to pass twice in a row. An ordinary room would lose it all in moments.
+  </p>
+  <p>
+    Some go further. The new animal disease lab in Manhattan, Kansas, was built to take a direct hit from an F5 tornado. The Galveston lab says it came through Hurricane Ike with minimal damage.
+  </p>
+</section>
+
+<section class="xp-topic" id="pressure" data-title="Pressure steps" data-group="The building" data-focus="pressure" data-show="pressure" data-next="airhandling">
+  <h2>Air only flows inward</h2>
+  <p>
+    Fans pull slightly more air out of each room than they put in. That leaves the room at a slightly lower pressure than its neighbor, so whenever a door opens, air moves toward the more dangerous side. Room by room, it makes a staircase going down.
+  </p>
+  <figure class="xp-figure">
+    <figcaption>Live pressures in the model. Click the doors.</figcaption>
+    <div data-widget="plan"></div>
+  </figure>
+  <p>
+    The steps are tiny. A pascal is about the weight of a sheet of paper lying on a table, and 100 pascals is the change you'd feel by walking up two or three flights of stairs. On a big surface it adds up, though: 50 pascals on a door pushes about as hard as a 10-kilogram (22-pound) weight.
+  </p>
+  <div class="b4-scroll">
+  <table>
+    <thead><tr><th>Who</th><th>Step between rooms</th></tr></thead>
+    <tbody>
+      <tr><td>U.S. manual (BMBL)</td><td>No number given</td></tr>
+      <tr><td>U.S. Department of Agriculture</td><td>About 12.5 Pa</td></tr>
+      <tr><td>Canada, 2004 guidelines</td><td>25 Pa, as an example</td></tr>
+      <tr><td>Typical worldwide</td><td>30 to 60 Pa</td></tr>
+      <tr><td>Robert Koch Institute, Berlin</td><td>About 40 Pa: from &minus;20 at the entrance to &minus;80 in the suit room, &minus;160 in the lab and &minus;240 in the animal autopsy room</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="xp-note">
+    Not everyone thinks the staircase matters. The <a href="https://www.frontiersin.org/articles/10.3389/fbioe.2022.953675/pdf">Berlin team measured it</a> and found that opening an airtight door evens out the pressure in under a second and moves only about 24 liters of air. A person walking through drags about 30 times more. They argue that between airtight rooms inside the zone, the steps add no safety. It's a minority view, and the rules haven't changed.
+  </p>
+</section>
+
+<section class="xp-topic" id="airhandling" data-title="Air handling" data-group="The building" data-focus="filters" data-show="air" data-next="hepa">
+  <h2>Air handling</h2>
+  <p>
+    The machinery takes up more room than the labs. Follow the air from the roof and back:
+  </p>
+  <ol>
+    <li><b>In.</b> Fresh air enters at the roof, away from the exhaust, and is cooled, dried or heated by the <b>supply air handlers</b>.</li>
+    <li><b>Through a filter.</b> A HEPA filter sits on the supply too. If the air ever flowed backward, it would have to get through it.</li>
+    <li><b>Through the room, once.</b> Nothing is recirculated.</li>
+    <li><b>Out through two filters</b> in a row, each in its own sealed steel housing.</li>
+    <li><b>Up the stack.</b> The <b>exhaust fans</b> sit at the far end, so all the ductwork before them is under suction. If a duct leaks, it leaks in.</li>
+  </ol>
+  <p>
+    Spare exhaust fans are required. Spare supply fans are only recommended, and that tells you the priority: comfort can wait, suction can't. The two are also <b>interlocked</b>. If the exhaust stops, the supply is cut off at once, or it would pump the lab up like a balloon.
+  </p>
+  <figure class="xp-figure">
+    <figcaption>Try it</figcaption>
+    <div data-widget="breaks" data-keys="fanA fanB interlock"></div>
+  </figure>
+  <h3>How fast does a room clear?</h3>
+  <p>
+    Labs replace all their air many times an hour: 12 to 15 in Berlin, 8 to 10 in U.S. agricultural labs, up to 15 in animal rooms. The U.S. manual gives no number.
+  </p>
+  <figure class="xp-figure">
+    <figcaption>After something is released into the air</figcaption>
+    <div data-widget="clearance"></div>
+  </figure>
+</section>
+
+<section class="xp-topic" id="hepa" data-title="HEPA filters" data-group="The building" data-focus="virions:hepa" data-next="scrubbers">
+  <h2>HEPA filters aren't sieves</h2>
+  <p>
+    A HEPA filter is a mat of glass fibers with gaps many times bigger than a virus. It works because particles don't travel in neat lines between them.
+  </p>
+  <ul>
+    <li><b>Big particles</b> can't follow the air around a fiber, and hit it.</li>
+    <li><b>Middling ones</b> follow the air but brush against a fiber and stick.</li>
+    <li><b>Tiny ones</b> are knocked about by air molecules so much that they wander into a fiber anyway.</li>
+  </ul>
+  <p>
+    So the hardest size to catch is in the middle, too small to be flung and too big to jitter. Smaller than that, filters get <b>better</b>.
+  </p>
+  <figure class="xp-figure">
+    <figcaption>How much gets through, by size</figcaption>
+    <div data-widget="hepa"></div>
+    <div class="xp-caption">Worked out from standard filter theory and scaled so that 0.03% gets through at 0.3 micrometers, the U.S. rating. It shows the shape. Real filters vary.</div>
+  </figure>
+  <p>
+    The rating is 99.97% at 0.3 micrometers. That was once thought to be the worst size. <a href="https://www.osti.gov/servlets/purl/6241348-a5wL4J/">Later work</a> put the worst size nearer 0.1 to 0.2, where several times more gets through.
+  </p>
+  <p>
+    That's one reason suit labs use two in a row. If each stops 99.97% on its own, about 1 particle in 11 million gets past both. The other reason is simpler: if the first one is damaged, the second is still there.
+  </p>
+  <p>
+    Viruses rarely float around on their own, either. They ride in droplets, which are bigger.
+  </p>
+  <h3>Looking after them</h3>
+  <p>
+    Every filter is tested in place each year by feeding it a harmless mist and scanning the clean side for leaks. The housings have airtight dampers and gas ports, so a used filter can be shut off and sterilized before anyone opens the door.
+  </p>
+</section>
+
+<section class="xp-topic" id="scrubbers" data-title="Are there scrubbers?" data-group="The building" data-focus="stacks" data-select="stacks" data-show="air" data-next="doors">
+  <h2>Are there scrubbers?</h2>
+  <p class="xp-lede">Mostly no. The scrubbing is done by filters.</p>
+  <p>
+    A scrubber washes gases out of exhaust air with a liquid or a bed of chemicals. Power plants need them because the thing they want to remove is a gas. A virus is a particle, and a particle can be filtered.
+  </p>
+  <p>
+    The word doesn't appear once in the U.S. biosafety manual, WHO's manual, the Canadian standard or the Department of Agriculture's design standard. Scrubbers do turn up in two places:
+  </p>
+  <ul>
+    <li><b>After fumigating a room.</b> Chlorine dioxide gas can be pulled out of the air with a <a href="https://epa.gov/system/files/documents/2022-02/76_lorcheim_abstract.pdf">carbon scrubber</a>. Formaldehyde is neutralized with another chemical before the room is aired out.</li>
+    <li><b>In a few unusual buildings.</b> Wikipedia describes the Geelong lab in Australia as burning some of its exhaust air and washing it with a liquid scrubber, but gives no source.</li>
+  </ul>
+  <p>
+    What comes out of the stacks here has been through two HEPA filters and is cleaner than the air you're breathing. The stacks are tall, and blow hard, to keep the exhaust away from the fresh air intake.
+  </p>
+</section>
+
+<section class="xp-topic" id="doors" data-title="Doors that say no" data-group="The building" data-focus="chem" data-show="pressure" data-next="breathing">
+  <h2>Doors that say no</h2>
+  <p>
+    The chemical shower has two doors, one to the suit room and one to the lab. If both opened at once there'd be a clear path from the virus to the changing room. So they are <b>interlocked</b>: opening one locks the other.
+  </p>
+  <figure class="xp-figure">
+    <figcaption>Two showers, four doors. Open one, then try its partner.</figcaption>
+    <div data-widget="plan" data-crop="chem"></div>
+  </figure>
+  <p>
+    These aren't normal doors. A rubber gasket runs all the way around the frame and is blown up with compressed air, or squeezed, once the door shuts. You wait for it to deflate before you can go through. The gaskets are on the emergency power list, along with the fans.
+  </p>
+  <p>
+    The same trick is used on the <a href="#waste">autoclave</a>, the fumigation airlock and the entrance.
+  </p>
+</section>
+
+<section class="xp-topic" id="breathing" data-title="Breathing air" data-group="The building" data-focus="breathing" data-select="breathing" data-show="breath" data-next="effluent">
+  <h2>Breathing air</h2>
+  <p>
+    People in suits don't breathe room air at all. A separate plant compresses outside air, cleans and dries it, filters it and sends it up to the hoses. Berlin's can supply <a href="https://www.rki.de/DE/Aktuelles/Neuigkeiten-und-Presse/Fotos-Videos-Infografiken/RKI-Hochsicherheitslabor.html">more than 5,000 liters a minute</a>.
+  </p>
+  <p>The rules want three layers of backup:</p>
+  <ol>
+    <li>A spare compressor that takes over when the first one stops.</li>
+    <li>Alarms.</li>
+    <li>A reserve that needs no power, big enough for <b>everyone</b> inside to get out safely. In this building that's a pressurized tank and then a bank of bottles.</li>
+  </ol>
+  <figure class="xp-figure">
+    <figcaption>Try it</figcaption>
+    <div data-widget="breaks" data-keys="compressors utility generator"></div>
+  </figure>
+  <p>
+    The air is tested like a scuba tank's. U.S. rules for supplied air allow at most 10 parts per million of carbon monoxide, and no noticeable smell. A compressor sucking in truck exhaust would be a hazard of its own.
+  </p>
+</section>
+
+<section class="xp-topic" id="effluent" data-title="Cooking the water" data-group="The building" data-focus="effluent" data-select="effluent" data-show="waste" data-next="waste">
+  <h2>Cooking the water</h2>
+  <p>
+    Water from the lab's sinks, floor drains, autoclaves and chemical showers can't go down the sewer. It runs downhill to tanks in the basement, which is one reason the labs sit above them, and gets cooked under pressure like food in a pressure cooker.
+  </p>
+  <p>
+    One tank fills while another cooks. A typical batch is held at 121&nbsp;&deg;C (250&nbsp;&deg;F) or more for at least half an hour. Only then does it cool and drain. Other designs heat a steady flow to about 150&nbsp;&deg;C for a few seconds.
+  </p>
+  <figure class="xp-figure">
+    <figcaption>Hotter is much faster</figcaption>
+    <div data-widget="heat"></div>
+  </figure>
+  <p>
+    Even the air pushed out of a tank as it fills goes through two filters. At Department of Agriculture labs the pipes have a second pipe around them with a leak alarm in the gap.
+  </p>
+  <p class="xp-note">
+    A surprise in the U.S. manual: water from the <b>body showers and toilets</b> may go straight to the sewer untreated. By then you've been out of the suit for a while and have already been through the chemical shower.
+  </p>
+  <p>
+    It matters. In 2019 the Army's lab at Fort Detrick had to <a href="https://news.yahoo.com/cdc-lifts-shutdown-order-army-202001923.html">stop all its high-containment work for months</a> after its steam sterilizing plant for waste water broke down. In 2007 foot-and-mouth virus escaped from a site in England, probably <a href="https://www.cidrap.umn.edu/british-blame-leaky-drain-foot-and-mouth-outbreak">through a leaky drain</a>.
+  </p>
+</section>
+
+<section class="xp-topic" id="waste" data-title="Trash and equipment" data-group="The building" data-focus="autoclave" data-select="autoclave" data-next="fumigation">
+  <h2>Nothing leaves alive</h2>
+  <p>
+    Every object in the lab has to be sterilized on the way out. There are three exits, depending on what it can survive.
+  </p>
+  <ul>
+    <li><b>The double-door autoclave</b>, for anything that can take heat and steam: trash, scrubs, bedding, cages. It's a steel chamber built through the wall, with a door on each side. You load it from the dirty side. The clean-side door stays locked until the cycle has finished <b>and</b> passed. Boston runs its loads for at least 30 minutes at 121&nbsp;&deg;C.</li>
+    <li><b>The dunk tank</b>, for sealed samples that must stay intact, going to another lab for example. The tube goes into a double container, under a barrier in a tank of disinfectant, and comes up on the other side.</li>
+    <li><b>The fumigation airlock</b>, for things too big or delicate for either, such as a microscope. See <a href="#fumigation">the next topic</a>.</li>
+  </ul>
+  <p>
+    Where the autoclave passes through the wall, a flexible airtight collar called a <b>bioseal</b> closes the gap. It can stretch and shrink as the machine heats and cools.
+  </p>
+</section>
+
+<section class="xp-topic" id="fumigation" data-title="Fumigating a room" data-group="The building" data-focus="waste" data-select="airlock" data-next="power">
+  <h2>Sterilizing a whole room</h2>
+  <p>
+    Before repairs, or when a lab switches to a different project, the whole room is filled with a gas or vapor that kills everything in it. This is the other reason the box has to be airtight.
+  </p>
+  <div class="b4-scroll">
+  <table>
+    <thead><tr><th>Gas</th><th>Amount</th><th>Good</th><th>Bad</th></tr></thead>
+    <tbody>
+      <tr><td>Formaldehyde</td><td>About 8,000 ppm, six hours or more</td><td>Cheap, and used for over a century</td><td>Causes cancer; must be neutralized afterward</td></tr>
+      <tr><td>Hydrogen peroxide vapor</td><td>About 2.4 mg per liter of air, an hour or more</td><td>Breaks down into water and oxygen</td><td>Condenses on cold surfaces</td></tr>
+      <tr><td>Chlorine dioxide</td><td>About 10 mg per liter, one to two hours</td><td>A true gas, so it gets everywhere</td><td>Light destroys it, so the room must be dark</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>
+    To check it worked, strips carrying tough but harmless bacterial spores are placed around the room beforehand. If nothing grows from them afterward, nothing else survived either.
+  </p>
+</section>
+
+<section class="xp-topic" id="power" data-title="Power and controls" data-group="The building" data-focus="power" data-select="generators" data-next="security">
+  <h2>Power and controls</h2>
+  <p>
+    Everything here runs on electricity, so there are three sources of it:
+  </p>
+  <ol>
+    <li><b>The grid</b>, on a normal day.</li>
+    <li><b>Batteries</b>, which take over the instant it fails. They carry the monitoring, controls, alarms and security. Big fans would drain them too quickly.</li>
+    <li><b>Generators</b>, which start by themselves within seconds and carry at least the exhaust, breathing air, alarms, lights, door controls, safety cabinets and gaskets. In 2012 Boston said its supply would last <a href="https://www.bu.edu/articles/2012/neidl-goes-public">three days</a>.</li>
+  </ol>
+  <figure class="xp-figure">
+    <figcaption>Try it: cut the power, then the generator too</figcaption>
+    <div data-widget="breaks" data-keys="utility generator"></div>
+  </figure>
+  <p>
+    The design rule is that no single failure, whether a fan, a pump, a sensor or a breaker, may shut down anything critical. Once a year the building is tested by really breaking things: fans are stopped and power is cut while people watch that air never flows out.
+  </p>
+  <p>
+    The control room watches every pressure, door and temperature around the clock. The same readings appear outside the lab door, where you check them on the way in.
+  </p>
+</section>
+
+<section class="xp-topic" id="security" data-title="Security" data-group="The building" data-focus="gate" data-select="gate" data-show="security" data-next="layers">
+  <h2>Security</h2>
+  <p>
+    Biosafety protects people from germs. <b>Biosecurity</b> protects germs from people. The published rules cover four things:
+  </p>
+  <ul>
+    <li><b>Who.</b> In the U.S. anyone with access to the listed germs needs an FBI background check. Boston adds psychological and drug screening.</li>
+    <li><b>Where.</b> Locked doors, restricted areas and a record of everyone in and out. Boston's top-level areas have iris or fingerprint readers that need two scientists present.</li>
+    <li><b>What.</b> An <a href="#storage">inventory</a> of every sample, and permission to send one anywhere.</li>
+    <li><b>Response.</b> For the most dangerous group, called Tier 1, guards or police must arrive within 15 minutes, or the barriers must hold until they do. Ebola, Marburg, smallpox and, since January 2025, Nipah are on that list.</li>
+  </ul>
+  <p>
+    Many labs also keep the building back from the road behind a fence. This one has a gate, bollards and cameras. You might expect cameras to be required everywhere. U.S. rules <a href="https://www.selectagents.gov/compliance/faq/security.htm">require them only for a few agents</a>, smallpox among them.
+  </p>
+  <p>
+    A fence does nothing about someone who already has a badge. That's what the screening, the logs and working in pairs are for.
+  </p>
+  <h3>Can a song fool the gauges?</h3>
+  <p>
+    In 2022, researchers at the University of California, Irvine <a href="https://arxiv.org/abs/2210.03688">showed that sound can trick pressure sensors</a> of the kind used in negative-pressure rooms. A sensor has a thin diaphragm that shakes at certain pitches, and those pitches can be hidden in ordinary music. Six of the eight sensors they tested were affected.
+  </p>
+  <p>
+    They tried it in a working clean room at a research facility. The monitor went from showing 7 or 8 pascals of suction to showing none. Only the reading changed, because they weren't allowed to try the sensor that controls the fans. Fooling that one, they say, could make the room push air out.
+  </p>
+  <p>
+    It isn't easy. The sound had to come from very close to the sensor's opening, played by someone who already knew the building. The paper doesn't give the room's biosafety level, and its suction was slight: the suit lab in this model sits at &minus;100 pascals. Pressure is also only one of the <a href="#layers">barriers</a> between a virus and the street.
+  </p>
+  <p>
+    The authors suggest muffling the openings, filtering out fast wobbles in the signal, keeping speakers away and running at a deeper negative pressure to begin with.
+  </p>
+</section>
+
+<!-- ================================================================== -->
+<!-- WHEN THINGS FAIL                                                    -->
+<!-- ================================================================== -->
+
+<section class="xp-topic" id="layers" data-title="Layers of defense" data-group="When things fail" data-focus="overview" data-show="air waste" data-next="sc-fan">
+  <h2>How many things have to go wrong?</h2>
+  <p>
+    There are only a few ways out for a virus, and each has several barriers across it. Pick a route and knock them down.
+  </p>
+  <figure class="xp-figure xp-only"><div data-widget="layers"></div></figure>
+  <div class="b4-src" id="routes">
+    <div data-route="air"><h4>In the air</h4>
+      <ol><li>The safety cabinet pulls air away from the room</li><li>The room is at lower pressure than everything around it</li><li>The walls, ducts and doors are airtight</li><li>The first HEPA filter</li><li>The second HEPA filter</li></ol></div>
+    <div data-route="water"><h4>Down the drain</h4>
+      <ol><li>Sealed drains that lead only to the cook tanks</li><li>A second pipe around the first, with a leak alarm</li><li>The cook tank, at 121&nbsp;&deg;C or more</li><li>A drain valve that opens only after a good cycle</li></ol></div>
+    <div data-route="person"><h4>On a person</h4>
+      <ol><li>The suit and two pairs of gloves</li><li>Air that rushes out of any hole</li><li>The chemical shower</li><li>Doors that can't open together</li><li>The body shower and fresh clothes</li><li>Medical checks, and isolation if there was an exposure</li></ol></div>
+    <div data-route="trash"><h4>In the trash</h4>
+      <ol><li>Sealed bags and wiped-down containers</li><li>The autoclave</li><li>A clean-side door that won't open until the cycle passes</li></ol></div>
+    <div data-route="theft"><h4>In a pocket</h4>
+      <ol><li>Background checks and training</li><li>Locks, badge readers and an entry log</li><li>A second person in the room</li><li>All clothes left behind, and a shower</li><li>An inventory that would show a gap</li></ol></div>
+  </div>
+  <p>
+    Layers only help if they fail for <b>different reasons</b>. Two filters are great against a torn filter and useless against a power cut. That is why the list for each route mixes walls, machines, chemicals and habits.
+  </p>
+  <p>
+    In real accidents, the weak layer has often been a person having a bad day, usually with a needle. Seven drills follow. Each one breaks something in the model and shows what catches it.
+  </p>
+</section>
+
+<section class="xp-topic" id="sc-fan" data-title="One exhaust fan fails" data-group="When things fail" data-focus="fans" data-show="air" data-next="sc-power">
+  <h2>One exhaust fan fails</h2>
+  <div class="b4-runbar"><button class="xp-btn xp-primary" type="button" data-run="sc-fan">&#9654; Run the drill</button></div>
+  <ol class="b4-steps">
+    <li><b>A normal day.</b> Two exhaust fans share the work, each at part speed. Either one could carry the whole building alone.</li>
+    <li><b>Fan A stops.</b> A damper snaps shut behind it so air can't flow backward through it, and fan B speeds up to make up the difference. The control room gets an alarm.</li>
+    <li><b>In the lab, almost nothing happens.</b> The room gauges barely move. People finish what they're doing, make it safe and leave, because there is no spare anymore.</li>
+    <li><b>Fan A is back.</b> This is the most ordinary failure in the building, and it's what the spare is for.</li>
+  </ol>
+</section>
+
+<section class="xp-topic" id="sc-power" data-title="The power goes out" data-group="When things fail" data-focus="electrical" data-next="sc-exhaust">
+  <h2>The power goes out</h2>
+  <div class="b4-runbar"><button class="xp-btn xp-primary" type="button" data-run="sc-power">&#9654; Run the drill</button></div>
+  <ol class="b4-steps">
+    <li><b>The grid drops.</b> Batteries pick up the gauges, controls, alarms and door locks without a flicker.</li>
+    <li><b>The fans coast down.</b> They're too big for the batteries. As the exhaust slows, the interlock cuts the supply, so the lab can't be pumped up.</li>
+    <li><b>The generator starts</b> by itself within seconds, warms up and takes the load.</li>
+    <li><b>The pressures come back.</b> Through the whole gap the lab stayed below outdoor pressure. The airtight box held it there with no fans at all.</li>
+    <li><b>The grid returns</b> and the building switches back. The people in the lab noticed the lights and heard an alarm.</li>
+  </ol>
+</section>
+
+<section class="xp-topic" id="sc-exhaust" data-title="All exhaust fails" data-group="When things fail" data-focus="pressure" data-show="pressure" data-next="sc-tear">
+  <h2>All exhaust fails</h2>
+  <p>The worst thing that can happen to the air system, run twice: with the interlock and without it.</p>
+  <div class="b4-runbar"><button class="xp-btn xp-primary" type="button" data-run="sc-exhaust">&#9654; Run the drill</button></div>
+  <ol class="b4-steps">
+    <li><b>Both exhaust fans die.</b> Nothing is pulling air out of the labs.</li>
+    <li><b>The interlock cuts the supply</b> right away. The dying fans pull the pressure down further, then dampers shut. With no air pushed in or pulled out, the sealed rooms just sit there, far below outdoor pressure, slowly filling through tiny leaks. All of those leaks point inward. There is time to walk out.</li>
+    <li><b>Now without the interlock.</b> Same failure, but the supply fans keep blowing into a sealed box. Within seconds the lab is above outdoor pressure, shown in red, and pushing its air out through every gap.</li>
+    <li><b>Fixed.</b> One simple rule, that supply never runs without exhaust, is the difference between those two outcomes.</li>
+  </ol>
+</section>
+
+<section class="xp-topic" id="sc-tear" data-title="A hole in the suit" data-group="When things fail" data-focus="bsc" data-show="breath" data-next="sc-air">
+  <h2>A hole in the suit</h2>
+  <div class="b4-runbar"><button class="xp-btn xp-primary" type="button" data-run="sc-tear">&#9654; Run the drill</button></div>
+  <ol class="b4-steps">
+    <li><b>An ordinary job.</b> Working at the cabinet, plugged in, with two pairs of gloves on.</li>
+    <li><b>A glove snags and tears.</b> Air hisses out of the hole and keeps going out as long as the hose is connected. Stop, make the work safe, tell your partner and cover the hole.</li>
+    <li><b>Leave now.</b> You walk to the shower with your partner beside you. A torn suit ends the visit, however small the hole.</li>
+    <li><b>A full chemical shower.</b> The hurry stops here. Cutting this short would turn a torn glove into a real problem.</li>
+    <li><b>Then the questions.</b> Was the inner glove torn? Was the skin broken? If so, treatment and weeks of watching start at once. In 2004 a researcher at Fort Detrick spent <a href="https://wwwnc.cdc.gov/eid/article/14/6/07-1489_article">21 days in isolation</a> after a needle went through their gloves, and never got sick.</li>
+  </ol>
+</section>
+
+<section class="xp-topic" id="sc-air" data-title="Breathing air is lost" data-group="When things fail" data-focus="breathing" data-show="breath" data-next="sc-spill">
+  <h2>Breathing air is lost</h2>
+  <div class="b4-runbar"><button class="xp-btn xp-primary" type="button" data-run="sc-air">&#9654; Run the drill</button></div>
+  <ol class="b4-steps">
+    <li><b>Both compressors stop.</b> An alarm sounds. In the lab the hoses keep hissing, fed by the pressurized tank.</li>
+    <li><b>The tank runs low</b> and a valve opens the bottle bank. It needs no electricity. It holds enough for everyone in the lab to get out, and that is what it's for.</li>
+    <li><b>Everyone leaves,</b> still plugged in for as long as possible. With two showers, two groups can go at once.</li>
+    <li><b>Compressors running again.</b> The bottles have to be refilled before anyone goes back in.</li>
+  </ol>
+</section>
+
+<section class="xp-topic" id="sc-spill" data-title="A spill in the lab" data-group="When things fail" data-focus="hot" data-show="air" data-next="sc-collapse">
+  <h2>A spill in the lab</h2>
+  <div class="b4-runbar"><button class="xp-btn xp-primary" type="button" data-run="sc-spill">&#9654; Run the drill</button></div>
+  <ol class="b4-steps">
+    <li><b>A tube breaks outside the cabinet.</b> Some of it turns to mist and hangs in the air. It would be very dangerous to breathe, but nobody here is breathing it.</li>
+    <li><b>The room clears itself.</b> This is sped up 120 times. At 15 air changes an hour, nine-tenths of the mist is gone in about nine minutes and 99.9% in about 28.</li>
+    <li><b>Where did it go?</b> Up the ducts and into the first of the two filters, where it stays until the housing is sterilized.</li>
+    <li><b>Clean up.</b> Cover the spill, pour on disinfectant, wait, wipe up and autoclave the lot. Then a chemical shower and a report.</li>
+  </ol>
+</section>
+
+<section class="xp-topic" id="sc-collapse" data-title="A colleague collapses" data-group="When things fail" data-focus="chem" data-next="map">
+  <h2>A colleague collapses</h2>
+  <p>People can faint or have a heart attack here as anywhere, but an ambulance crew can't just walk in.</p>
+  <div class="b4-runbar"><button class="xp-btn xp-primary" type="button" data-run="sc-collapse">&#9654; Run the drill</button></div>
+  <ol class="b4-steps">
+    <li><b>Someone goes down.</b> Their hose is still connected, so they still have air. That comes first.</li>
+    <li><b>Their colleagues reach them.</b> They call the control room and check the hose. Nobody opens a suit in here, whatever the emergency.</li>
+    <li><b>The drag.</b> Moving a limp person in a suit is slow, heavy work, passing them from hose to hose. It's why crews practice it, and why working alone is a bad idea.</li>
+    <li><b>Through the shower together.</b> The patient is washed down in the suit while medics wait on the other side. How long the shower should run in an emergency is decided and practiced long before anyone needs it.</li>
+  </ol>
+</section>
+
+<!-- ================================================================== -->
+<!-- THE REAL WORLD                                                      -->
+<!-- ================================================================== -->
+
+<section class="xp-topic" id="map" data-title="Where they are" data-group="The real world" data-focus="outside" data-next="history">
+  <h2>Where they are</h2>
+  <p>
+    The best public count is from early 2023: <a href="https://www.globalbiolabs.org/s/KCL0680_BioLabs-Report_Digital.pdf">51 labs operating, 3 being built and 15 planned</a>, in 27 countries. Nobody keeps an official list, and there isn't one agreed definition, so counts vary. A 2025 paper found 110 with what looks like a looser one.
+  </p>
+  <figure class="xp-figure xp-only"><div data-widget="map"></div></figure>
+  <div class="b4-src">
+  <table id="labs-table">
+    <thead><tr><th>Lab</th><th>Place</th><th>Status</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr data-lat="-27.5" data-lon="153.0" data-on="1"><td>Queensland Health scientific services</td><td>Brisbane, Australia</td><td>Working</td><td>150 m².</td></tr>
+      <tr data-lat="-38.1" data-lon="144.4" data-on="1"><td>Australian Centre for Disease Preparedness</td><td>Geelong, Australia</td><td>Working since 1985</td><td>Animal diseases, with 469 m² of BSL-4 space. One of only two places with a level 4 lab for insects.</td></tr>
+      <tr data-lat="-37.8" data-lon="145.0" data-on="1"><td>National High Security Quarantine Laboratory</td><td>Melbourne, Australia</td><td>Working</td><td>90 m² suit lab in the Doherty Institute.</td></tr>
+      <tr data-lat="-33.8" data-lon="151.0" data-on="1"><td>Westmead Hospital biohazard unit</td><td>Sydney, Australia</td><td>Working</td><td>86 m² suit lab in a hospital.</td></tr>
+      <tr data-lat="53.9" data-lon="27.6" data-on="1"><td>Center for Epidemiology and Microbiology</td><td>Minsk, Belarus</td><td>Working</td><td>A cabinet lab, listed at 1,589 m².</td></tr>
+      <tr data-lat="-22.9" data-lon="-47.1" data-on="0"><td>Orion</td><td>Campinas, Brazil</td><td>Being built</td><td>Planned as the first BSL-4 lab joined to a synchrotron, a giant X-ray source. Start planned for 2028.</td></tr>
+      <tr data-lat="-22.7" data-lon="-43.3" data-on="0"><td>Panaftosa</td><td>Rio de Janeiro region, Brazil</td><td>Planned, unconfirmed</td><td>Animal diseases.</td></tr>
+      <tr data-lat="52.1" data-lon="-106.7" data-on="0"><td>VIDO, University of Saskatchewan</td><td>Saskatoon, Canada</td><td>Built, not yet working at BSL-4</td><td>Certification is expected in 2027.</td></tr>
+      <tr data-lat="49.9" data-lon="-97.1" data-on="1"><td>National Centre for Foreign Animal Disease</td><td>Winnipeg, Canada</td><td>Working</td><td>In the same building as the human disease lab. 100 m².</td></tr>
+      <tr data-lat="49.9" data-lon="-97.1" data-on="1"><td>National Microbiology Laboratory</td><td>Winnipeg, Canada</td><td>Working</td><td>Shares a building with Canada's animal disease lab, so both kinds of level 4 work happen under one roof.</td></tr>
+      <tr data-lat="39.9" data-lon="116.4" data-on="0"><td>Chinese CDC</td><td>Beijing, China</td><td>Planned, unconfirmed</td><td>Listed in 2023; nothing newer found.</td></tr>
+      <tr data-lat="45.8" data-lon="126.5" data-on="1"><td>Harbin Veterinary Research Institute</td><td>Harbin, China</td><td>Working</td><td>Animal diseases.</td></tr>
+      <tr data-lat="25.0" data-lon="102.7" data-on="1"><td>Institute of Medical Biology</td><td>Kunming, China</td><td>Working</td><td>Works with primates.</td></tr>
+      <tr data-lat="30.6" data-lon="114.3" data-on="1"><td>Wuhan Institute of Virology</td><td>Wuhan, China</td><td>Working since 2018</td><td>China's first BSL-4 lab, designed with French help after the 2003 SARS outbreak.</td></tr>
+      <tr data-lat="5.3" data-lon="-4.0" data-on="0"><td>Institut Pasteur</td><td>Abidjan, Côte d'Ivoire</td><td>Unfinished, unconfirmed</td><td>In 2026 its director was still calling for the lab to be developed.</td></tr>
+      <tr data-lat="49.6" data-lon="14.0" data-on="1"><td>National NBC protection institute</td><td>Milín, Czech Republic</td><td>Working</td><td>The smallest on the list, at 28 m².</td></tr>
+      <tr data-lat="50.1" data-lon="16.6" data-on="1"><td>Military biological defense department</td><td>Těchonín, Czech Republic</td><td>Working</td><td>50 m² suit lab.</td></tr>
+      <tr data-lat="48.6" data-lon="2.3" data-on="1"><td>Armed forces biomedical institute</td><td>Brétigny-sur-Orge, France</td><td>Working</td><td>240 m² suit lab.</td></tr>
+      <tr data-lat="45.8" data-lon="4.8" data-on="1"><td>P4 Jean Mérieux-Inserm</td><td>Lyon, France</td><td>Working since 1999</td><td>400 m² suit lab. The city says it has been chosen to study rock samples from Mars.</td></tr>
+      <tr data-lat="48.5" data-lon="2.4" data-on="1"><td>DGA defense laboratory</td><td>Vert-le-Petit, France</td><td>Working</td><td>178 m² suit lab.</td></tr>
+      <tr data-lat="-1.6" data-lon="13.6" data-on="1"><td>CIRMF</td><td>Franceville, Gabon</td><td>Working</td><td>A cabinet lab, in one of only two African countries with a working BSL-4 in the 2023 count.</td></tr>
+      <tr data-lat="52.5" data-lon="13.4" data-on="1"><td>Robert Koch Institute</td><td>Berlin, Germany</td><td>Working since 2018</td><td>330 m² suit lab for up to ten people at once. Many of the numbers on this page come from its papers.</td></tr>
+      <tr data-lat="53.6" data-lon="10.0" data-on="1"><td>Bernhard Nocht Institute</td><td>Hamburg, Germany</td><td>Working</td><td>Tropical diseases. 150 m² suit lab.</td></tr>
+      <tr data-lat="50.8" data-lon="8.8" data-on="1"><td>Philipps University</td><td>Marburg, Germany</td><td>Working</td><td>In the city that gave Marburg virus its name.</td></tr>
+      <tr data-lat="54.2" data-lon="13.4" data-on="1"><td>Friedrich-Loeffler-Institut</td><td>Riems island, Germany</td><td>Working</td><td>Animal diseases, on an island in the Baltic. 405 m².</td></tr>
+      <tr data-lat="47.5" data-lon="19.0" data-on="1"><td>National Public Health Center</td><td>Budapest, Hungary</td><td>Working</td><td>164 m².</td></tr>
+      <tr data-lat="46.1" data-lon="18.2" data-on="1"><td>Szentágothai Research Centre</td><td>Pécs, Hungary</td><td>Working</td><td>55 m² suit lab at a university.</td></tr>
+      <tr data-lat="23.3" data-lon="77.4" data-on="1"><td>High Security Animal Diseases institute</td><td>Bhopal, India</td><td>Working, level disputed</td><td>Counted as BSL-4 by Global BioLabs but described as BSL-3+ elsewhere.</td></tr>
+      <tr data-lat="23.2" data-lon="72.6" data-on="0"><td>Gujarat Biotechnology Research Centre</td><td>Gandhinagar, India</td><td>Being built</td><td>India's first state-run BSL-4. The foundation stone was laid in January 2026.</td></tr>
+      <tr data-lat="26.2" data-lon="78.2" data-on="1"><td>Defense research laboratory</td><td>Gwalior, India</td><td>Opened 2024, status unconfirmed</td><td>Inaugurated in November 2024, according to a defense news site.</td></tr>
+      <tr data-lat="18.5" data-lon="73.9" data-on="1"><td>National Institute of Virology</td><td>Pune, India</td><td>Working</td><td>848 m² suit lab.</td></tr>
+      <tr data-lat="8.5" data-lon="77.0" data-on="0"><td>Rajiv Gandhi Centre for Biotechnology</td><td>Thiruvananthapuram, India</td><td>Planned, unconfirmed</td><td>Announced in 2020.</td></tr>
+      <tr data-lat="45.5" data-lon="9.2" data-on="1"><td>Luigi Sacco hospital</td><td>Milan, Italy</td><td>Working, disputed</td><td>Listed by Global BioLabs, though Italian news in 2026 implied there was no such lab.</td></tr>
+      <tr data-lat="41.9" data-lon="12.5" data-on="1"><td>Lazzaro Spallanzani institute</td><td>Rome, Italy</td><td>Working; new lab not yet running</td><td>Its new suit lab was inaugurated on December 17, 2026, and staff still have to be trained.</td></tr>
+      <tr data-lat="32.8" data-lon="129.9" data-on="0"><td>Nagasaki University</td><td>Nagasaki, Japan</td><td>Designated, not yet working at BSL-4</td><td>Approved in January 2025. As of September 2026 it held no top-level viruses.</td></tr>
+      <tr data-lat="35.8" data-lon="139.4" data-on="1"><td>National Institute of Infectious Diseases</td><td>Tokyo region, Japan</td><td>Working since 2015</td><td>Built in 1981 but held at BSL-3 for 34 years because the neighbors objected.</td></tr>
+      <tr data-lat="36.1" data-lon="140.1" data-on="0"><td>RIKEN</td><td>Tsukuba, Japan</td><td>Built, reportedly never used at BSL-4</td><td>Sources disagree: Global BioLabs lists it as working, and Wikipedia says local opposition stopped it.</td></tr>
+      <tr data-lat="43.5" data-lon="75.0" data-on="0"><td>National BSL-4</td><td>Gvardeyskiy, Kazakhstan</td><td>Planned, unconfirmed</td><td>Was due by the end of 2025.</td></tr>
+      <tr data-lat="15.3" data-lon="120.5" data-on="0"><td>Virology and Vaccine Institute</td><td>New Clark City, Philippines</td><td>Planned</td><td>It got no money in the proposed 2027 budget.</td></tr>
+      <tr data-lat="54.9" data-lon="83.2" data-on="1"><td>Vector</td><td>Koltsovo, Russia</td><td>Working</td><td>One of the two places allowed to keep smallpox virus. 1,440 m² suit lab.</td></tr>
+      <tr data-lat="56.3" data-lon="38.1" data-on="1"><td>48th Central Research Institute</td><td>Sergiyev Posad, Russia</td><td>Working</td><td>A Defense Ministry lab.</td></tr>
+      <tr data-lat="24.7" data-lon="46.7" data-on="0"><td>National Health Laboratory</td><td>Riyadh, Saudi Arabia</td><td>Planned, unconfirmed</td><td>Announced in 2015.</td></tr>
+      <tr data-lat="1.35" data-lon="103.8" data-on="0"><td>DSO National Laboratories</td><td>Singapore</td><td>Planned, unconfirmed</td><td>Announced in 2021 at about S$90 million for 2025. No report of it opening was found.</td></tr>
+      <tr data-lat="-26.2" data-lon="28.0" data-on="1"><td>National Institute for Communicable Diseases</td><td>Johannesburg, South Africa</td><td>Working</td><td>A suit lab, in one of only two African countries with a working BSL-4 in the 2023 count.</td></tr>
+      <tr data-lat="36.6" data-lon="127.5" data-on="1"><td>KDCA laboratory</td><td>Cheongju, South Korea</td><td>Working</td><td>300 m² suit lab.</td></tr>
+      <tr data-lat="40.6" data-lon="-3.7" data-on="1"><td>GSK</td><td>Tres Cantos, Spain</td><td>Working since 2026</td><td>Described as the first BSL-4 owned by a drug company. Oddly, its listed uses are malaria and drug-resistant tuberculosis.</td></tr>
+      <tr data-lat="59.3" data-lon="18.0" data-on="1"><td>Public Health Agency of Sweden</td><td>Stockholm region, Sweden</td><td>Working</td><td>136 m² suit lab.</td></tr>
+      <tr data-lat="46.7" data-lon="7.7" data-on="1"><td>Spiez Laboratory</td><td>Spiez, Switzerland</td><td>Working</td><td>132 m² suit lab, with a separate training unit.</td></tr>
+      <tr data-lat="24.9" data-lon="121.3" data-on="1"><td>Institute of Preventive Medicine</td><td>Taipei region, Taiwan</td><td>Working</td><td>A military medical lab.</td></tr>
+      <tr data-lat="51.8" data-lon="0.1" data-on="0"><td>UKHSA Harlow</td><td>Harlow, U.K.</td><td>Planned</td><td>Given the go-ahead in July 2025. It will give U.K. public health its first suit lab.</td></tr>
+      <tr data-lat="51.5" data-lon="-0.1" data-on="1"><td>Francis Crick Institute</td><td>London, U.K.</td><td>Working, level disputed</td><td>Has a listed cabinet lab, but reportedly doesn't handle human germs at that level.</td></tr>
+      <tr data-lat="51.6" data-lon="-0.2" data-on="1"><td>UKHSA Colindale</td><td>London, U.K.</td><td>Working</td><td>30 m² cabinet lab.</td></tr>
+      <tr data-lat="51.3" data-lon="-0.6" data-on="1"><td>Pirbright Institute</td><td>Pirbright, U.K.</td><td>Working, animal germs only</td><td>Top-level containment for animal diseases such as foot-and-mouth, not for human viruses.</td></tr>
+      <tr data-lat="51.1" data-lon="-1.7" data-on="1"><td>Dstl</td><td>Porton Down, U.K.</td><td>Working</td><td>335 m² suit lab run by the Ministry of Defence.</td></tr>
+      <tr data-lat="51.1" data-lon="-1.7" data-on="1"><td>UKHSA Porton Down</td><td>Porton Down, U.K.</td><td>Working</td><td>105 m² cabinet lab.</td></tr>
+      <tr data-lat="51.7" data-lon="-0.2" data-on="1"><td>MHRA</td><td>South Mimms, U.K.</td><td>Working</td><td>118 m², at the U.K. medicines regulator.</td></tr>
+      <tr data-lat="33.8" data-lon="-84.3" data-on="1"><td>CDC</td><td>Atlanta, Georgia</td><td>Working</td><td>One of the two places allowed to keep smallpox virus. 533 m² suit lab.</td></tr>
+      <tr data-lat="33.8" data-lon="-84.3" data-on="0"><td>CDC Building 28</td><td>Atlanta, Georgia</td><td>Being built</td><td>A $492 million contract was signed in June 2026 and runs to May 2030.</td></tr>
+      <tr data-lat="33.7" data-lon="-84.4" data-on="1"><td>Georgia State University</td><td>Atlanta, Georgia</td><td>Working</td><td>60 m², with both suits and cabinets.</td></tr>
+      <tr data-lat="42.4" data-lon="-71.1" data-on="1"><td>NEIDL, Boston University</td><td>Boston, Massachusetts</td><td>Working</td><td>1,202 m² suit lab. Finished in 2008 and approved for BSL-4 in December 2017.</td></tr>
+      <tr data-lat="39.4" data-lon="-77.4" data-on="1"><td>NBACC</td><td>Frederick, Maryland</td><td>Working</td><td>980 m² suit lab run for the Department of Homeland Security.</td></tr>
+      <tr data-lat="39.4" data-lon="-77.4" data-on="0"><td>NIH Integrated Research Facility</td><td>Frederick, Maryland</td><td>Restarting</td><td>Has MRI, CT and PET scanners inside containment. Shut from April to October 2025; no sign was found that BSL-4 work had resumed.</td></tr>
+      <tr data-lat="39.4" data-lon="-77.4" data-on="1"><td>USAMRIID</td><td>Frederick, Maryland</td><td>Working</td><td>The Army's infectious disease institute, founded in 1969. 1,186 m² suit lab.</td></tr>
+      <tr data-lat="29.3" data-lon="-94.8" data-on="1"><td>Galveston National Laboratory</td><td>Galveston, Texas</td><td>Working</td><td>1,022 m² suit lab on a university campus. One of two U.S. national biocontainment labs.</td></tr>
+      <tr data-lat="29.3" data-lon="-94.8" data-on="1"><td>Robert E. Shope Laboratory</td><td>Galveston, Texas</td><td>Working</td><td>186 m² suit lab, on the same campus as the national lab.</td></tr>
+      <tr data-lat="46.2" data-lon="-114.2" data-on="1"><td>Rocky Mountain Laboratories</td><td>Hamilton, Montana</td><td>Working</td><td>1,145 m² suit lab in a town of about 5,000.</td></tr>
+      <tr data-lat="39.2" data-lon="-96.6" data-on="0"><td>National Bio and Agro-Defense Facility</td><td>Manhattan, Kansas</td><td>Built, not yet working at BSL-4</td><td>Meant to be the first U.S. lab able to house cattle at BSL-4. In July 2026 it was still at BSL-1 and 2.</td></tr>
+      <tr data-lat="29.4" data-lon="-98.5" data-on="1"><td>Texas Biomedical Research Institute</td><td>San Antonio, Texas</td><td>Working since 2000</td><td>The only privately owned BSL-4 lab in the U.S.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="xp-caption">
+    City-level locations, from the Global BioLabs map plus later news. "Working" means listed as operating in early 2023 unless a newer source says otherwise. A few labs opened before or after that count, or are disputed, so the dots don't add up to exactly 51.
+  </p>
+  <ul>
+    <li><b>Most are small.</b> Of 46 with known sizes, 22 have less than 200 square meters of BSL-4 space, about one tennis court.</li>
+    <li><b>Most are in cities.</b> About three-quarters are in built-up areas. That's a common criticism, and also where the scientists and hospitals are.</li>
+    <li><b>Most belong to governments.</b> Of 66 with known owners, 41 are public health agencies, 13 are military, 10 are universities and 2 are private.</li>
+    <li><b>More are coming.</b> Nine countries announced 12 new ones after COVID-19. Several of those have stalled.</li>
+  </ul>
+</section>
+
+<section class="xp-topic" id="history" data-title="How we got here" data-group="The real world" data-focus="outside" data-next="accidents">
+  <h2>How we got here</h2>
+  <div class="b4-scroll">
+  <table>
+    <tbody>
+      <tr><th>1944</th><td>Arnold Wedum starts running safety at the U.S. Army's biological weapons labs at Fort Detrick. Much of modern biosafety grew out of the next 25 years there.</td></tr>
+      <tr><th>1947</th><td>NIH opens <a href="https://irp.nih.gov/catalyst/22/5/secrets-of-building-7">Building 7</a>, built to contain infections. Q fever got out anyway, through unsealed gaps around the pipes.</td></tr>
+      <tr><th>1967</th><td>Marburg virus infects lab workers in three European cities. The three-horned biohazard symbol is published the same year. Its designers wanted something "memorable but meaningless", so people could be taught what it meant.</td></tr>
+      <tr><th>1969</th><td>The CDC opens its first permanent high-containment lab. NASA quarantines the Apollo 11 crew and their Moon rocks for 21 days, in case the Moon had germs.</td></tr>
+      <tr><th>1974</th><td>The CDC sorts germs into four classes by hazard, the ancestor of today's levels.</td></tr>
+      <tr><th>1976</th><td>NIH rules for genetic engineering define four levels of lab, P1 to P4. Ebola is discovered.</td></tr>
+      <tr><th>1979</th><td>ILC Dover, which made the Apollo spacesuits, delivers the suit that led to the blue Chemturion.</td></tr>
+      <tr><th>1984</th><td>First edition of the U.S. biosafety manual, now in its sixth.</td></tr>
+      <tr><th>1999</th><td>The Jean M&eacute;rieux P4 lab opens in Lyon.</td></tr>
+      <tr><th>2001&ndash;03</th><td>The anthrax letters and SARS set off a worldwide building boom.</td></tr>
+      <tr><th>2018</th><td>Wuhan's lab, designed with French help, becomes China's first working BSL-4.</td></tr>
+      <tr><th>2025</th><td>Nagasaki University's lab is designated as Japan's second. As of September 2026 it held no top-level viruses.</td></tr>
+      <tr><th>2026</th><td>The CDC signs a $492 million contract for a new building in Atlanta. Rome inaugurates a suit lab a week before Christmas.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="xp-topic" id="accidents" data-title="When it went wrong" data-group="The real world" data-focus="outside" data-next="cost">
+  <h2>When it went wrong</h2>
+  <p>
+    Accidents do happen. Nearly all have hurt one person, inside the building, usually with a needle.
+  </p>
+  <figure class="xp-figure xp-only"><div data-widget="incidents"></div></figure>
+  <div class="b4-src">
+  <table id="incident-table">
+    <thead><tr><th>When</th><th>Where</th><th>What happened</th></tr></thead>
+    <tbody>
+      <tr data-year="1967" data-kind="person"><td>August 1967</td><td>Marburg, Frankfurt and Belgrade</td><td>Workers handling monkey tissue caught an unknown virus. <a href="https://www.mdpi.com/1999-4915/4/10/1878">31 fell ill and 7 died</a>. This was before BSL-4 existed.</td></tr>
+      <tr data-year="1976" data-kind="person"><td>November 1976</td><td>Porton Down, U.K.</td><td>A scientist pricked a finger with an Ebola needle, fell ill and recovered. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1631428/">Nobody else caught it.</a></td></tr>
+      <tr data-year="1978" data-kind="person"><td>August 1978</td><td>Birmingham, U.K.</td><td>Janet Parker, a photographer who worked a floor above a university smallpox lab, became <a href="https://www.cdc.gov/smallpox/about/history.html">the last person to die of smallpox</a>. How the virus reached Parker was never settled. It wasn't a BSL-4 lab.</td></tr>
+      <tr data-year="1988" data-kind="person"><td>1988</td><td>Vector, Koltsovo, U.S.S.R.</td><td>A scientist died of Marburg after a needle accident. A colleague was infected in 1990 and survived.</td></tr>
+      <tr data-year="1996" data-kind="person"><td>1996</td><td>Military lab, Sergiyev Posad, Russia</td><td>A worker cut through their gloves while working with Ebola, hid it, and died. It is often wrongly placed at Vector.</td></tr>
+      <tr data-year="2003" data-kind="person"><td>December 2003</td><td>Taipei, Taiwan</td><td>A researcher in a BSL-4 lab caught SARS while cleaning up spilled waste. Their contacts were quarantined and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7128204">none was infected</a>.</td></tr>
+      <tr data-year="2004" data-kind="person"><td>February 2004</td><td>USAMRIID, Fort Detrick</td><td>A needle went through a researcher's gloves during mouse work with Ebola. They spent <a href="https://wwwnc.cdc.gov/eid/article/14/6/07-1489_article">21 days in isolation</a> and never got sick.</td></tr>
+      <tr data-year="2004" data-kind="person"><td>May 2004</td><td>Vector, Koltsovo, Russia</td><td>A scientist <a href="https://www.cidrap.umn.edu/ebola/russian-scientist-dies-ebola-after-lab-accident">died two weeks after an Ebola needlestick</a>.</td></tr>
+      <tr data-year="2007" data-kind="process"><td>August 2007</td><td>Pirbright, U.K.</td><td>A real escape, from a top-level animal disease site. Foot-and-mouth virus got out, <a href="https://www.cidrap.umn.edu/british-blame-leaky-drain-foot-and-mouth-outbreak">probably through leaky drains</a>, and more than 2,000 animals were culled. It doesn't make people ill.</td></tr>
+      <tr data-year="2009" data-kind="person"><td>March 2009</td><td>Hamburg, Germany</td><td>After an Ebola needlestick, an experimental vaccine was flown in from Canada within 48 hours. The scientist had a fever and recovered.</td></tr>
+      <tr data-year="2014" data-kind="process"><td>June 2014</td><td>CDC, Atlanta</td><td>Anthrax samples that hadn't been fully killed left a BSL-3 lab. About 75 staff may have been exposed; <a href="https://archive.cdc.gov/www_cdc_gov/media/releases/2014/p0711-lab-safety.html">none got sick</a>.</td></tr>
+      <tr data-year="2014" data-kind="process"><td>July 2014</td><td>NIH campus, Bethesda</td><td>Sixteen forgotten vials from the 1950s turned up in a storage room. Six held <a href="#smallpox">live smallpox virus</a>.</td></tr>
+      <tr data-year="2014" data-kind="process"><td>December 2014</td><td>CDC, Atlanta</td><td>The wrong tubes of Ebola material went from a BSL-4 lab to a BSL-2 lab. <a href="https://archive.cdc.gov/www_cdc_gov/media/releases/2015/s0204-ebola-lab.html">Nobody got sick</a>, and exposure to live virus was judged unlikely.</td></tr>
+      <tr data-year="2018" data-kind="person"><td>April 2018</td><td>Budapest, Hungary</td><td>A scientist was accidentally exposed to Ebola, isolated and given an experimental vaccine. They had no symptoms.</td></tr>
+      <tr data-year="2019" data-kind="process"><td>July 2019</td><td>USAMRIID, Fort Detrick</td><td>High-containment work stopped until March 2020 after the <a href="https://news.yahoo.com/cdc-lifts-shutdown-order-army-202001923.html">waste water steam plant failed</a>. No illness was reported.</td></tr>
+      <tr data-year="2025" data-kind="process"><td>March 2025</td><td>NIH lab, Fort Detrick</td><td>A user found a large hole in their suit. An investigation <a href="https://www.yahoo.com/news/articles/maryland-federal-lawmakers-send-letter-035900212.html">called it deliberate</a> but couldn't say who did it. The lab was shut from April to October.</td></tr>
+      <tr data-year="2026" data-kind="person"><td>November 2025 and February 2026</td><td>Rocky Mountain Laboratories, Montana</td><td>A monkey bite and a hole in a glove, both <a href="https://montanafreepress.org/2026/06/04/rocky-mountain-laboratories-researchers-arrested-monkeypox-virus/">possible exposures to Crimean-Congo virus</a>. NIH said nothing got out, and no infection was reported.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>Has a BSL-4 lab ever started an outbreak?</h3>
+  <p>
+    None is known. Galveston's lab <a href="https://www.utmb.edu/gnl/research/faqs">says</a> no infection caught in a BSL-4 lab has ever spread to people outside. That is a lab's own claim, and there's no independent worldwide record to check it against. Pirbright shows that top-level buildings can leak.
+  </p>
+  <p>
+    The U.S. program that licenses work with dangerous germs, at all levels, reports <a href="https://www.selectagents.gov/resources/publications/docs/FSAP-Annual-Report-2025_508.pdf">no illness or death in the general public</a> since 2003. In 2025 labs reported 165 releases and 17 losses to it. None made anyone ill.
+  </p>
+</section>
+
+<section class="xp-topic" id="cost" data-title="What it costs" data-group="The real world" data-focus="shell" data-next="rules">
+  <h2>What it costs</h2>
+  <p>You pay for the machinery. The lab itself is a small part of the building.</p>
+  <figure class="xp-figure">
+    <figcaption>Boston's lab, share of the building</figcaption>
+    <div class="b4-share">
+      <span>Designed for BSL-4 labs: <b>16%</b></span><div class="b4-meter"><i style="width:16%"></i></div>
+      <span>Infrastructure and backup systems for the high-level labs: <b>about 40%</b></span><div class="b4-meter"><i style="width:40%"></i></div>
+    </div>
+    <div class="xp-caption">From two Boston University pages, <a href="https://www.bu.edu/articles/2011/bu-to-seek-permission-for-low-level-research-at-neidl/">2011</a> and <a href="https://www.bu.edu/neidl/about-neidl/about-the-building/">undated</a>. The rest includes lower-level labs and offices.</div>
+  </figure>
+  <div class="b4-scroll">
+  <table>
+    <thead><tr><th>Building</th><th>Cost</th><th>What you get</th></tr></thead>
+    <tbody>
+      <tr><td>Harlow, U.K.</td><td>&pound;3.52 billion</td><td>A whole public health campus by 2038</td></tr>
+      <tr><td>NBAF, Kansas</td><td>$1.25 billion</td><td>A 574,000 sq ft animal disease lab. By July 2026 it hadn't started BSL-3 or BSL-4 work.</td></tr>
+      <tr><td>CDC Building 28, Atlanta</td><td>$492 million</td><td>Construction contract, running to May 2030</td></tr>
+      <tr><td>NEIDL, Boston</td><td>$200 million</td><td>192,000 sq ft, finished in 2008</td></tr>
+      <tr><td>Galveston, Texas</td><td>Over $174 million</td><td>The national lab, opened in 2008</td></tr>
+      <tr><td>GSK, near Madrid</td><td>&euro;5.2 million</td><td>One company lab, 2026</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>
+    Then you have to run it. NIH pays Galveston <a href="https://www.utmb.edu/gnl/research/faqs">$11.5 million a year</a> toward operating, maintaining and guarding its BSL-4 space alone. No lab's full yearly bill turned up in the research for this page.
+  </p>
+  <p>
+    Permission is slow, too. Boston's building was finished in 2008, but lawsuits and safety reviews meant BSL-4 work wasn't approved until <b>December 2017</b>.
+  </p>
+</section>
+
+<section class="xp-topic" id="rules" data-title="Rules and the debate" data-group="The real world" data-focus="outside" data-next="myths">
+  <h2>Rules and the debate</h2>
+  <h3>Who's in charge?</h3>
+  <p>
+    No one, worldwide. WHO gives advice. In <a href="https://apps.who.int/gb/ebwha/pdf_files/WHA77/A77_R7-en.pdf">June 2024</a> its members asked countries to do better at managing lab risks, but nothing binding covers BSL-4 labs everywhere.
+  </p>
+  <ul>
+    <li><b>In the U.S.</b>, labs that hold listed germs must register with the Federal Select Agent Program, run by the CDC and the Department of Agriculture. At the end of 2025 there were 219, and 8 were approved for BSL-4 work.</li>
+    <li><b>In the EU</b>, a directive defines the top risk group, and labs must give 30 days' notice before first use.</li>
+    <li><b>In the U.K.</b>, separate rules cover human, animal and genetically modified germs.</li>
+  </ul>
+  <p>
+    U.S. policy is moving. In May 2025 an <a href="https://www.whitehouse.gov/wp-content/uploads/2025/05/eo-14292.pdf">executive order</a> stopped federal money for "dangerous gain-of-function" research, meaning work that could make a germ spread more easily or do more harm. The <a href="https://grants.nih.gov/grants/guide/notice-files/NOT-OD-26-101.html">policy that followed</a> came in July 2026. Separately, NIH has proposed <a href="https://www.govinfo.gov/content/pkg/FR-2026-09-14/pdf/2026-18646.pdf">new biosafety rules</a> to replace ones that go back to 1976.
+  </p>
+  <h3>Are there too many?</h3>
+  <p>
+    <b>The worry:</b> labs are being built faster than oversight. Many of the planned ones are in countries with weak rules, most are in cities, and only 1 of the 27 countries had full laws on research that could be misused. More labs mean more people who can make a mistake.
+  </p>
+  <p>
+    <b>The reply:</b> the viruses are already out there, in bats and rodents and ticks. Without these labs there would be no Ebola vaccine. And a lab and its staff take years to build and train, so they have to exist before the outbreak does.
+  </p>
+  <p>
+    Both can be true. Whether a lab is safe depends less on its walls than on its training, maintenance budget and willingness to report mistakes.
+  </p>
+</section>
+
+<section class="xp-topic" id="myths" data-title="Things people get wrong" data-group="The real world" data-focus="overview" data-next="glossary">
+  <h2>Things people get wrong</h2>
+  <dl class="b4-gloss">
+    <dt>"Level 4 means the deadliest germs."</dt><dd>Rabies and prions are deadlier than anything in here and are handled at BSL-2. <a href="#agents">What counts</a> is deadly, plus able to spread in a lab, plus no way to prevent or treat it.</dd>
+    <dt>"Viruses are too small for filters."</dt><dd>The smallest particles are among the easiest to catch. <a href="#hepa">See the curve.</a></dd>
+    <dt>"Negative pressure is like a vacuum."</dt><dd>It's about a thousandth of an atmosphere. You wouldn't feel it, except as a stiff door.</dd>
+    <dt>"One hole in the suit and you're infected."</dt><dd>Air blows outward through it. <a href="#suit">You can test this.</a> Needles are what labs fear, because they go through the glove and the skin at once.</dd>
+    <dt>"Every drop of water gets sterilized."</dt><dd>Everything from the lab does. Water from the body showers and toilets may go to the sewer.</dd>
+    <dt>"COVID is studied at BSL-4."</dt><dd>It never had to be. Growing the virus was first recommended at BSL-3, and the U.S. minimum is now BSL-2.</dd>
+    <dt>"The hazmat suits have air tanks on the back."</dt><dd>That's firefighters. These run on a hose from the ceiling, so you can work for hours.</dd>
+    <dt>"The law says you can't be in there alone."</dt><dd>WHO's manual says that. The U.S. one doesn't mention it for suit labs, though many labs insist.</dd>
+  </dl>
+</section>
+
+<section class="xp-topic" id="glossary" data-title="Glossary" data-group="The real world" data-focus="overview" data-next="making">
+  <h2>Glossary</h2>
+  <dl class="b4-gloss">
+    <dt>ABSL</dt><dd>Animal biosafety level. The same ladder, for rooms where infected animals live.</dd>
+    <dt>Air changes per hour</dt><dd>How many times an hour a room's whole volume of air is replaced.</dd>
+    <dt>Autoclave</dt><dd>A chamber that sterilizes with steam under pressure.</dd>
+    <dt>Biosafety cabinet</dt><dd>A workbench with a fan and HEPA filters. Class II has an open front with an inward air curtain. Class III is a sealed box with built-in gloves.</dd>
+    <dt>BMBL</dt><dd><i>Biosafety in Microbiological and Biomedical Laboratories</i>, the CDC and NIH manual that defines the levels in the U.S.</dd>
+    <dt>Bioseal</dt><dd>The airtight collar where a machine passes through a containment wall.</dd>
+    <dt>Case fatality rate</dt><dd>Of the people known to have caught a disease, the share who died.</dd>
+    <dt>Effluent</dt><dd>Waste water. The cook tanks are an effluent decontamination system, or EDS.</dd>
+    <dt>HEPA</dt><dd>High-efficiency particulate air. A filter that stops at least 99.97% of particles 0.3 micrometers across.</dd>
+    <dt>Hot</dt><dd>Lab slang for anywhere the virus might be. The other side is "cold".</dd>
+    <dt>Interlock</dt><dd>A control that makes one action impossible while another is happening.</dd>
+    <dt>P4</dt><dd>Another name for BSL-4, from 1976 rules that numbered labs P1 to P4. The P stood for physical containment.</dd>
+    <dt>Pascal (Pa)</dt><dd>A small unit of pressure. The atmosphere is about 101,000 of them.</dd>
+    <dt>Positive-pressure suit</dt><dd>A suit kept inflated, so leaks go outward.</dd>
+    <dt>Reservoir</dt><dd>The animal a virus lives in between human outbreaks.</dd>
+    <dt>Risk group</dt><dd>A ranking of the germ, 1 to 4. A biosafety level is a ranking of the lab.</dd>
+    <dt>Select agent</dt><dd>A germ or toxin on the U.S. government's controlled list. Tier 1 is the top of that list.</dd>
+    <dt>UPS</dt><dd>Uninterruptible power supply: batteries that bridge the gap until a generator starts.</dd>
+  </dl>
+</section>
+
+<!-- ================================================================== -->
+<!-- ABOUT                                                               -->
+<!-- ================================================================== -->
+
+<section class="xp-topic" id="making" data-title="How this page was made" data-group="About" data-focus="overview" data-next="sources">
+  <h2>How This Page Was Made</h2>
+  <p>
+    Claude Opus 5.6, an AI model made by Anthropic, researched, designed, wrote and coded this page in December 2026, from a short request by the owner of this site for a comprehensive visualization of a BSL-4 lab.
+  </p>
+  <h3>The facts</h3>
+  <p>
+    Three research agents, also Claude, gathered the facts with their sources: one on the viruses, one on the engineering, one on the labs, history and accidents. Claude read the BSL-4 chapter of the U.S. manual directly and checked key claims against its text. Several other sources were read through a tool that reports what a page says, so exact wording there is less certain. Some pages wouldn't load, including the federal regulation on listed germs and most suit makers' sites. Where sources disagree, the page says so. No biosafety professional has reviewed it.
+  </p>
+  <h3>The model</h3>
+  <ul>
+    <li><b>The building is invented.</b> Its layout follows the order of rooms in the U.S. rules. Its size, furniture and equipment positions are made up.</li>
+    <li><b>The air is calculated live.</b> Fourteen rooms are joined by doors, ducts and leaks, with real gas physics and controllers holding each room to its pressure. Fans, dampers, batteries, the generator and the breathing air each follow simple rules.</li>
+    <li><b>The pressures</b> (&minus;12 to &minus;137 pascals) and air changes (8 to 20 an hour) were chosen to sit within the range real labs publish. No rulebook sets them.</li>
+    <li><b>Times are roughly right, not exact.</b> Generator start, fan coast-down and leak rates are reasonable guesses, and the drills are staged.</li>
+    <li><b>The viruses are to scale</b> with each other and with the filter fiber, from published sizes. Their colors are made up: viruses are too small to have any.</li>
+    <li><b>Left out:</b> temperature, humidity, wind, how air moves within a room, and much of the pipework.</li>
+  </ul>
+  <p>
+    Security is described only in general terms that labs, regulators and researchers already publish.
+  </p>
+</section>
+
+<section class="xp-topic" id="sources" data-title="Sources" data-group="About" data-focus="overview">
+  <h2>Sources</h2>
+  <h3>Rules and design</h3>
+  <ul>
+    <li>CDC and NIH, <a href="https://www.cdc.gov/labs/pdf/SF__19_308133-A_BMBL6_00-BOOK-WEB-final-3.pdf">Biosafety in Microbiological and Biomedical Laboratories</a>, 6th edition (2020). The main source for this page.</li>
+    <li>WHO, <a href="https://ehs.weill.cornell.edu/sites/default/files/who_laboratory_biosafety_manual_4th_edition_2020_0.pdf">Laboratory Biosafety Manual</a>, 4th edition (2020).</li>
+    <li>Canada, <a href="https://www.canada.ca/en/public-health/services/canadian-biosafety-standards-guidelines/third-edition.html">Canadian Biosafety Standard</a>, 3rd edition (2022), and <a href="https://www.canada.ca/content/dam/phac-aspc/migration/phac-aspc/publicat/lbg-ldmbl-04/pdf/lbg_2004_e.pdf">Laboratory Biosafety Guidelines</a> (2004).</li>
+    <li>USDA Agricultural Research Service, <a href="https://www.ars.usda.gov/ARSUserFiles/FD/CIAMMB/242.1M%20ARS%20Facilities%20Design%20Standards.pdf">Facilities Design Standards</a> (2022).</li>
+    <li>U.K. Health and Safety Executive, <a href="https://www.hse.gov.uk/pubns/misc208.pdf">Approved List of biological agents</a> (2026).</li>
+    <li>Federal Select Agent Program: <a href="https://www.selectagents.gov/sat/list.htm">the list</a>, <a href="https://www.selectagents.gov/regulations/policy/BSL4ABSL4.htm">BSL-4 verification</a>, <a href="https://www.selectagents.gov/resources/docs/Effluent-Decontamination-Systems_9212023.pdf">effluent systems</a>, <a href="https://www.selectagents.gov/compliance/faq/security.htm">security questions</a>, <a href="https://www.selectagents.gov/resources/publications/docs/FSAP-Annual-Report-2025_508.pdf">2025 annual report</a>.</li>
+    <li>NIH, <a href="https://orf.od.nih.gov/TechnicalResources/Bioenvironmental/Documents/BSL4PressureDecayEquivalencyTest1_508.pdf">pressure decay test</a>. OSHA, <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134">respirator and breathing air rules</a>.</li>
+  </ul>
+  <h3>How labs really work</h3>
+  <ul>
+    <li>Kurth and others, <a href="https://www.frontiersin.org/articles/10.3389/fbioe.2022.953675/pdf">on pressure steps in Berlin's lab</a> (2022). Robert Koch Institute, <a href="https://www.rki.de/EN/Topics/Research-and-data/Specialised-laboratories/BSL-4-laboratory/bsl-4-laboratory.html">BSL-4 laboratory</a>.</li>
+    <li>Barua, Achamyeleh and Al Faruque, <a href="https://arxiv.org/abs/2210.03688">A Wolf in Sheep's Clothing</a> (2022), on fooling pressure sensors with sound.</li>
+    <li>NIH Integrated Research Facility, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5092084/">entry and exit</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5092168/">general practices</a> in a BSL-4 lab (2016).</li>
+    <li>Ansell, <a href="https://ph7.co.nz/wp-content/uploads/2025/06/M-BSL4-User-Manual.pdf">AlphaTec BSL4 suit manual</a>. NIH, <a href="https://researchfestival.nih.gov/festival11/poster-RSCHSUPP-7.html">suit comparison</a> (2011). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9134328">Suit inlet filter study</a>.</li>
+    <li>Boston University: <a href="https://www.bu.edu/articles/2012/neidl-goes-public">2012</a> and <a href="https://www.bu.edu/articles/2014/researchers-cite-experts-findings-of-neidl-safety">2014</a> articles, <a href="https://www.bu.edu/research/?p=952">autoclaves</a>, <a href="https://www.bu.edu/neidl/files/2014/07/Final-Supplementary-Risk-Assessment-7_2012-Readers-Guide.pdf">risk assessment guide</a> (2012).</li>
+    <li>IMEG, <a href="https://www.imegcorp.com/?p=4976">concrete walls at a U.S. lab</a>. McCarthy, <a href="https://www.mccarthy.com/projects/national-bio-and-agro-defense-facility">NBAF</a>. UTMB, <a href="https://www.utmb.edu/cbeid/areas-of-interest/safety-biocontainment">Galveston</a>.</li>
+    <li>Lyon's shower: <a href="https://www.pourquoidocteur.fr/Articles/Question-d-actu/4475-Dans-les-coulisses-d-un-laboratoire-de-haute-securite">a news visit</a>. Waste water: <a href="https://en.wikipedia.org/wiki/Effluent_decontamination_system">Wikipedia</a> and <a href="https://www.sterislifesciences.com/resources/documents/articles/engineering-and-design-considerations-for-thermal-inactivation-of-bio-hazardous-waste-streams">Steris</a>.</li>
+  </ul>
+  <h3>Filters</h3>
+  <ul>
+    <li>EPA, <a href="https://www.epa.gov/indoor-air-quality-iaq/what-hepa-filter">What is a HEPA filter?</a> Department of Energy, <a href="https://www.energy.gov/documents/doe-hdbk-1169-2003chapter-3pdf">Nuclear Air Cleaning Handbook, chapter 3</a>. Lawrence Livermore, <a href="https://www.osti.gov/servlets/purl/6241348-a5wL4J/">particle size for greatest penetration</a> (1982).</li>
+  </ul>
+  <h3>Viruses</h3>
+  <ul>
+    <li>WHO fact sheets: <a href="https://www.who.int/news-room/fact-sheets/detail/ebola-disease">Ebola disease</a>, <a href="https://www.who.int/news-room/fact-sheets/detail/marburg-virus-disease">Marburg</a>, <a href="https://www.who.int/news-room/fact-sheets/detail/nipah-virus">Nipah</a>, <a href="https://www.who.int/news-room/fact-sheets/detail/lassa-fever">Lassa</a>, <a href="https://www.who.int/news-room/fact-sheets/detail/crimean-congo-haemorrhagic-fever">Crimean-Congo</a>.</li>
+    <li>CDC: <a href="https://www.cdc.gov/ebola/outbreaks/index.html">Ebola outbreaks</a>, <a href="https://www.cdc.gov/hendra-virus/about/index.html">Hendra</a>, <a href="https://www.cdc.gov/chapare/about/index.html">Chapare</a>, <a href="https://www.cdc.gov/kyasanur/about/index.html">Kyasanur Forest</a>, <a href="https://www.cdc.gov/omsk-fever/about/index.html">Omsk</a>, <a href="https://www.cdc.gov/smallpox/about/history.html">smallpox history</a>.</li>
+    <li>U.K. Health Security Agency: <a href="https://www.gov.uk/guidance/argentine-haemorrhagic-fever-origins-reservoirs-transmission-and-guidelines">Junin</a>, <a href="https://www.gov.uk/guidance/haemorrhagic-fevers-in-bolivia-origins-reservoirs-transmission-and-guidelines">Machupo and Chapare</a>, <a href="https://www.gov.uk/guidance/lujo-virus-origins-reservoirs-transmission-and-guidelines">Lujo</a>. PAHO, <a href="https://www.paho.org/sites/default/files/2026/12/2026124pheepiupdatearenavirushemorrhagicfeversfinalen.pdf">arenavirus update</a> (December 2026).</li>
+    <li>ECDC, <a href="https://www.ecdc.europa.eu/en/ebola-outbreak-democratic-republic-congo-and-uganda">2026 Bundibugyo epidemic</a>. WHO, <a href="https://www.who.int/emergencies/disease-outbreak-news/item/2025-DON566">Sudan virus in Uganda</a> (2025).</li>
+    <li>Sizes and shapes: <a href="https://ictv.global/report/chapter/filoviridae/filoviridae/orthoebolavirus">International Committee on Taxonomy of Viruses</a>, and <a href="https://en.wikipedia.org/wiki/Henipavirus">Wikipedia</a> for Nipah.</li>
+    <li>Vaccines and drugs: CDC on <a href="https://www.cdc.gov/mmwr/volumes/70/rr/rr7001a1.htm">Ervebo</a>; FDA on <a href="https://content.govdelivery.com/accounts/USFDA/bulletins/2a5df23">Inmazeb</a>, <a href="https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-ebola-virus">Ebanga</a> and the <a href="https://www.fda.gov/emergency-preparedness-and-response/mcm-regulatory-science/animal-rule-information">Animal Rule</a>; the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3944873">Hendra horse vaccine</a>.</li>
+  </ul>
+  <h3>Labs, history and money</h3>
+  <ul>
+    <li>King's College London and George Mason University, <a href="https://www.globalbiolabs.org/s/KCL0680_BioLabs-Report_Digital.pdf">Global BioLabs Report 2023</a> and <a href="https://global-biolabs.github.io/">map</a>. Muluneh and others, <a href="https://link.springer.com/article/10.1007/s10389-025-02492-3">a higher count</a> (2025).</li>
+    <li>USDA Inspector General, <a href="https://www.oig.usda.gov/sites/default/files/reports/2026-07/50801-0002-31_FR_redacted__public.pdf">NBAF report</a> (July 2026). <a href="https://www.usaspending.gov/award/CONT_AWD_75D30126C21245_7523_-NONE-_-NONE-">CDC Building 28 contract</a>. U.K. government, <a href="https://www.gov.uk/government/publications/uk-health-security-campus-programme-programme-business-case-summary/uk-health-security-campus-programme-programme-business-case-summary">Harlow business case</a>. <a href="https://www.uab.cat/en/biosafety/news/20260304/ncb4-gsk-en">GSK's lab in Spain</a>.</li>
+    <li>Nagasaki University, <a href="https://www.ccpid.nagasaki-u.ac.jp/about/bsl-4_qa/">questions and answers</a>. <a href="https://www.ilfattoquotidiano.it/2026/12/17/laboratorio-bsl4-spallanzani-roma-notizie/8605902/">Rome's new lab</a>. <a href="https://en.nhc.gov.cn/2018-01/06/c_72778.htm">Wuhan's opening</a>.</li>
+    <li>CDC, <a href="https://stacks.cdc.gov/view/cdc/105139">its first high-containment lab</a>. NASA, <a href="https://www.nasa.gov/history/building-on-a-mission-the-lunar-receiving-laboratory">Lunar Receiving Laboratory</a>. 99% Invisible, <a href="https://99percentinvisible.org/article/biohazard-symbol-designed-to-be-memorable-but-meaningless/">the biohazard symbol</a>. Wikipedia, <a href="https://en.wikipedia.org/wiki/Positive_pressure_personnel_suit">positive-pressure suits</a>.</li>
+    <li>Accidents not linked above: <a href="https://www.themoscowtimes.com/archive/scientist-dies-in-lab-accident">Vector</a>, <a href="https://www.bangordailynews.com/2014/10/26/news/ebola-crisis-rekindles-concerns-about-secret-research-in-russian-military-labs/">Sergiyev Posad</a>, <a href="https://www.aerzteblatt.de/themen/ebola/ebola-postexpositionelle-impfung-nach-nadelstichverletzung-8e075b84-6aa9-4f44-869c-d100442d020b">Hamburg</a>, <a href="https://amp.cbc.ca/lite/story/1.4628526">Budapest</a>.</li>
+  </ul>
+  <h3>Pieces of the page</h3>
+  <ul>
+    <li>Coastlines: Natural Earth, public domain. 3D drawing: <a href="https://threejs.org/">three.js</a>, MIT license.</li>
+  </ul>
+</section>
+
+</div><!-- #xp-library -->
+
+<hr class="xp-article-only">
+<h2 id="see_also" class="xp-article-only">See Also</h2>
+
+  </div><!-- .xp-drawer-body -->
+</aside>
+
+<!-- Classic scripts, so the page also works opened straight from disk.
+     main.js loads three.js and the 3D scene itself, once WebGL checks out. -->
+<script src="../js/theme.js"></script>
+<script src="../js/explainer.js"></script>
+<script src="media/bsl4/sim.js"></script>
+<script src="media/bsl4/land.js"></script>
+<script src="media/bsl4/story.js"></script>
+<script src="media/bsl4/widgets.js"></script>
+<script src="media/bsl4/main.js"></script>
+</body>
+</html>
